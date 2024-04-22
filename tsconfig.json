@@ -1,0 +1,27 @@
+{
+	"compilerOptions": {
+		"target": "ES2015",
+		"module": "commonjs",
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"alwaysStrict": true,
+		"forceConsistentCasingInFileNames": true,
+		"noImplicitReturns": true,
+		"noImplicitOverride": true,
+		"noImplicitAny": true,
+		"noImplicitThis": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"lib": [
+			"DOM",
+			"ESNext"
+		]
+	},
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"include": [
+		"assets/admin/ts/**/*.ts"
+	],
+	"display": "Recommended"
+}

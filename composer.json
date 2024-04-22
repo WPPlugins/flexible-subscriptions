@@ -1,0 +1,84 @@
+{
+	"name": "wpdesk/flexible-subscriptions",
+	"autoload": {
+		"psr-4": {
+			"WPDesk\\FlexibleSubscriptions\\": "src"
+		},
+		"classmap": [
+			"vendor_prefixed"
+		]
+	},
+	"autoload-dev": {
+		"classmap": [
+			".scripts"
+		]
+	},
+	"config": {
+		"autoloader-suffix": "FlexibleSubscriptions",
+		"sort-packages": true,
+		"platform": {
+			"php": "7.4"
+		},
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"cweagans/composer-patches": true,
+			"wpdesk/wp-codeception": true,
+			"wpdesk/wp-wpdesk-composer": true,
+			"kylekatarnls/update-helper": true,
+			"phpstan/extension-installer": true
+		},
+		"platform-check": false,
+		"gitlab-domains": ["gitlab.wpdesk.dev"]
+	},
+	"prefer-stable": true,
+	"require": {
+		"php": ">=7.4|^8",
+		"psr/log": "^1.1.4",
+		"wpdesk/wp-wpdesk-helper-override": "^1.1.0"
+	},
+	"require-dev": {
+		"brain/monkey": "^2",
+		"nesbot/carbon": "*",
+		"php-di/php-di": "^6.3",
+		"phpunit/phpunit": "<10",
+		"woocommerce/action-scheduler": "*",
+		"wpdesk/phpstan-rules": "^1.1",
+		"wpdesk/wp-builder": "^2.0",
+		"wpdesk/wp-code-sniffer": "^1",
+		"wpdesk/wp-codeception": "^2.8.0",
+		"wpdesk/wp-forms": "^3",
+		"wpdesk/wp-logs": "^1.11",
+		"wpdesk/wp-plugin-flow-free": "^1.0",
+		"wpdesk/wp-wpdesk-composer": "^2.24",
+		"wpdesk/wp-wpdesk-marketing": "^1.1"
+	},
+	"extra": {
+		"text-domain": "flexible-subscriptions",
+		"translations-folder": "lang",
+		"translation-file-headers": {
+			"Project-Id-Version": "Plugin Template",
+			"Last-Translator": "Grzegorz Rola <grola@wpdesk.pl>",
+			"X-Poedit-WPHeader": "flexible-subscriptions.php"
+		},
+		"po-files": {
+			"pl_PL": "pl_PL.po"
+		},
+		"php-requires": "7.4",
+		"prefix_psr": true
+	},
+	"scripts": {
+		"container:compile": "WPDesk\\FlexibleSubscriptions\\Composer\\ContainerCompiler::compile",
+		"phpcs": "phpcs",
+		"phpcbf": "phpcbf src",
+		"phpunit-unit": "phpunit --configuration phpunit-unit.xml --coverage-text --colors=never",
+		"phpunit-unit-coverage": "phpunit --configuration phpunit-unit.xml --coverage-html build-coverage",
+		"phpunit-integration": "phpunit --configuration phpunit-integration.xml --coverage-text --colors=never",
+		"docs": "apigen generate"
+	},
+	"repositories": {
+		"wpdesk": {
+			"type": "composer",
+			"url": "https://gitlab.wpdesk.dev/api/v4/group/wpdesk/-/packages/composer/"
+		}
+	}
+}
