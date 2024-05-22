@@ -1,16 +1,16 @@
 === Flexible Subscriptions ===
 Contributors: wpdesk,bartj
-Tags: woocommerce subscriptions, subscription, recurring, reorder, courses
+Tags: woocommerce subscriptions, subscription, recurring, reorder, subscriptions
 Author URL: https://wpdesk.net/
 Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Meet Flexible Subscriptions for WooCommerce. The best & free plugin to sell subscriptions in WooCommerce.
+Meet Flexible Subscriptions for WooCommerce. The best & free plugin for recurring payments and subscriptions in WooCommerce.
 
 == Description ==
 
@@ -18,47 +18,76 @@ Meet Flexible Subscriptions for WooCommerce. The best & free plugin to sell subs
 
 ### The best free alternative to the WooCommerce Subscriptions plugin
 
-**Do you want to sell subscriptions in WooCommerce?**
+Do you want to sell subscriptions in WooCommerce? The **Flexible Subscriptions for WooCommerce plugin** allows WordPress based stores to:
 
-- Change a WooCommerce product to a subscription
-- Offer multiple options thanks to a WooCommerce variable subscription
-- Sell online courses and subscription-based products
-- Receive recurring payments and reorder products in WooCommerce easily
-- Use as a free alternative to WooCommerce Subscriptions
+- Sell WooCommerce **products as subscriptions** (choose a simple and variable subscription)
+- Implement **recurring payments** in WooCommerce (including Stripe and PayPal)
+- Offer rental products with **customized payment and shipping plans**
+- Use multiple options thanks to a WooCommerce **variable subscription**
+
+**You may check Flexible Subscriptions for WooCommerce** if you wish to:
+
+- Sell **courses and subscription-based** products online
+- Add both **tangible and virtual** subscription products in WooCommerce
+- Receive recurring payments and **reorder products** in WooCommerce easily
+- Use a **free alternative to WooCommerce Subscriptions**
+
+[**Screenshots &rarr;**](#screenshots)
+
+**The extension has a lot of options too**. For example, it's possible to:
+
+- Send subscription **email notifications** for subscriptions in WooCommerce
+- Set the **regular and sale price** per subscription
+- Offer promotions for subscriptions with a WooCommerce **discount coupon**
+- Start paid member subscriptions in WordPress, **set billing cycles**: monthly, yearly, by weeks, or days, and decide about the number of billing cycles, or **subscription expiration**
+- **Adjust payment frequency and shipping costs** (one time shipping), also set a free trial period, or an initial sign-up fee
+
+**Flexible Subscriptions for WooCommerce** equals fast administration and product launch:
+
+- See the **subscriptions on the clear list** (subscription status, items, next payments, start/ trial/ end dates, and related orders)
+- **Edit a subscription easily** (manage, send notes, see the attribution origin or a payment method)
+- Customize the subscription **Add to cart button** text and **Place order** button text
+- Use the **free subscription plugin for WordPress** (best ecommerce platform for many blogs)
+
+[**Screenshots &rarr;**](#screenshots)
+
+You do not need a special subscription or recurring payments app for WooCommerce. The plugin is equipped with the above features so just need WordPress and WooCommerce to start using it.
+
+You may see all features in the [**plugin documentation**](https://wpdesk.net/docs/flexible-subscriptions-for-woocommerce/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs).
 
 ### What does Flexible Subscriptions for WooCommerce do?
 
 In short, the plugin lets you sell subscriptions in WooCommerce. You may sell courses, handle recurring payments, and let customers reorder products in your WooCommerce store easily.
 
-After installation of the plugin, add a new WooCommerce product or use existing ones and set them as a simple or variable subscription.
+**How to add subscriptions in 7 steps?**
 
-You can:
-
-- Set the subscription regular and sale prices
-- Choose the subscription recurring payment cycle (every, every 2nd, every 3rd, every 4th, every 5th, every 6th) for a period (day, week, month, or year)
-- Set the expiration time (in months) or decide not to expire the subscription
-- Add a sign-up fee
-- Decide about a free trial (in days, weeks, months, or years)
+1. After installation of the plugin, add a new WooCommerce product or use existing ones.
+2. Set the product type as a simple or variable subscription.
+3. Insert the subscription regular and sale prices.
+4. Choose the subscription recurring payment cycle (every, every 2nd, every 3rd, every 4th, every 5th, every 6th) for a period (day, week, month, or year).
+5. Set the expiration time (in days, weeks, months, years) or decide not to expire the subscription.
+6. It's also possible to add a sign-up fee.
+7. Decide about a free trial (in days, weeks, months, or years).
 
 ### Documentation
 
-Flexible Subscriptions comes with an [extensive docs](https://wpdesk.net/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs).
+[**The Flexible Subscriptions for WooCommerce plugin documentation**](https://wpdesk.net/docs/flexible-subscriptions-for-woocommerce/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs)
 
 ### Help and support
 
-For support requests, please use the [official plugin forums](https://wordpress.org/support/plugin/flexible-subscriptions) at WP.org.
+For support requests, please use the [**official plugin forums**](https://wordpress.org/support/plugin/flexible-subscriptions/) at WP.org.
 
-If you’re looking for faster support via email, we encourage you to [purchase All Plugins Bundle](https://wpdesk.net/products/all-plugins-bundle-1-site/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions) to get more plugins and 1-on-1 priority email support.
+If you’re looking for faster support via email, we encourage you to [**purchase All Plugins Bundle**](https://wpdesk.net/products/all-plugins-bundle-1-site/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=bundle) to get more plugins and 1-on-1 priority email support.
 
 ### Is there a PRO version?
 
-Core functionalities are free forever. However, we plan to create the plugin paid add-ons to enhance Flexible Subscriptions possibilities.
+Core functionalities are free forever. However, we plan to create the plugin paid add-ons to enhance Flexible Subscriptions for WooCommerce with more features.
 
 **Download it for free today and sell subscriptions in WooCommerce!**
 
 ### Help us improve Flexible Subscriptions!
 
-If you have any feature requests or ideas on how to improve the plugin, [please send us your idea →](https://wpdesk.net/get-support/?subject=Feature&utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=ideas)
+If you have any feature requests or ideas on how to improve the plugin, [**please send us your idea &rarr;**](https://wpdesk.net/get-support/?subject=Feature&utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=ideas)
 
 == Installation ==
 
@@ -74,15 +103,15 @@ If you have any feature requests or ideas on how to improve the plugin, [please 
 
 Not at all! It only takes a few minutes to activate the plugin and start selling subscriptions in WooCommerce. The plugin is based on WooCommerce products so you will set everything for a subscription on the product edit screen. If you encounter any problems, let us know.
 
-You can also read the [plugin documentation](https://wpdesk.net/).
+You can also read the [**plugin documentation**](https://wpdesk.net/docs/flexible-subscriptions-for-woocommerce/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs).
 
 = Do you provide support? =
 
-Of course! Please use the [official plugin forum](https://wordpress.org/support/plugin/flexible-subscriptions) at WP.org.
+Of course! Please use the [**official plugin forum**](https://wordpress.org/support/plugin/flexible-subscriptions/) at WP.org.
 
 = Who should use Flexible Subscriptions for WooCommerce? =
 
-Everyone who wants to sell subscriptions. You may also use it as a free alternative to the WooCommerce Subscriptions plugin.
+Everyone who wants to sell subscriptions or implement recurring payments in WordPress and WooCommerce. You may also use it as a free alternative to the WooCommerce Subscriptions plugin.
 
 = Is it possible to create and sell an unlimited number of subscriptions with your plugin? =
 
@@ -92,6 +121,10 @@ Yes! Of course! There are no limits on the number of subscriptions you can set a
 
 Not at all! No coding skills are required. The plugin is simple and lets you start subscriptions in WooCommerce in minutes!
 
+= Where can I read more about Flexible Subscriptions for WooCommerce? =
+
+First, you may check out the [**documentation**](https://wpdesk.net/docs/flexible-subscriptions-for-woocommerce/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs). Then, you can also read some articles about the plugin on the [**WP Desk's blog**](https://wpdesk.net/?s=flexible-subscriptions&utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=blog).
+
 == Screenshots ==
 
 1. Subscription settings.
@@ -100,9 +133,24 @@ Not at all! No coding skills are required. The plugin is simple and lets you sta
 4. WooCommerce subscription - checkout view.
 5. Flexible Subscriptions for WooCommerce - list.
 6. Subscription details and payment cycles.
-7. Add a new subscription in WooCommerce manually.
+7. Subscription notes and emails to subscribers.
+8. Install Flexible Subscriptions for WooCommerce.
+9. Setting WooCommerce products as subscriptions.
+10. Subscription prices, pricing schedule, and taxes.
+11. Subscription settings - billing cycle, expiration date, free trial, and sign-up fee.
+12. Shipping settings (one time shipping cost).
+13. Variable subscriptions in WooCommerce for products.
+14. Settings for a WooCommerce variable subscription.
+15. Variable subscription example on the product page.
+16. Plugin settings - change the Place order and Add to Cart button text.
+17. Plugin settings - endpoints.
+18. WooCommerce coupons for subscriptions - coupon code promotions.
+19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.0.1 - 2024-05-22 =
+* Update plugin's readme.
 
 = 1.0.0 - 2024-04-22 =
 * Initial public version of Flexible Subscriptions for WooCommerce.
