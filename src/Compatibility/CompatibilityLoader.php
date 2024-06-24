@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\Compatibility;
 
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Plugin_Info;
+
 class CompatibilityLoader {
 
-	/** @var \WPDesk_Plugin_Info */
+	/** @var WPDesk_Plugin_Info */
 	private $plugin;
 
-	public function __construct( \WPDesk_Plugin_Info $plugin ) {
+	public function __construct( WPDesk_Plugin_Info $plugin ) {
 		$this->plugin = $plugin;
 	}
 

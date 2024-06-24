@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\Formatting\Price;
 
-use WPDesk\FlexibleSubscriptions\Formatting\Format;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Format;
 
 class PaymentRequestTotal implements Format {
 

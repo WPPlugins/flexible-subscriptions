@@ -2,9 +2,8 @@
 
 namespace WPDesk\FlexibleSubscriptions\Cart;
 
-use WPDesk\FlexibleSubscriptions\Subscription\Duration;
-use WPDesk\FlexibleSubscriptions\Subscription\Frequency;
 use WPDesk\FlexibleSubscriptions\Product\SubscriptionProductWrapper;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 /**
  * An important note about SubscriptionCandidate is that it can be used as sort of a replacement for
@@ -40,11 +39,11 @@ class SubscriptionCandidate {
 	/** @var \DateTimeInterface */
 	private $start_date;
 
-	private Frequency $billing_frequency;
+	private WPInterval $billing_frequency;
 
-	private ?Duration $trial_duration = null;
+	private ?WPInterval $trial_duration = null;
 
-	private ?Duration $expiration = null;
+	private ?WPInterval $expiration = null;
 
 	/**
 	 * Cart item key for grouped recurring items.
@@ -91,7 +90,7 @@ class SubscriptionCandidate {
 		return count( $this->contents ) === 0;
 	}
 
-	public function get_billing_frequency(): Frequency {
+	public function get_billing_frequency(): WPInterval {
 		if ( ! $this->initialized ) {
 			$this->calculate_own_properties();
 		}
@@ -99,7 +98,7 @@ class SubscriptionCandidate {
 		return $this->billing_frequency;
 	}
 
-	public function get_trial_duration(): ?Duration {
+	public function get_trial_duration(): ?WPInterval {
 		if ( ! $this->initialized ) {
 			$this->calculate_own_properties();
 		}
@@ -126,7 +125,7 @@ class SubscriptionCandidate {
 		return $this->get_start_date()->add( $this->get_billing_frequency() );
 	}
 
-	public function get_expiration(): ?Duration {
+	public function get_expiration(): ?WPInterval {
 		if ( ! $this->initialized ) {
 			$this->calculate_own_properties();
 		}
@@ -204,7 +203,7 @@ class SubscriptionCandidate {
 			$this->calculate_own_properties();
 		}
 
-		if ( $this->expiration instanceof Duration ) {
+		if ( $this->expiration instanceof WPInterval ) {
 			return $this->billing_frequency->equalTo( $this->expiration );
 		}
 

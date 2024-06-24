@@ -15,6 +15,11 @@ class Schedule {
 	}
 
 	public function schedule_payment_request( Subscription $subscription ): void {
+		if ( $this->is_scheduled( $subscription ) ) {
+			$this->logger->debug( sprintf( 'Subscription #%d is already scheduled for payment request', $subscription->get_id() ) );
+			return;
+		}
+
 		$period = $subscription->get_current_period();
 
 		if ( ! $period->getEndDate() instanceof \DateTimeInterface ) {
@@ -55,6 +60,16 @@ class Schedule {
 				]
 			);
 		}
+	}
+
+	public function is_scheduled( Subscription $subscription ): bool {
+		return as_has_scheduled_action(
+			'fsub/subscription/payment_request/process',
+			[
+				'subscription' => $subscription->get_id(),
+			],
+			'fsb-payment-request'
+		);
 	}
 
 	/**

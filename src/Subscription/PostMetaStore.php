@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\Subscription;
 
 use WPDesk\FlexibleSubscriptions\Subscription\Utils\Status;
-use WPDesk\FlexibleSubscriptions\Utils\NullInterval;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_Store_Interface {
 
@@ -98,7 +98,7 @@ class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_
 				$meta_value = $meta_value->format( 'Y-m-d H:i:s' );
 			}
 
-			if ( $meta_value instanceof SubscriptionInterval ) {
+			if ( $meta_value instanceof WPInterval ) {
 				$meta_value = (string) $meta_value;
 			}
 

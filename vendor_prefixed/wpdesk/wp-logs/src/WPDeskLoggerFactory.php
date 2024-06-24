@@ -139,8 +139,8 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      */
     private function captureWooCommerce(\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger $logger)
     {
-        if (!\defined('WC_LOG_THRESHOLD')) {
-            \define('WC_LOG_THRESHOLD', self::LEVEL_WC);
+        if (!\defined('WPDesk\\FlexibleSubscriptions\\Vendor\\WC_LOG_THRESHOLD')) {
+            \define('WPDesk\\FlexibleSubscriptions\\Vendor\\WC_LOG_THRESHOLD', self::LEVEL_WC);
         }
         $wcIntegration = new \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Logger\WC\WooCommerceCapture($logger);
         $wcIntegration->captureWcLogger();

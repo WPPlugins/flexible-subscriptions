@@ -39,7 +39,7 @@ class PaymentRequestsMetaBox implements HookProvider {
 		$subscriptions_screen_id = 'fsb_subscription'; // \wc_get_page_screen_id( 'fsb_subscription' );
 		\add_meta_box(
 			'flexible-subscription-renewals',
-			__( 'Related orders', 'flexible-subscriptions' ),
+			__( 'Subscription history', 'flexible-subscriptions' ),
 			[ $this, 'output_metabox' ],
 			$subscriptions_screen_id,
 			'normal',

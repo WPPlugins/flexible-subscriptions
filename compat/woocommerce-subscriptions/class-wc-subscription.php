@@ -30,7 +30,7 @@ class WC_Subscription extends Subscription {
 	}
 
 	public function get_billing_period() {
-		switch ($this->get_billing_frequency()->period()) {
+		switch ($this->get_billing_frequency()->unit()) {
 			case 'D':
 				return 'day';
 			case 'W':

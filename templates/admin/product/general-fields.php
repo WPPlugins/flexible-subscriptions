@@ -65,7 +65,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 					$product->can_expire() ?
 					$period_iterator->get_period(
 						$product->get_expiration()->length(),
-						$product->get_billing_frequency()->period()
+						$product->get_billing_frequency()->unit()
 					) : ''
 				)
 			) . '</span>',

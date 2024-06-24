@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\Formatting\Price;
 
 use WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate;
-use WPDesk\FlexibleSubscriptions\Formatting\Format;
 use WPDesk\FlexibleSubscriptions\PeriodIterator;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Format;
 
 class CartTotals implements Format {
 
@@ -47,13 +47,13 @@ class CartTotals implements Format {
 				// translators: 1$: recurring amount, 2$: subscription period (e.g. "month" or "3 months") (e.g. "$15 / month" or "$15 every 2nd month").
 				_n( '%1$s / %2$s', '%1$s every %2$s', $billing->length(), 'flexible-subscriptions' ),
 				$order_total_html,
-				$period->get_period( $billing->length(), $billing->period() )
+				$period->get_period( $billing->length(), $billing->unit() )
 			);
 		}
 
 		if ( $this->candidate->get_expiration() ) {
 			// translators: 1$: subscription string (e.g. "$10 up front then $5 on March 23rd every 3rd year"), 2$: length (e.g. "4 years").
-			$order_total_html = sprintf( __( '%1$s for %2$s', 'flexible-subscriptions' ), $order_total_html, $period->get_period( $this->candidate->get_expiration()->length(), $billing->period() ) );
+			$order_total_html = sprintf( __( '%1$s for %2$s', 'flexible-subscriptions' ), $order_total_html, $period->get_period( $this->candidate->get_expiration()->length(), $billing->unit() ) );
 		}
 
 		return $order_total_html . $tax_total_html;

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @var Subscription $subscription
  * @var array<string, mixed> $billing_fields
@@ -42,7 +43,7 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 						<?php
 						$args = [
 							'post_status'    => 'all',
-							'post_type'      => 'shop_subscription',
+							'post_type'      => Subscription::OBJECT_TYPE,
 							'_customer_user' => absint( $subscription->get_user_id() ),
 						];
 						printf(

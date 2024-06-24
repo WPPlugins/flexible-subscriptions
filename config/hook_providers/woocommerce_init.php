@@ -17,7 +17,7 @@ use WPDesk\FlexibleSubscriptions\HookProvider\Subscription;
 use WPDesk\FlexibleSubscriptions\HookProvider\SubscriptionOrderType;
 use WPDesk\FlexibleSubscriptions\HookProvider\Telemetry;
 
-defined('ABSPATH') || exit;
+defined( 'ABSPATH' ) || exit;
 
 return [
 	Account\AccountEndpoints::class,
@@ -29,10 +29,14 @@ return [
 	Admin\CustomerLoginReminder::class,
 	Admin\DisableSubscriptionCreation::class,
 	Admin\Menu::class,
+	Admin\OrderColumns::class,
 	Admin\ProductView::class,
 	Admin\SettingsPage::class,
 	Admin\SubscriptionColumns::class,
 	Admin\SubscriptionEditedMessages::class,
+	Admin\SubscriptionFilter::class,
+	Admin\QueryEnhancement::class,
+	Admin\RelatedSubscription::class,
 	Admin\Subscription\AdminSubscriptionUpdate::class,
 	Admin\Subscription\PaymentRequestsMetaBox::class,
 	Admin\Subscription\ScheduleMetaBox::class,

@@ -60,7 +60,3 @@ class WPDesk_Basic_Requirement_Checker_Factory
         return $requirements_checker;
     }
 }
-/**
- * Falicitates createion of requirement checker
- */
-\class_alias('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Basic_Requirement_Checker_Factory', 'WPDesk_Basic_Requirement_Checker_Factory', \false);

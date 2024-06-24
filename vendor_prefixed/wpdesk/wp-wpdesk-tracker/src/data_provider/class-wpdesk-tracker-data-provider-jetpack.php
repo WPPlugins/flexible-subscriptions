@@ -28,7 +28,7 @@ if (!\class_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Tracker_Data_P
         public function get_data()
         {
             $data = [];
-            $data['jetpack_version'] = \defined('JETPACK__VERSION') ? \JETPACK__VERSION : 'none';
+            $data['jetpack_version'] = \defined('WPDesk\\FlexibleSubscriptions\\Vendor\\JETPACK__VERSION') ? \WPDesk\FlexibleSubscriptions\Vendor\JETPACK__VERSION : 'none';
             $data['jetpack_connected'] = \class_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\Jetpack') && \is_callable('Jetpack::is_active') && \WPDesk\FlexibleSubscriptions\Vendor\Jetpack::is_active() ? 'yes' : 'no';
             $data['jetpack_is_staging'] = \class_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\Jetpack') && \is_callable('Jetpack::is_staging_site') && \WPDesk\FlexibleSubscriptions\Vendor\Jetpack::is_staging_site() ? 'yes' : 'no';
             $data['connect_installed'] = \class_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\WC_Connect_Loader') ? 'yes' : 'no';

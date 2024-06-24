@@ -39,7 +39,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 					'id'            => sprintf( 'fsb_variable_subscription_period[%d]', esc_attr( $loop ) ),
 					'class'         => '',
 					'label'         => __( 'Period', 'flexible-subscriptions' ),
-					'value'         => $product->get_billing_frequency()->period(),
+					'value'         => $product->get_billing_frequency()->unit(),
 					'options'       => $period_iterator,
 					'wrapper_class' => 'label_hidden',
 				]
@@ -73,7 +73,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 					$product->can_expire() ?
 					$period_iterator->get_period(
 						$product->get_expiration()->length(),
-						$product->get_billing_frequency()->period()
+						$product->get_billing_frequency()->unit()
 					) : ''
 				)
 			),
@@ -111,7 +111,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 					'id'            => sprintf( 'fsb_variable_subscription_trial_period[%d]', esc_attr( $loop ) ),
 					'class'         => 'select',
 					'label'         => __( 'trial period', 'flexible-subscriptions' ),
-					'value'         => $product->has_trial() ? $product->get_trial_duration()->period() : null,
+					'value'         => $product->has_trial() ? $product->get_trial_duration()->unit() : null,
 					'options'       => $period_iterator,
 					'wrapper_class' => 'label_hidden',
 				]

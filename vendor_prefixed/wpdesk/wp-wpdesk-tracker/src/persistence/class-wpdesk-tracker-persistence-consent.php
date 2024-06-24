@@ -44,7 +44,3 @@ class WPDesk_Tracker_Persistence_Consent
         return $options;
     }
 }
-/**
- * Can handle tracker consent settings.
- */
-\class_alias('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Tracker_Persistence_Consent', 'WPDesk_Tracker_Persistence_Consent', \false);

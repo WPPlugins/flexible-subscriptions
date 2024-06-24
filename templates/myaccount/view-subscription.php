@@ -1,5 +1,4 @@
 <?php
-
 /**
  * View Subscription
  *
@@ -10,7 +9,7 @@
  * @var \WC_Order[] $payment_requests
  */
 
-use WPDesk\FlexibleSubscriptions\Formatting\Date\HumanFriendlyFormat;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\HumanFriendlyFormat;
 use WPDesk\FlexibleSubscriptions\Subscription\Utils\Status;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -199,10 +198,9 @@ if ( ! empty( $payment_requests ) ) {
 		]
 	);
 }
-?>
 
+do_action( 'fsub/view/myaccount/view-subscription', $subscription );
 
-<?php
 wc_get_template( 'order/order-details-customer.php', [ 'order' => $subscription ] );
 ?>
 

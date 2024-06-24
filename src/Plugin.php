@@ -16,7 +16,7 @@ final class Plugin extends AbstractPlugin {
 	public function __construct( $plugin_info ) {
 		parent::__construct( $plugin_info );
 
-		$this->docs_url = __('https://wpde.sk/sub-docs', 'flexible-subscriptions');
+		$this->docs_url = __( 'https://wpde.sk/sub-docs', 'flexible-subscriptions' );
 	}
 
 	public function init(): void {

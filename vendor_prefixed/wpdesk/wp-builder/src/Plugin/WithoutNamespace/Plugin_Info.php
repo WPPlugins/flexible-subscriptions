@@ -188,9 +188,3 @@ class WPDesk_Plugin_Info implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk_
         return \basename($this->get_plugin_dir());
     }
 }
-/**
- * Structure with core info about plugin
- *
- * have to be compatible with PHP 5.2.x
- */
-\class_alias('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Plugin_Info', 'WPDesk_Plugin_Info', \false);

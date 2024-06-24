@@ -8,9 +8,8 @@ use WPDesk\FlexibleSubscriptions\Subscription\Renewal\RequestPaymentStrategy;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
-use WPDesk\FlexibleSubscriptions\Utils\OrderItemUtil;
-use WPDesk\FlexibleSubscriptions\Utils\OrderUtil;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LoggerInterface;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\OrderDataTransfer\OrderDataTransfer;
 
 /**
  * Process subscription payment request from schedule.
@@ -25,10 +24,13 @@ class PaymentRequestProcessor implements HookProvider {
 
 	private LoggerInterface $logger;
 
-	public function __construct( SubscriptionFinder $finder, RequestPaymentStrategy $renewal_strategy, LoggerInterface $logger ) {
+	private OrderDataTransfer $order_transfer;
+
+	public function __construct( SubscriptionFinder $finder, RequestPaymentStrategy $renewal_strategy, OrderDataTransfer $order_transfer, LoggerInterface $logger ) {
 		$this->finder           = $finder;
 		$this->renewal_strategy = $renewal_strategy;
 		$this->logger           = $logger;
+		$this->order_transfer   = $order_transfer;
 	}
 	public function hooks(): void {
 		// Hook early to create new payment request.
@@ -79,37 +81,7 @@ class PaymentRequestProcessor implements HookProvider {
 
 		assert( $payment_request instanceof \WC_Order );
 
-		OrderUtil::copy_data( $subscription, $payment_request );
-
-		$this->logger->debug(
-			'Moving subscription "{sid}" items to payment request...',
-			[
-				'sid'               => $subscription_id,
-				'subscription'      => $subscription,
-				'payment_request'   => $payment_request,
-			]
-		);
-		foreach ( $subscription->get_items( [ 'line_item', 'fee', 'tax', 'shipping', 'coupon' ] ) as $item ) {
-			$order_item_id = wc_add_order_item(
-				$payment_request->get_id(),
-				[
-					'order_item_name' => $item->get_name(),
-					'order_item_type' => $item->get_type(),
-				]
-			);
-
-			$order_item = $payment_request->get_item( $order_item_id );
-			OrderItemUtil::copy( $item, $order_item );
-			$order_item->save();
-		}
-		$this->logger->debug(
-			'Subscription "{sid}" items copied to payment request.',
-			[
-				'sid'               => $subscription_id,
-				'subscription'      => $subscription,
-				'payment_request'   => $payment_request,
-			]
-		);
+		$this->order_transfer->copy( $subscription, $payment_request );
 
 		if ( ! $subscription->is_manual() ) {
 			$payment_request->set_payment_method( $subscription->get_payment_method() );
@@ -154,6 +126,7 @@ class PaymentRequestProcessor implements HookProvider {
 			]
 		);
 		$subscription->record_payment_request( $payment_request );
+		$payment_request->add_meta_data( '_fsb_order_type', 'renewal', true );
 		$this->logger->debug(
 			'Recorded recent payment request for subscription "{sid}"',
 			[

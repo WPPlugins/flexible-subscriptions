@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\Subscription;
 
-use WPDesk\FlexibleSubscriptions\IntervalSpecification\NullInterval;
-use WPDesk\FlexibleSubscriptions\IntervalSpecification\StringInterval;
 use WPDesk\FlexibleSubscriptions\Subscription\Status\Deactivated;
 use WPDesk\FlexibleSubscriptions\Subscription\Status\Status;
 use WPDesk\FlexibleSubscriptions\Subscription\Status\Active;
-use WPDesk\FlexibleSubscriptions\Subscription\Status\Unpaid;
 use WPDesk\FlexibleSubscriptions\Subscription\Status\Unknown;
 use WPDesk\FlexibleSubscriptions\Subscription\Utils\Status as UtilStatus;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\StringSpec;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 /**
  * As the rule of the thumb, most of getters and setters are only for
@@ -23,6 +22,8 @@ use WPDesk\FlexibleSubscriptions\Subscription\Utils\Status as UtilStatus;
  * @property bool|array{to: string, from?: string, note: string, manual: bool} $status_transition
  */
 class Subscription extends \WC_Order {
+
+	public const OBJECT_TYPE = 'fsb_subscription';
 
 	/**
 	 * Which data store to load.
@@ -36,7 +37,7 @@ class Subscription extends \WC_Order {
 	 *
 	 * @var string
 	 */
-	protected $object_type = 'fsb_subscription';
+	protected $object_type = self::OBJECT_TYPE;
 
 	/**
 	 * Internal status, mostly handling switching subscription state and
@@ -53,11 +54,11 @@ class Subscription extends \WC_Order {
 	 * @var array<string, mixed>
 	 */
 	protected $extra_data = [
-		'billing_frequency'         => NullInterval::SPEC,
+		'billing_frequency'         => 'PT0S',
 		'requires_manual_renewal'   => true,
 		'cancelled_email_sent'      => false,
-		'trial_interval'            => NullInterval::SPEC,
-		'expiration_interval'       => NullInterval::SPEC,
+		'trial_interval'            => null,
+		'expiration_interval'       => null,
 
 		// Extra data that requires manual getting/setting because we don't define getters/setters for it.
 		'trial_end_date_utc'        => null,
@@ -144,58 +145,79 @@ class Subscription extends \WC_Order {
 	}
 
 	/**
-	 * @param Frequency|string|null $frequency
+	 * @param WPInterval|string|null $frequency
 	 * @internal
 	 */
 	public function set_billing_frequency( $frequency ): void {
 		if ( is_string( $frequency ) ) {
-			$frequency = Frequency::from_spec( new StringInterval( $frequency ) );
+			try {
+				$frequency = new WPInterval( $frequency );
+			} catch ( \Exception $e ) {
+				$frequency = null;
+			}
 		}
-		$this->set_prop( 'billing_frequency', $frequency );
+
+		if ( $frequency instanceof WPInterval ) {
+			$this->set_prop( 'billing_frequency', $frequency );
+		} else {
+			$this->set_prop( 'billing_frequency', null );
+		}
 	}
 
 	/** @internal */
-	public function get_billing_frequency(): Frequency {
+	public function get_billing_frequency(): WPInterval {
 		return $this->get_prop( 'billing_frequency' );
 	}
 
 	/**
-	 * @param Duration|string|null $duration
+	 * @param WPInterval|string|null $duration
 	 * @internal
 	 */
 	public function set_trial_interval( $duration ): void {
 		if ( is_string( $duration ) ) {
-			$duration = Duration::from_spec( new StringInterval( $duration ) );
+			try {
+				$duration = new WPInterval( $duration );
+			} catch ( \Exception $e ) {
+				$duration = null;
+			}
 		}
-		$this->set_prop( 'trial_interval', $duration );
+
+		if ( $duration instanceof WPInterval ) {
+			$this->set_prop( 'trial_interval', $duration );
+		} else {
+			$this->set_prop( 'trial_interval', null );
+		}
 	}
 
 	/** @internal */
-	public function get_trial_interval(): ?Duration {
+	public function get_trial_interval(): ?WPInterval {
 		return $this->get_prop( 'trial_interval' );
 	}
 
 	/** @internal */
 	public function set_expiration( $duration ): void {
 		if ( is_string( $duration ) ) {
-			$duration = Duration::from_spec( new StringInterval( $duration ) );
+			try {
+				$duration = new WPInterval( $duration );
+			} catch ( \Exception $e ) {
+				$duration = null;
+			}
 		}
-		$this->set_prop( 'expiration_interval', $duration );
+
+		if ( $duration instanceof WPInterval ) {
+			$this->set_prop( 'expiration_interval', $duration );
+		} else {
+			$this->set_prop( 'expiration_interval', null );
+		}
 	}
 
 	/** @internal */
-	public function get_expiration(): ?Duration {
-		$expiration = $this->get_prop( 'expiration_interval' );
+	public function get_expiration(): ?WPInterval {
+		return $this->get_prop( 'expiration_interval' );
+	}
 
-		if ( $expiration instanceof Duration ) {
-			return $expiration;
-		}
-
-		if ( is_string( $expiration ) ) {
-			return Duration::from_spec( new StringInterval( $expiration ) );
-		}
-
-		return null;
+	public function can_expire(): bool {
+		return $this->get_expiration() instanceof WPInterval;
 	}
 
 	/**
@@ -303,6 +325,7 @@ class Subscription extends \WC_Order {
 	}
 
 
+	// TODO: sub pending cancellation is still active
 	public function is_active(): bool {
 		return $this->status instanceof Active;
 	}
@@ -439,7 +462,7 @@ class Subscription extends \WC_Order {
 			);
 		}
 
-		if ( $this->get_expiration() instanceof Duration ) {
+		if ( $this->get_expiration() instanceof WPInterval ) {
 			$end_date = $start->add( $this->get_expiration() );
 			if ( $this->has_trial() ) {
 				$end_date = $end_date->add( $this->get_trial_interval() );

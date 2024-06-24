@@ -72,8 +72,3 @@ interface WPDesk_Requirement_Checker
      */
     public function disable_plugin();
 }
-/**
- * Checks requirements for plugin
- * have to be compatible with PHP 5.2.x
- */
-\class_alias('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Requirement_Checker', 'WPDesk_Requirement_Checker', \false);

@@ -7,7 +7,7 @@
  * @var bool $sent_to_admin
  */
 
-use WPDesk\FlexibleSubscriptions\Formatting\Date\DefaultDateFormat;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\DefaultDateFormat;
 use WPDesk\FlexibleSubscriptions\Formatting\Price\PriceFormat;
 
 if ( ! defined( 'ABSPATH' ) ) {

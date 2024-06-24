@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin;
 
-use WPDesk\FlexibleSubscriptions\Formatting\Date\HumanFriendlyFormat;
-use WPDesk\FlexibleSubscriptions\Formatting\Date\Iso8601Format;
-use WPDesk\FlexibleSubscriptions\Formatting\Date\WordPressDateTime;
 use WPDesk\FlexibleSubscriptions\Formatting\Price\PriceFormat;
 use WPDesk\FlexibleSubscriptions\Subscription\Payment\PaymentRequestFinder;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\Utils\Status;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\HumanFriendlyFormat;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\Iso8601Format;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\WordPressDateTime;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer;
 
 class SubscriptionColumns implements HookProvider {

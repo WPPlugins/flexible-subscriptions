@@ -52,7 +52,7 @@ final class SimpleLoggerFactory implements \WPDesk\FlexibleSubscriptions\Vendor\
     }
     private function get_wp_handler() : \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\HandlerInterface
     {
-        if (\defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
+        if (\defined('WPDesk\\FlexibleSubscriptions\\Vendor\\WP_DEBUG_LOG') && WP_DEBUG_LOG) {
             return new \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\ErrorLogHandler(\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\ErrorLogHandler::OPERATING_SYSTEM, $this->options->level);
         }
         return new \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\NullHandler();

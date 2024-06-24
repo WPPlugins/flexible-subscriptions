@@ -6,12 +6,11 @@
  * @var \WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface $clock
  */
 
-use WPDesk\FlexibleSubscriptions\Formatting\Date\HumanFriendlyFormat;
-use WPDesk\FlexibleSubscriptions\Formatting\Date\Iso8601Format;
-use WPDesk\FlexibleSubscriptions\Formatting\Date\JsDateFormat;
 use WPDesk\FlexibleSubscriptions\IntervalIterator;
 use WPDesk\FlexibleSubscriptions\PeriodIterator;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\HumanFriendlyFormat;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\Iso8601Format;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.

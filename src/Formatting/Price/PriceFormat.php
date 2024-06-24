@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\Formatting\Price;
 
 use WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate;
-use WPDesk\FlexibleSubscriptions\Formatting\Format;
-use WPDesk\FlexibleSubscriptions\Subscription\Frequency;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Format;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 class PriceFormat implements Format {
 
@@ -18,10 +18,10 @@ class PriceFormat implements Format {
 	/** @var string|float */
 	private $value;
 
-	private Frequency $frequency;
+	private WPInterval $frequency;
 
 	/** @param string|float $value */
-	public function __construct( $value, Frequency $frequency ) {
+	public function __construct( $value, WPInterval $frequency ) {
 		$this->value     = $value;
 		$this->frequency = $frequency;
 	}

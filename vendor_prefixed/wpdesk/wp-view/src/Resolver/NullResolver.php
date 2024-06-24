@@ -13,6 +13,6 @@ class NullResolver implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\R
 {
     public function resolve($name, \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer $renderer = null)
     {
-        throw new \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\Exception\CanNotResolve("Null Cannot resolve");
+        throw new \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\Exception\CanNotResolve('Null Cannot resolve');
     }
 }

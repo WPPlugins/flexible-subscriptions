@@ -1,7 +1,13 @@
 <?php
 
-use WPDesk\FlexibleSubscriptions\Clock\RequestTimeClock;
+use WPDesk\FlexibleSubscriptions\Admin\QueryEnhancer\OrderSubtype\FilterableSubtype;
+use WPDesk\FlexibleSubscriptions\Admin\QueryEnhancer\OrderSubtype\RenewalSubtype;
+use WPDesk\FlexibleSubscriptions\Admin\QueryEnhancer\OrderSubtypeEnhancer;
+use WPDesk\FlexibleSubscriptions\Admin\QueryEnhancer\SubscriptionRelatedOrdersEnhancer;
 use WPDesk\FlexibleSubscriptions\HookProvider\Admin\ProductView;
+use WPDesk\FlexibleSubscriptions\HookProvider\Admin\OrderColumns;
+use WPDesk\FlexibleSubscriptions\HookProvider\Admin\QueryEnhancement;
+use WPDesk\FlexibleSubscriptions\HookProvider\Admin\RelatedSubscription;
 use WPDesk\FlexibleSubscriptions\HookProvider\Admin\SettingsPage;
 use WPDesk\FlexibleSubscriptions\HookProvider\Admin\SubscriptionColumns;
 use WPDesk\FlexibleSubscriptions\HookProvider\Cart\DisplayRecurringTotals;
@@ -15,18 +21,20 @@ use WPDesk\FlexibleSubscriptions\Subscription\Renewal\CompositePaymentRequest;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\ManualRenewal;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\RequestPaymentStrategy;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\ZeroTotalRequest;
-use WPDesk\FlexibleSubscriptions\Utils\Renderer\Resolver\WooTemplateResolver;
 use WPDesk\FlexibleSubscriptions\Vendor\Monolog\Formatter\LineFormatter;
 use WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger;
 use WPDesk\FlexibleSubscriptions\Vendor\Monolog\Processor\PsrLogMessageProcessor;
 use WPDesk\FlexibleSubscriptions\Vendor\Monolog\Processor\UidProcessor;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LoggerInterface;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Clock\RequestTimeClock;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Resolver\DefaultFormFieldResolver;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Logger\WC\WooCommerceHandler;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\SimplePhpRenderer;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\ChainResolver;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\DirResolver;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\WooTemplateResolver;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Plugin_Info;
 use function WPDesk\FlexibleSubscriptions\Vendor\DI\autowire;
 use function WPDesk\FlexibleSubscriptions\Vendor\DI\get;
 
@@ -44,6 +52,12 @@ return [
 
 	SettingsPage::class                     => autowire()
 		->constructorParameter( 'renderer', get( 'renderer.forms' ) ),
+
+	RelatedSubscription::class              => autowire()
+		->constructorParameter( 'renderer', get( 'renderer.admin' ) ),
+
+	OrderColumns::class                     => autowire()
+		->constructorParameter( 'renderer', get( 'renderer.admin' ) ),
 
 	'WPDesk\FlexibleSubscriptions\HookProvider\Admin\Subscription\*MetaBox' => autowire()
 		->constructorParameter( 'renderer', get( 'renderer.admin' ) ),
@@ -128,12 +142,30 @@ return [
 				$logger->pushHandler( $handler );
 			};
 
-			if ( \function_exists( 'wc_get_logger' ) ) {
-				$attach_handler();
-			} else {
-				\add_action( 'woocommerce_init', $attach_handler );
-			}
+		if ( \function_exists( 'wc_get_logger' ) ) {
+			$attach_handler();
+		} else {
+			\add_action( 'woocommerce_init', $attach_handler );
+		}
 
 			return $logger;
-		},
+	},
+
+	QueryEnhancement::class                 => autowire( QueryEnhancement::class )
+	->constructorParameter(
+		'enhancers',
+		[
+			get( SubscriptionRelatedOrdersEnhancer::class ),
+			get( OrderSubtypeEnhancer::class ),
+		]
+	),
+
+	OrderSubtypeEnhancer::class             => autowire( OrderSubtypeEnhancer::class )
+		->constructorParameter(
+			'enhancers',
+			[
+				get( RenewalSubtype::class ),
+				get( FilterableSubtype::class ),
+			]
+		),
 ];

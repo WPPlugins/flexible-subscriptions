@@ -25,9 +25,3 @@ interface WPDesk_Has_Plugin_Info extends \WPDesk\FlexibleSubscriptions\Vendor\WP
      */
     public function get_version();
 }
-/**
- * Have MUST HAVE info for plugin instantion
- *
- * have to be compatible with PHP 5.2.x
- */
-\class_alias('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Has_Plugin_Info', 'WPDesk_Has_Plugin_Info', \false);

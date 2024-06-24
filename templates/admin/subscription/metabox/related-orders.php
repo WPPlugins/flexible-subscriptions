@@ -74,6 +74,7 @@ defined( 'ABSPATH' ) || exit;
 		<thead>
 			<tr>
 				<th><?php esc_html_e( 'Order Number', 'flexible-subscriptions' ); ?></th>
+				<th><?php esc_html_e( 'Relationship', 'flexible-subscriptions' ); ?></th>
 				<th><?php esc_html_e( 'Date', 'flexible-subscriptions' ); ?></th>
 				<th><?php esc_html_e( 'Status', 'flexible-subscriptions' ); ?></th>
 				<th><?php echo esc_html_x( 'Total', 'table heading', 'flexible-subscriptions' ); ?></th>
@@ -90,6 +91,25 @@ defined( 'ABSPATH' ) || exit;
 			printf( esc_html_x( '#%s', 'hash before order number', 'flexible-subscriptions' ), esc_html( $payment_request->get_order_number() ) );
 			?>
 		</a>
+	</td>
+	<td>
+				<?php
+				$subtype = $payment_request->get_meta( '_fsb_order_type' );
+				switch ( $subtype ) {
+					case 'renewal':
+					case '':
+						$subtype = __( 'Renewal', 'flexible-subscriptions' );
+						break;
+				}
+
+				echo esc_html(
+					apply_filters(
+						'fsub/admin/order/relationship',
+						$subtype,
+						$payment_request
+					)
+				);
+				?>
 	</td>
 	<td>
 			<?php

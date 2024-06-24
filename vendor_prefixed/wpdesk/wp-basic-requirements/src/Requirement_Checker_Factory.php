@@ -15,4 +15,3 @@ interface WPDesk_Requirement_Checker_Factory
      */
     public function create_requirement_checker($plugin_file, $plugin_name, $text_domain);
 }
-\class_alias('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Requirement_Checker_Factory', 'WPDesk_Requirement_Checker_Factory', \false);

@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin\Subscription;
 
-use Exception;
-use WPDesk\FlexibleSubscriptions\Subscription\Frequency;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
-use WPDesk\FlexibleSubscriptions\IntervalSpecification\SingleValueInterval;
 
 /**
  * Whenever admin saves subscription metaboxes with update action, we

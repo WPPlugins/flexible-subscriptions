@@ -4,9 +4,8 @@ declare( strict_types=1 );
 namespace WPDesk\FlexibleSubscriptions\Product;
 
 use WPDesk\FlexibleSubscriptions\Formatting\Price\ProductFullPrice;
-use WPDesk\FlexibleSubscriptions\Subscription\Duration;
-use WPDesk\FlexibleSubscriptions\Subscription\Frequency;
-use WPDesk\FlexibleSubscriptions\IntervalSpecification\SingleValueInterval;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\SingleUnitSpec;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 /**
  * This object encapsulates common subscription data shared between simple and variable
@@ -177,13 +176,13 @@ class SubscriptionProductWrapper {
 		$this->add_meta( '_fsb_subscription_trial_period', $period );
 	}
 
-	public function get_billing_frequency(): Frequency {
-		return Frequency::from_spec( new SingleValueInterval( $this->get_payment_interval(), $this->get_payment_period() ) );
+	public function get_billing_frequency(): WPInterval {
+		return WPInterval::from_spec( new SingleUnitSpec( $this->get_payment_interval(), $this->get_payment_period() ) );
 	}
 
-	public function get_trial_duration(): ?Duration {
+	public function get_trial_duration(): ?WPInterval {
 		if ( $this->has_trial() ) {
-			return Duration::from_spec( new SingleValueInterval( $this->get_trial_length(), $this->get_trial_period() ) );
+			return WPInterval::from_spec( new SingleUnitSpec( $this->get_trial_length(), $this->get_trial_period() ) );
 		}
 
 		return null;
@@ -194,9 +193,9 @@ class SubscriptionProductWrapper {
 		return $this->get_total_billing_cycles() > 0;
 	}
 
-	public function get_expiration(): ?Duration {
+	public function get_expiration(): ?WPInterval {
 		if ( $this->can_expire() ) {
-			return Duration::from_spec( new SingleValueInterval( $this->get_payment_interval() * $this->get_total_billing_cycles(), $this->get_payment_period() ) );
+			return WPInterval::from_spec( new SingleUnitSpec( $this->get_payment_interval() * $this->get_total_billing_cycles(), $this->get_payment_period() ) );
 		}
 
 		return null;

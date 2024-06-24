@@ -1,7 +1,4 @@
 <?php
-
-
-
 /**
  * My Subscriptions section on the My Account page
  *
@@ -10,8 +7,7 @@
  * @var int $current_page
  */
 
-use WPDesk\FlexibleSubscriptions\Formatting\Date\HumanFriendlyFormat;
-use WPDesk\FlexibleSubscriptions\Formatting\Price\OrderTotalsFormat;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\HumanFriendlyFormat;
 use WPDesk\FlexibleSubscriptions\Formatting\Price\PriceFormat;
 use WPDesk\FlexibleSubscriptions\Subscription\Utils\Status;
 
