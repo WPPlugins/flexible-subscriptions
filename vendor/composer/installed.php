@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'wpdesk/flexible-subscriptions',
-        'pretty_version' => '1.1.0',
-        'version' => '1.1.0.0',
-        'reference' => '1d5b438e7e0d8db2909ee10011894e996e179c92',
+        'pretty_version' => '1.1.1',
+        'version' => '1.1.1.0',
+        'reference' => '1cd63f88f67e738e6c3276b41015d419f3488262',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'wpdesk/flexible-subscriptions' => array(
-            'pretty_version' => '1.1.0',
-            'version' => '1.1.0.0',
-            'reference' => '1d5b438e7e0d8db2909ee10011894e996e179c92',
+            'pretty_version' => '1.1.1',
+            'version' => '1.1.1.0',
+            'reference' => '1cd63f88f67e738e6c3276b41015d419f3488262',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
