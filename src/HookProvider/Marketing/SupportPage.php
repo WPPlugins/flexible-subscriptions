@@ -34,7 +34,7 @@ class SupportPage implements HookProvider {
 		add_submenu_page(
 			'flexible-subscriptions',
 			esc_html__( 'Start Here', 'flexible-subscriptions' ),
-			esc_html__( 'Start Here', 'flexible-subscriptions' ),
+			'<b style="color: #00FFC2">' . esc_html__( 'Start Here', 'flexible-subscriptions' ) . '</b>',
 			'manage_options',
 			'wpdesk-marketing-' . $this->info->get_plugin_slug(),
 			[ $this, 'render_page_action' ],

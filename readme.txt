@@ -4,9 +4,9 @@ Tags: woocommerce subscriptions, subscription, recurring, reorder, subscriptions
 Author URL: https://wpdesk.net/
 Donate link: https://wpdesk.net/
 Requires at least: 6.3
-Tested up to: 6.5
+Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,9 @@ First, you may check out the [**documentation**](https://wpdesk.net/docs/flexibl
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.1.2 - 2024-07-22 =
+* Update plugin links in admin view.
 
 = 1.1.1 - 2024-06-26 =
 * Update banner in repository view.
