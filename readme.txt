@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,10 @@ First, you may check out the [**documentation**](https://wpdesk.net/docs/flexibl
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.1.3 - 2024-09-11 =
+* Fixed fatal error sometimes occurring when purchasing a subscription due to invalid billing schedule.
+* Add support for WooCommerce 9.2
 
 = 1.1.2 - 2024-07-22 =
 * Update plugin links in admin view.

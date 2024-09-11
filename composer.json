@@ -9,9 +9,9 @@
 		]
 	},
 	"autoload-dev": {
-		"classmap": [
-			".scripts"
-		]
+		"psr-4": {
+			"WPDesk\\FlexibleSubscriptions\\Testing\\Integration\\": "tests/codeception/tests/integration"
+		}
 	},
 	"config": {
 		"autoloader-suffix": "FlexibleSubscriptions",
@@ -46,7 +46,7 @@
 		"wpdesk/wp-builder": "^2.0",
 		"wpdesk/wp-clock": "^1.0",
 		"wpdesk/wp-code-sniffer": "^1",
-		"wpdesk/wp-codeception": "^2.8.0",
+		"wpdesk/wp-codeception": "^2.11",
 		"wpdesk/wp-format": "^1.0",
 		"wpdesk/wp-forms": "^3",
 		"wpdesk/wp-interval": "^1.0",
@@ -70,7 +70,6 @@
 		"prefix_psr": true
 	},
 	"scripts": {
-		"container:compile": "WPDesk\\FlexibleSubscriptions\\Composer\\ContainerCompiler::compile",
 		"phpcs": "phpcs",
 		"phpcbf": "phpcbf src",
 		"phpunit-unit": "phpunit --configuration phpunit-unit.xml --coverage-text --colors=never",

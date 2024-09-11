@@ -166,7 +166,13 @@ class Subscription extends \WC_Order {
 
 	/** @internal */
 	public function get_billing_frequency(): WPInterval {
-		return $this->get_prop( 'billing_frequency' );
+		$freq =  $this->get_prop( 'billing_frequency' );
+
+		if ( $freq instanceof WPInterval ) {
+			return $freq;
+		}
+
+		return new WPInterval( $freq );
 	}
 
 	/**
@@ -191,7 +197,17 @@ class Subscription extends \WC_Order {
 
 	/** @internal */
 	public function get_trial_interval(): ?WPInterval {
-		return $this->get_prop( 'trial_interval' );
+		$interval =  $this->get_prop( 'trial_interval' );
+
+		if ( $interval instanceof WPInterval ) {
+			return $interval;
+		}
+
+		if ( is_null( $interval ) ) {
+			return null;
+		}
+
+		return new WPInterval( $interval );
 	}
 
 	/** @internal */
@@ -213,7 +229,16 @@ class Subscription extends \WC_Order {
 
 	/** @internal */
 	public function get_expiration(): ?WPInterval {
-		return $this->get_prop( 'expiration_interval' );
+		$interval =  $this->get_prop( 'expiration_interval' );
+		if ( $interval instanceof WPInterval ) {
+			return $interval;
+		}
+
+		if ( is_null( $interval ) ) {
+			return null;
+		}
+
+		return new WPInterval( $interval );
 	}
 
 	public function can_expire(): bool {
