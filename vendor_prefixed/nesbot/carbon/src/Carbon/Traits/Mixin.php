@@ -65,7 +65,7 @@ trait Mixin
      */
     public static function mixin($mixin)
     {
-        \is_string($mixin) && \trait_exists($mixin) ? self::loadMixinTrait($mixin) : self::loadMixinClass($mixin);
+        \is_string($mixin) && trait_exists($mixin) ? self::loadMixinTrait($mixin) : self::loadMixinClass($mixin);
     }
     /**
      * @param object|string $mixin
@@ -74,7 +74,7 @@ trait Mixin
      */
     private static function loadMixinClass($mixin)
     {
-        $methods = (new \ReflectionClass($mixin))->getMethods(\ReflectionMethod::IS_PUBLIC | \ReflectionMethod::IS_PROTECTED);
+        $methods = (new ReflectionClass($mixin))->getMethods(ReflectionMethod::IS_PUBLIC | ReflectionMethod::IS_PROTECTED);
         foreach ($methods as $method) {
             if ($method->isConstructor() || $method->isDestructor()) {
                 continue;
@@ -92,14 +92,14 @@ trait Mixin
         $className = \get_class($context);
         $baseClass = static::class;
         foreach (self::getMixableMethods($context) as $name) {
-            $closureBase = \Closure::fromCallable([$context, $name]);
-            static::macro($name, function (...$parameters) use($closureBase, $className, $baseClass) {
+            $closureBase = Closure::fromCallable([$context, $name]);
+            static::macro($name, function (...$parameters) use ($closureBase, $className, $baseClass) {
                 $downContext = isset($this) ? $this : new $baseClass();
                 $context = isset($this) ? $this->cast($className) : new $className();
                 try {
                     // @ is required to handle error if not converted into exceptions
                     $closure = @$closureBase->bindTo($context);
-                } catch (\Throwable $throwable) {
+                } catch (Throwable $throwable) {
                     // @codeCoverageIgnore
                     $closure = $closureBase;
                     // @codeCoverageIgnore
@@ -110,13 +110,13 @@ trait Mixin
                 if (!$result instanceof $className) {
                     return $result;
                 }
-                if ($downContext instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface && $result instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface) {
+                if ($downContext instanceof CarbonInterface && $result instanceof CarbonInterface) {
                     if ($context !== $result) {
                         $downContext = $downContext->copy();
                     }
                     return $downContext->setTimezone($result->getTimezone())->modify($result->format('Y-m-d H:i:s.u'))->settings($result->getSettings());
                 }
-                if ($downContext instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval && $result instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval) {
+                if ($downContext instanceof CarbonInterval && $result instanceof CarbonInterval) {
                     if ($context !== $result) {
                         $downContext = $downContext->copy();
                     }
@@ -125,7 +125,7 @@ trait Mixin
                     self::copyNegativeUnits($downContext, $result);
                     return $downContext->settings($result->getSettings());
                 }
-                if ($downContext instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriod && $result instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriod) {
+                if ($downContext instanceof CarbonPeriod && $result instanceof CarbonPeriod) {
                     if ($context !== $result) {
                         $downContext = $downContext->copy();
                     }
@@ -139,13 +139,13 @@ trait Mixin
     {
         return 'return new class() extends ' . static::class . ' {use ' . $trait . ';};';
     }
-    private static function getMixableMethods(self $context) : \Generator
+    private static function getMixableMethods(self $context): Generator
     {
-        foreach (\get_class_methods($context) as $name) {
-            if (\method_exists(static::class, $name)) {
+        foreach (get_class_methods($context) as $name) {
+            if (method_exists(static::class, $name)) {
                 continue;
             }
-            (yield $name);
+            yield $name;
         }
     }
     /**
@@ -164,7 +164,7 @@ trait Mixin
         try {
             return $callable();
         } finally {
-            \array_pop(static::$macroContextStack);
+            array_pop(static::$macroContextStack);
         }
     }
     /**
@@ -174,7 +174,7 @@ trait Mixin
      */
     protected static function context()
     {
-        return \end(static::$macroContextStack) ?: null;
+        return end(static::$macroContextStack) ?: null;
     }
     /**
      * Return the current context from inside a macro callee or a new one if static.
@@ -183,6 +183,6 @@ trait Mixin
      */
     protected static function this()
     {
-        return \end(static::$macroContextStack) ?: new static();
+        return end(static::$macroContextStack) ?: new static();
     }
 }

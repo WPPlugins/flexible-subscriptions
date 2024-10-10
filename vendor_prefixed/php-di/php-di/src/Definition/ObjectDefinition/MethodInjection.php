@@ -9,7 +9,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class MethodInjection implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition
+class MethodInjection implements Definition
 {
     /**
      * @var string
@@ -24,18 +24,18 @@ class MethodInjection implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definit
         $this->methodName = $methodName;
         $this->parameters = $parameters;
     }
-    public static function constructor(array $parameters = []) : self
+    public static function constructor(array $parameters = []): self
     {
         return new self('__construct', $parameters);
     }
-    public function getMethodName() : string
+    public function getMethodName(): string
     {
         return $this->methodName;
     }
     /**
      * @return mixed[]
      */
-    public function getParameters() : array
+    public function getParameters(): array
     {
         return $this->parameters;
     }
@@ -51,7 +51,7 @@ class MethodInjection implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definit
         // In case of conflicts, the current definition prevails.
         $this->parameters = $this->parameters + $definition->parameters;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return '';
     }
@@ -61,13 +61,13 @@ class MethodInjection implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definit
     }
     public function replaceNestedDefinitions(callable $replacer)
     {
-        $this->parameters = \array_map($replacer, $this->parameters);
+        $this->parameters = array_map($replacer, $this->parameters);
     }
     /**
      * {@inheritdoc}
      */
     public function __toString()
     {
-        return \sprintf('method(%s)', $this->methodName);
+        return sprintf('method(%s)', $this->methodName);
     }
 }

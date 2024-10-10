@@ -13,7 +13,7 @@ use Exception;
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class ArrayResolver implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver
+class ArrayResolver implements DefinitionResolver
 {
     /**
      * @var DefinitionResolver
@@ -22,7 +22,7 @@ class ArrayResolver implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definitio
     /**
      * @param DefinitionResolver $definitionResolver Used to resolve nested definitions.
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver $definitionResolver)
+    public function __construct(DefinitionResolver $definitionResolver)
     {
         $this->definitionResolver = $definitionResolver;
     }
@@ -33,29 +33,29 @@ class ArrayResolver implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definitio
      *
      * @param ArrayDefinition $definition
      */
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = []) : array
+    public function resolve(Definition $definition, array $parameters = []): array
     {
         $values = $definition->getValues();
         // Resolve nested definitions
-        \array_walk_recursive($values, function (&$value, $key) use($definition) {
-            if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        array_walk_recursive($values, function (&$value, $key) use ($definition) {
+            if ($value instanceof Definition) {
                 $value = $this->resolveDefinition($value, $definition, $key);
             }
         });
         return $values;
     }
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = []) : bool
+    public function isResolvable(Definition $definition, array $parameters = []): bool
     {
         return \true;
     }
-    private function resolveDefinition(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $value, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ArrayDefinition $definition, $key)
+    private function resolveDefinition(Definition $value, ArrayDefinition $definition, $key)
     {
         try {
             return $this->definitionResolver->resolve($value);
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException $e) {
+        } catch (DependencyException $e) {
             throw $e;
-        } catch (\Exception $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException(\sprintf('Error while resolving %s[%s]. %s', $definition->getName(), $key, $e->getMessage()), 0, $e);
+        } catch (Exception $e) {
+            throw new DependencyException(sprintf('Error while resolving %s[%s]. %s', $definition->getName(), $key, $e->getMessage()), 0, $e);
         }
     }
 }

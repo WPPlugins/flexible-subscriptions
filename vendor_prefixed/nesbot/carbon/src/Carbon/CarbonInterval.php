@@ -184,7 +184,7 @@ use Throwable;
  * @method $this ceilMicrosecond(int|float $precision = 1) Ceil the current instance microsecond with given precision.
  * @method $this ceilMicroseconds(int|float $precision = 1) Ceil the current instance microsecond with given precision.
  */
-class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonConverterInterface
+class CarbonInterval extends DateInterval implements CarbonConverterInterface
 {
     use IntervalRounding;
     use IntervalStep;
@@ -276,13 +276,13 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     {
         return static::$cascadeFactors ?: static::getDefaultCascadeFactors();
     }
-    protected static function getDefaultCascadeFactors() : array
+    protected static function getDefaultCascadeFactors(): array
     {
-        return ['milliseconds' => [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND, 'microseconds'], 'seconds' => [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MILLISECONDS_PER_SECOND, 'milliseconds'], 'minutes' => [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::SECONDS_PER_MINUTE, 'seconds'], 'hours' => [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MINUTES_PER_HOUR, 'minutes'], 'dayz' => [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::HOURS_PER_DAY, 'hours'], 'weeks' => [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::DAYS_PER_WEEK, 'dayz'], 'months' => [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::WEEKS_PER_MONTH, 'weeks'], 'years' => [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MONTHS_PER_YEAR, 'months']];
+        return ['milliseconds' => [Carbon::MICROSECONDS_PER_MILLISECOND, 'microseconds'], 'seconds' => [Carbon::MILLISECONDS_PER_SECOND, 'milliseconds'], 'minutes' => [Carbon::SECONDS_PER_MINUTE, 'seconds'], 'hours' => [Carbon::MINUTES_PER_HOUR, 'minutes'], 'dayz' => [Carbon::HOURS_PER_DAY, 'hours'], 'weeks' => [Carbon::DAYS_PER_WEEK, 'dayz'], 'months' => [Carbon::WEEKS_PER_MONTH, 'weeks'], 'years' => [Carbon::MONTHS_PER_YEAR, 'months']];
     }
     private static function standardizeUnit($unit)
     {
-        $unit = \rtrim($unit, 'sz') . 's';
+        $unit = rtrim($unit, 'sz') . 's';
         return $unit === 'days' ? 'dayz' : $unit;
     }
     private static function getFlipCascadeFactors()
@@ -313,7 +313,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      * code including the third-party dependencies that also may use Carbon will
      * adopt the new behavior.
      */
-    public static function enableFloatSetters(bool $floatSettersEnabled = \true) : void
+    public static function enableFloatSetters(bool $floatSettersEnabled = \true): void
     {
         self::$floatSettersEnabled = $floatSettersEnabled;
     }
@@ -336,18 +336,18 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public function __construct($years = 1, $months = null, $weeks = null, $days = null, $hours = null, $minutes = null, $seconds = null, $microseconds = null)
     {
-        if ($years instanceof \Closure) {
+        if ($years instanceof Closure) {
             $this->step = $years;
             $years = null;
         }
-        if ($years instanceof \DateInterval) {
+        if ($years instanceof DateInterval) {
             parent::__construct(static::getDateIntervalSpec($years));
             $this->f = $years->f;
             self::copyNegativeUnits($years, $this);
             return;
         }
         $spec = $years;
-        $isStringSpec = \is_string($spec) && !\preg_match('/^[\\d.]/', $spec);
+        $isStringSpec = \is_string($spec) && !preg_match('/^[\d.]/', $spec);
         if (!$isStringSpec || (float) $years) {
             $spec = static::PERIOD_PREFIX;
             $spec .= $years > 0 ? $years . static::PERIOD_YEARS : '';
@@ -369,22 +369,22 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         }
         try {
             parent::__construct($spec);
-        } catch (\Throwable $exception) {
+        } catch (Throwable $exception) {
             try {
                 parent::__construct('PT0S');
                 if ($isStringSpec) {
-                    if (!\preg_match('/^P
-                        (?:(?<year>[+-]?\\d*(?:\\.\\d+)?)Y)?
-                        (?:(?<month>[+-]?\\d*(?:\\.\\d+)?)M)?
-                        (?:(?<week>[+-]?\\d*(?:\\.\\d+)?)W)?
-                        (?:(?<day>[+-]?\\d*(?:\\.\\d+)?)D)?
+                    if (!preg_match('/^P
+                        (?:(?<year>[+-]?\d*(?:\.\d+)?)Y)?
+                        (?:(?<month>[+-]?\d*(?:\.\d+)?)M)?
+                        (?:(?<week>[+-]?\d*(?:\.\d+)?)W)?
+                        (?:(?<day>[+-]?\d*(?:\.\d+)?)D)?
                         (?:T
-                            (?:(?<hour>[+-]?\\d*(?:\\.\\d+)?)H)?
-                            (?:(?<minute>[+-]?\\d*(?:\\.\\d+)?)M)?
-                            (?:(?<second>[+-]?\\d*(?:\\.\\d+)?)S)?
+                            (?:(?<hour>[+-]?\d*(?:\.\d+)?)H)?
+                            (?:(?<minute>[+-]?\d*(?:\.\d+)?)M)?
+                            (?:(?<second>[+-]?\d*(?:\.\d+)?)S)?
                         )?
                     $/x', $spec, $match)) {
-                        throw new \InvalidArgumentException("Invalid duration: {$spec}");
+                        throw new InvalidArgumentException("Invalid duration: {$spec}");
                     }
                     $years = (float) ($match['year'] ?? 0);
                     $this->assertSafeForInteger('year', $years);
@@ -412,12 +412,12 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                 if ((float) $this->y !== $years || (float) $this->m !== $months || (float) $this->d !== $totalDays || (float) $this->h !== $hours || (float) $this->i !== $minutes || (float) $this->s !== $seconds) {
                     $this->add(static::fromString($years - $this->y . ' years ' . ($months - $this->m) . ' months ' . ($totalDays - $this->d) . ' days ' . ($hours - $this->h) . ' hours ' . ($minutes - $this->i) . ' minutes ' . ($seconds - $this->s) . ' seconds '));
                 }
-            } catch (\Throwable $secondException) {
-                throw $secondException instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\OutOfRangeException ? $secondException : $exception;
+            } catch (Throwable $secondException) {
+                throw $secondException instanceof OutOfRangeException ? $secondException : $exception;
             }
         }
         if ($microseconds !== null) {
-            $this->f = $microseconds / \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_SECOND;
+            $this->f = $microseconds / Carbon::MICROSECONDS_PER_SECOND;
         }
     }
     /**
@@ -457,7 +457,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         if ($factor) {
             return $factor;
         }
-        static $defaults = ['month' => ['year' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MONTHS_PER_YEAR], 'week' => ['month' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::WEEKS_PER_MONTH], 'day' => ['week' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::DAYS_PER_WEEK], 'hour' => ['day' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::HOURS_PER_DAY], 'minute' => ['hour' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MINUTES_PER_HOUR], 'second' => ['minute' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::SECONDS_PER_MINUTE], 'millisecond' => ['second' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MILLISECONDS_PER_SECOND], 'microsecond' => ['millisecond' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND]];
+        static $defaults = ['month' => ['year' => Carbon::MONTHS_PER_YEAR], 'week' => ['month' => Carbon::WEEKS_PER_MONTH], 'day' => ['week' => Carbon::DAYS_PER_WEEK], 'hour' => ['day' => Carbon::HOURS_PER_DAY], 'minute' => ['hour' => Carbon::MINUTES_PER_HOUR], 'second' => ['minute' => Carbon::SECONDS_PER_MINUTE], 'millisecond' => ['second' => Carbon::MILLISECONDS_PER_SECOND], 'microsecond' => ['millisecond' => Carbon::MICROSECONDS_PER_MILLISECOND]];
         return $defaults[$source][$target] ?? null;
     }
     /**
@@ -467,7 +467,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public static function getDaysPerWeek()
     {
-        return static::getFactor('dayz', 'weeks') ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::DAYS_PER_WEEK;
+        return static::getFactor('dayz', 'weeks') ?: Carbon::DAYS_PER_WEEK;
     }
     /**
      * Returns current config for hours per day.
@@ -476,7 +476,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public static function getHoursPerDay()
     {
-        return static::getFactor('hours', 'dayz') ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::HOURS_PER_DAY;
+        return static::getFactor('hours', 'dayz') ?: Carbon::HOURS_PER_DAY;
     }
     /**
      * Returns current config for minutes per hour.
@@ -485,7 +485,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public static function getMinutesPerHour()
     {
-        return static::getFactor('minutes', 'hours') ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MINUTES_PER_HOUR;
+        return static::getFactor('minutes', 'hours') ?: Carbon::MINUTES_PER_HOUR;
     }
     /**
      * Returns current config for seconds per minute.
@@ -494,7 +494,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public static function getSecondsPerMinute()
     {
-        return static::getFactor('seconds', 'minutes') ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::SECONDS_PER_MINUTE;
+        return static::getFactor('seconds', 'minutes') ?: Carbon::SECONDS_PER_MINUTE;
     }
     /**
      * Returns current config for microseconds per second.
@@ -503,7 +503,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public static function getMillisecondsPerSecond()
     {
-        return static::getFactor('milliseconds', 'seconds') ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MILLISECONDS_PER_SECOND;
+        return static::getFactor('milliseconds', 'seconds') ?: Carbon::MILLISECONDS_PER_SECOND;
     }
     /**
      * Returns current config for microseconds per second.
@@ -512,7 +512,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public static function getMicrosecondsPerMillisecond()
     {
-        return static::getFactor('microseconds', 'milliseconds') ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND;
+        return static::getFactor('microseconds', 'milliseconds') ?: Carbon::MICROSECONDS_PER_MILLISECOND;
     }
     /**
      * Create a new CarbonInterval instance from specific values.
@@ -555,33 +555,33 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     public static function createFromFormat(string $format, ?string $interval)
     {
         $instance = new static(0);
-        $length = \mb_strlen($format);
-        if (\preg_match('/s([,.])([uv])$/', $format, $match)) {
-            $interval = \explode($match[1], $interval);
+        $length = mb_strlen($format);
+        if (preg_match('/s([,.])([uv])$/', $format, $match)) {
+            $interval = explode($match[1], $interval);
             $index = \count($interval) - 1;
-            $interval[$index] = \str_pad($interval[$index], $match[2] === 'v' ? 3 : 6, '0');
-            $interval = \implode($match[1], $interval);
+            $interval[$index] = str_pad($interval[$index], $match[2] === 'v' ? 3 : 6, '0');
+            $interval = implode($match[1], $interval);
         }
         $interval = $interval ?? '';
         for ($index = 0; $index < $length; $index++) {
-            $expected = \mb_substr($format, $index, 1);
-            $nextCharacter = \mb_substr($interval, 0, 1);
+            $expected = mb_substr($format, $index, 1);
+            $nextCharacter = mb_substr($interval, 0, 1);
             $unit = static::$formats[$expected] ?? null;
             if ($unit) {
-                if (!\preg_match('/^-?\\d+/', $interval, $match)) {
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\ParseErrorException('number', $nextCharacter);
+                if (!preg_match('/^-?\d+/', $interval, $match)) {
+                    throw new ParseErrorException('number', $nextCharacter);
                 }
-                $interval = \mb_substr($interval, \mb_strlen($match[0]));
+                $interval = mb_substr($interval, mb_strlen($match[0]));
                 $instance->{$unit} += (int) $match[0];
                 continue;
             }
             if ($nextCharacter !== $expected) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\ParseErrorException("'{$expected}'", $nextCharacter, 'Allowed substitutes for interval formats are ' . \implode(', ', \array_keys(static::$formats)) . "\n" . 'See https://php.net/manual/en/function.date.php for their meaning');
+                throw new ParseErrorException("'{$expected}'", $nextCharacter, 'Allowed substitutes for interval formats are ' . implode(', ', array_keys(static::$formats)) . "\n" . 'See https://php.net/manual/en/function.date.php for their meaning');
             }
-            $interval = \mb_substr($interval, 1);
+            $interval = mb_substr($interval, 1);
         }
         if ($interval !== '') {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\ParseErrorException('end of string', $interval);
+            throw new ParseErrorException('end of string', $interval);
         }
         return $instance;
     }
@@ -623,14 +623,14 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             $interval = new static(0);
             $localStrictModeEnabled = $interval->localStrictModeEnabled;
             $interval->localStrictModeEnabled = \true;
-            $result = static::hasMacro($method) ? static::bindMacroContext(null, function () use(&$method, &$parameters, &$interval) {
+            $result = static::hasMacro($method) ? static::bindMacroContext(null, function () use (&$method, &$parameters, &$interval) {
                 return $interval->callMacro($method, $parameters);
             }) : $interval->{$method}(...$parameters);
             $interval->localStrictModeEnabled = $localStrictModeEnabled;
             return $result;
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\BadFluentSetterException $exception) {
-            if (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::isStrictModeEnabled()) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\BadFluentConstructorException($method, 0, $exception);
+        } catch (BadFluentSetterException $exception) {
+            if (Carbon::isStrictModeEnabled()) {
+                throw new BadFluentConstructorException($method, 0, $exception);
             }
             return null;
         }
@@ -657,7 +657,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     protected static function this()
     {
-        return \end(static::$macroContextStack) ?: new static(0);
+        return end(static::$macroContextStack) ?: new static(0);
     }
     /**
      * Creates a CarbonInterval from string.
@@ -699,13 +699,13 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         $seconds = 0;
         $milliseconds = 0;
         $microseconds = 0;
-        $pattern = '/(\\d+(?:\\.\\d+)?)\\h*([^\\d\\h]*)/i';
-        \preg_match_all($pattern, $intervalDefinition, $parts, \PREG_SET_ORDER);
-        while ([$part, $value, $unit] = \array_shift($parts)) {
+        $pattern = '/(\d+(?:\.\d+)?)\h*([^\d\h]*)/i';
+        preg_match_all($pattern, $intervalDefinition, $parts, \PREG_SET_ORDER);
+        while ([$part, $value, $unit] = array_shift($parts)) {
             $intValue = (int) $value;
             $fraction = (float) $value - $intValue;
             // Fix calculation precision
-            switch (\round($fraction, 6)) {
+            switch (round($fraction, 6)) {
                 case 1:
                     $fraction = 0;
                     $intValue++;
@@ -714,18 +714,18 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                     $fraction = 0;
                     break;
             }
-            switch ($unit === 'µs' ? 'µs' : \strtolower($unit)) {
+            switch ($unit === 'µs' ? 'µs' : strtolower($unit)) {
                 case 'millennia':
                 case 'millennium':
-                    $years += $intValue * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::YEARS_PER_MILLENNIUM;
+                    $years += $intValue * CarbonInterface::YEARS_PER_MILLENNIUM;
                     break;
                 case 'century':
                 case 'centuries':
-                    $years += $intValue * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::YEARS_PER_CENTURY;
+                    $years += $intValue * CarbonInterface::YEARS_PER_CENTURY;
                     break;
                 case 'decade':
                 case 'decades':
-                    $years += $intValue * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::YEARS_PER_DECADE;
+                    $years += $intValue * CarbonInterface::YEARS_PER_DECADE;
                     break;
                 case 'year':
                 case 'years':
@@ -736,7 +736,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                     break;
                 case 'quarter':
                 case 'quarters':
-                    $months += $intValue * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::MONTHS_PER_QUARTER;
+                    $months += $intValue * CarbonInterface::MONTHS_PER_QUARTER;
                     break;
                 case 'month':
                 case 'months':
@@ -790,7 +790,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                 case 'ms':
                     $milliseconds += $intValue;
                     if ($fraction) {
-                        $microseconds += \round($fraction * static::getMicrosecondsPerMillisecond());
+                        $microseconds += round($fraction * static::getMicrosecondsPerMillisecond());
                     }
                     break;
                 case 'microsecond':
@@ -800,10 +800,10 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                     $microseconds += $intValue;
                     break;
                 default:
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidIntervalException(\sprintf('Invalid part %s in definition %s', $part, $intervalDefinition));
+                    throw new InvalidIntervalException(sprintf('Invalid part %s in definition %s', $part, $intervalDefinition));
             }
         }
-        return new static($years, $months, $weeks, $days, $hours, $minutes, $seconds, $milliseconds * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND + $microseconds);
+        return new static($years, $months, $weeks, $days, $hours, $minutes, $seconds, $milliseconds * Carbon::MICROSECONDS_PER_MILLISECOND + $microseconds);
     }
     /**
      * Creates a CarbonInterval from string using a different locale.
@@ -815,26 +815,26 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public static function parseFromLocale($interval, $locale = null)
     {
-        return static::fromString(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::translateTimeString($interval, $locale ?: static::getLocale(), 'en'));
+        return static::fromString(Carbon::translateTimeString($interval, $locale ?: static::getLocale(), 'en'));
     }
-    private static function castIntervalToClass(\DateInterval $interval, string $className, array $skip = [])
+    private static function castIntervalToClass(DateInterval $interval, string $className, array $skip = [])
     {
-        $mainClass = \DateInterval::class;
-        if (!\is_a($className, $mainClass, \true)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidCastException("{$className} is not a sub-class of {$mainClass}.");
+        $mainClass = DateInterval::class;
+        if (!is_a($className, $mainClass, \true)) {
+            throw new InvalidCastException("{$className} is not a sub-class of {$mainClass}.");
         }
         $microseconds = $interval->f;
         $instance = new $className(static::getDateIntervalSpec($interval, \false, $skip));
         if ($microseconds) {
             $instance->f = $microseconds;
         }
-        if ($interval instanceof self && \is_a($className, self::class, \true)) {
+        if ($interval instanceof self && is_a($className, self::class, \true)) {
             self::copyStep($interval, $instance);
         }
         self::copyNegativeUnits($interval, $instance);
         return $instance;
     }
-    private static function copyNegativeUnits(\DateInterval $from, \DateInterval $to) : void
+    private static function copyNegativeUnits(DateInterval $from, DateInterval $to): void
     {
         $to->invert = $from->invert;
         foreach (['y', 'm', 'd', 'h', 'i', 's'] as $unit) {
@@ -843,7 +843,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             }
         }
     }
-    private static function copyStep(self $from, self $to) : void
+    private static function copyStep(self $from, self $to): void
     {
         $to->setStep($from->getStep());
     }
@@ -870,7 +870,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return static
      */
-    public static function instance(\DateInterval $interval, array $skip = [], bool $skipCopy = \false)
+    public static function instance(DateInterval $interval, array $skip = [], bool $skipCopy = \false)
     {
         if ($skipCopy && $interval instanceof static) {
             return $interval;
@@ -894,12 +894,12 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     public static function make($interval, $unit = null, bool $skipCopy = \false)
     {
         if ($unit) {
-            $interval = "{$interval} " . \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::pluralUnit($unit);
+            $interval = "{$interval} " . Carbon::pluralUnit($unit);
         }
-        if ($interval instanceof \DateInterval) {
+        if ($interval instanceof DateInterval) {
             return static::instance($interval, [], $skipCopy);
         }
-        if ($interval instanceof \Closure) {
+        if ($interval instanceof Closure) {
             return new static($interval);
         }
         if (!\is_string($interval)) {
@@ -909,18 +909,18 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     }
     protected static function makeFromString(string $interval)
     {
-        $interval = \preg_replace('/\\s+/', ' ', \trim($interval));
-        if (\preg_match('/^P[T\\d]/', $interval)) {
+        $interval = preg_replace('/\s+/', ' ', trim($interval));
+        if (preg_match('/^P[T\d]/', $interval)) {
             return new static($interval);
         }
-        if (\preg_match('/^(?:\\h*\\d+(?:\\.\\d+)?\\h*[a-z]+)+$/i', $interval)) {
+        if (preg_match('/^(?:\h*\d+(?:\.\d+)?\h*[a-z]+)+$/i', $interval)) {
             return static::fromString($interval);
         }
         // @codeCoverageIgnoreStart
         try {
             /** @var static $interval */
             $interval = static::createFromDateString($interval);
-        } catch (\DateMalformedIntervalStringException $e) {
+        } catch (DateMalformedIntervalStringException $e) {
             return null;
         }
         // @codeCoverageIgnoreEnd
@@ -945,8 +945,8 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     #[ReturnTypeWillChange]
     public static function createFromDateString($time)
     {
-        $interval = @parent::createFromDateString(\strtr($time, [',' => ' ', ' and ' => ' ']));
-        if ($interval instanceof \DateInterval) {
+        $interval = @parent::createFromDateString(strtr($time, [',' => ' ', ' and ' => ' ']));
+        if ($interval instanceof DateInterval) {
             $interval = static::instance($interval);
         }
         return $interval;
@@ -965,8 +965,8 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public function get($name)
     {
-        if (\str_starts_with($name, 'total')) {
-            return $this->total(\substr($name, 5));
+        if (str_starts_with($name, 'total')) {
+            return $this->total(substr($name, 5));
         }
         switch ($name) {
             case 'years':
@@ -983,12 +983,12 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                 return $this->s;
             case 'milli':
             case 'milliseconds':
-                return (int) (\round($this->f * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_SECOND) / \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND);
+                return (int) (round($this->f * Carbon::MICROSECONDS_PER_SECOND) / Carbon::MICROSECONDS_PER_MILLISECOND);
             case 'micro':
             case 'microseconds':
-                return (int) \round($this->f * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_SECOND);
+                return (int) round($this->f * Carbon::MICROSECONDS_PER_SECOND);
             case 'microExcludeMilli':
-                return (int) \round($this->f * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_SECOND) % \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND;
+                return (int) round($this->f * Carbon::MICROSECONDS_PER_SECOND) % Carbon::MICROSECONDS_PER_MILLISECOND;
             case 'weeks':
                 return (int) ($this->d / (int) static::getDaysPerWeek());
             case 'daysExcludeWeeks':
@@ -997,7 +997,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             case 'locale':
                 return $this->getTranslatorLocale();
             default:
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownGetterException($name);
+                throw new UnknownGetterException($name);
         }
     }
     /**
@@ -1027,7 +1027,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     {
         $properties = \is_array($name) ? $name : [$name => $value];
         foreach ($properties as $key => $value) {
-            switch (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::singularUnit(\rtrim($key, 'z'))) {
+            switch (Carbon::singularUnit(rtrim($key, 'z'))) {
                 case 'year':
                     $this->checkIntegerValue($key, $value);
                     $this->y = $value;
@@ -1075,15 +1075,15 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                     break;
                 case 'milli':
                 case 'millisecond':
-                    $this->microseconds = $value * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND + $this->microseconds % \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND;
+                    $this->microseconds = $value * Carbon::MICROSECONDS_PER_MILLISECOND + $this->microseconds % Carbon::MICROSECONDS_PER_MILLISECOND;
                     break;
                 case 'micro':
                 case 'microsecond':
-                    $this->f = $value / \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_SECOND;
+                    $this->f = $value / Carbon::MICROSECONDS_PER_SECOND;
                     break;
                 default:
-                    if ($this->localStrictModeEnabled ?? \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::isStrictModeEnabled()) {
-                        throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownSetterException($key);
+                    if ($this->localStrictModeEnabled ?? Carbon::isStrictModeEnabled()) {
+                        throw new UnknownSetterException($key);
                     }
                     $this->{$key} = $value;
             }
@@ -1203,7 +1203,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     protected function callMacro($name, $parameters)
     {
         $macro = static::$macros[$name];
-        if ($macro instanceof \Closure) {
+        if ($macro instanceof Closure) {
             $boundMacro = @$macro->bindTo($this, static::class) ?: @$macro->bindTo(null, static::class);
             return ($boundMacro ?: $macro)(...$parameters);
         }
@@ -1225,7 +1225,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     public function __call($method, $parameters)
     {
         if (static::hasMacro($method)) {
-            return static::bindMacroContext($this, function () use(&$method, &$parameters) {
+            return static::bindMacroContext($this, function () use (&$method, &$parameters) {
                 return $this->callMacro($method, $parameters);
             });
         }
@@ -1233,16 +1233,16 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         if ($roundedValue !== null) {
             return $roundedValue;
         }
-        if (\preg_match('/^(?<method>add|sub)(?<unit>[A-Z].*)$/', $method, $match)) {
-            $value = $this->getMagicParameter($parameters, 0, \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::pluralUnit($match['unit']), 0);
+        if (preg_match('/^(?<method>add|sub)(?<unit>[A-Z].*)$/', $method, $match)) {
+            $value = $this->getMagicParameter($parameters, 0, Carbon::pluralUnit($match['unit']), 0);
             return $this->{$match['method']}($value, $match['unit']);
         }
-        $value = $this->getMagicParameter($parameters, 0, \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::pluralUnit($method), 1);
+        $value = $this->getMagicParameter($parameters, 0, Carbon::pluralUnit($method), 1);
         try {
             $this->set($method, $value);
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownSetterException $exception) {
-            if ($this->localStrictModeEnabled ?? \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::isStrictModeEnabled()) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\BadFluentSetterException($method, 0, $exception);
+        } catch (UnknownSetterException $exception) {
+            if ($this->localStrictModeEnabled ?? Carbon::isStrictModeEnabled()) {
+                throw new BadFluentSetterException($method, 0, $exception);
             }
         }
         return $this;
@@ -1256,7 +1256,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             return ['parts' => $short, 'short' => \false];
         }
         if (\is_bool($syntax)) {
-            return ['short' => $syntax, 'syntax' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_ABSOLUTE];
+            return ['short' => $syntax, 'syntax' => CarbonInterface::DIFF_ABSOLUTE];
         }
         return [];
     }
@@ -1277,12 +1277,12 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         $aUnit = \false;
         $minimumUnit = 's';
         $skip = [];
-        \extract($this->getForHumansInitialVariables($syntax, $short));
-        $skip = \array_map('strtolower', \array_filter((array) $skip, static function ($value) {
+        extract($this->getForHumansInitialVariables($syntax, $short));
+        $skip = array_map('strtolower', array_filter((array) $skip, static function ($value) {
             return \is_string($value) && $value !== '';
         }));
         if ($syntax === null) {
-            $syntax = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_ABSOLUTE;
+            $syntax = CarbonInterface::DIFF_ABSOLUTE;
         }
         if ($parts === -1) {
             $parts = \INF;
@@ -1296,7 +1296,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             $join = [$default, $this->getTranslationMessage('list.1') ?? $default];
         }
         if ($altNumbers && $altNumbers !== \true) {
-            $language = new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Language($this->locale);
+            $language = new Language($this->locale);
             $altNumbers = \in_array($language->getCode(), (array) $altNumbers, \true);
         }
         if (\is_array($join)) {
@@ -1304,12 +1304,12 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             if ($default !== ' ') {
                 $optionalSpace = '';
             }
-            $join = function ($list) use($default, $last) {
+            $join = function ($list) use ($default, $last) {
                 if (\count($list) < 2) {
-                    return \implode('', $list);
+                    return implode('', $list);
                 }
-                $end = \array_pop($list);
-                return \implode($default, $list) . $last . $end;
+                $end = array_pop($list);
+                return implode($default, $list) . $last . $end;
             };
         }
         if (\is_string($join)) {
@@ -1317,22 +1317,22 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                 $optionalSpace = '';
             }
             $glue = $join;
-            $join = function ($list) use($glue) {
-                return \implode($glue, $list);
+            $join = function ($list) use ($glue) {
+                return implode($glue, $list);
             };
         }
         $interpolations = [':optional-space' => $optionalSpace];
         return [$syntax, $short, $parts, $options, $join, $aUnit, $altNumbers, $interpolations, $minimumUnit, $skip];
     }
-    protected static function getRoundingMethodFromOptions(int $options) : ?string
+    protected static function getRoundingMethodFromOptions(int $options): ?string
     {
-        if ($options & \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::ROUND) {
+        if ($options & CarbonInterface::ROUND) {
             return 'round';
         }
-        if ($options & \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::CEIL) {
+        if ($options & CarbonInterface::CEIL) {
             return 'ceil';
         }
-        if ($options & \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::FLOOR) {
+        if ($options & CarbonInterface::FLOOR) {
             return 'floor';
         }
         return null;
@@ -1353,7 +1353,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public function getNonZeroValues()
     {
-        return \array_filter($this->toArray(), 'intval');
+        return array_filter($this->toArray(), 'intval');
     }
     /**
      * Returns interval values as an array where key are the unit names and values the counts
@@ -1367,7 +1367,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         if ($nonZeroValues === []) {
             return [];
         }
-        $keys = \array_keys($nonZeroValues);
+        $keys = array_keys($nonZeroValues);
         $firstKey = $keys[0];
         $lastKey = $keys[\count($keys) - 1];
         $values = [];
@@ -1434,9 +1434,9 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     {
         [$syntax, $short, $parts, $options, $join, $aUnit, $altNumbers, $interpolations, $minimumUnit, $skip] = $this->getForHumansParameters($syntax, $short, $parts, $options);
         $interval = [];
-        $syntax = (int) ($syntax ?? \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_ABSOLUTE);
-        $absolute = $syntax === \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_ABSOLUTE;
-        $relativeToNow = $syntax === \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_RELATIVE_TO_NOW;
+        $syntax = (int) ($syntax ?? CarbonInterface::DIFF_ABSOLUTE);
+        $absolute = $syntax === CarbonInterface::DIFF_ABSOLUTE;
+        $relativeToNow = $syntax === CarbonInterface::DIFF_RELATIVE_TO_NOW;
         $count = 1;
         $unit = $short ? 's' : 'second';
         $isFuture = $this->invert === 1;
@@ -1444,7 +1444,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         $declensionMode = null;
         /** @var \Symfony\Component\Translation\Translator $translator */
         $translator = $this->getLocalTranslator();
-        $handleDeclensions = function ($unit, $count, $index = 0, $parts = 1) use($interpolations, $transId, $translator, $altNumbers, $absolute, &$declensionMode) {
+        $handleDeclensions = function ($unit, $count, $index = 0, $parts = 1) use ($interpolations, $transId, $translator, $altNumbers, $absolute, &$declensionMode) {
             if (!$absolute) {
                 $declensionMode = $declensionMode ?? $this->translate($transId . '_mode');
                 if ($this->needsDeclension($declensionMode, $index, $parts)) {
@@ -1466,8 +1466,8 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         $method = static::getRoundingMethodFromOptions($options);
         if ($method) {
             $previousCount = \INF;
-            while (\count($intervalValues->getNonZeroValues()) > $parts && ($count = \count($keys = \array_keys($intervalValues->getValuesSequence()))) > 1) {
-                $index = \min($count, $previousCount - 1) - 2;
+            while (\count($intervalValues->getNonZeroValues()) > $parts && ($count = \count($keys = array_keys($intervalValues->getValuesSequence()))) > 1) {
+                $index = min($count, $previousCount - 1) - 2;
                 if ($index < 0) {
                     break;
                 }
@@ -1479,13 +1479,13 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         if (!empty($skip)) {
             foreach ($diffIntervalArray as $index => &$unitData) {
                 $nextIndex = $index + 1;
-                if ($unitData['value'] && isset($diffIntervalArray[$nextIndex]) && \count(\array_intersect([$unitData['unit'], $unitData['unit'] . 's', $unitData['unitShort']], $skip))) {
+                if ($unitData['value'] && isset($diffIntervalArray[$nextIndex]) && \count(array_intersect([$unitData['unit'], $unitData['unit'] . 's', $unitData['unitShort']], $skip))) {
                     $diffIntervalArray[$nextIndex]['value'] += $unitData['value'] * self::getFactorWithDefault($diffIntervalArray[$nextIndex]['unit'], $unitData['unit']);
                     $unitData['value'] = 0;
                 }
             }
         }
-        $transChoice = function ($short, $unitData, $index, $parts) use($absolute, $handleDeclensions, $translator, $aUnit, $altNumbers, $interpolations) {
+        $transChoice = function ($short, $unitData, $index, $parts) use ($absolute, $handleDeclensions, $translator, $aUnit, $altNumbers, $interpolations) {
             $count = $unitData['value'];
             if ($short) {
                 $result = $handleDeclensions($unitData['unitShort'], $count, $index, $parts);
@@ -1509,7 +1509,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                 $unit = $short ? $diffIntervalData['unitShort'] : $diffIntervalData['unit'];
                 $count = $diffIntervalData['value'];
                 $interval[] = [$short, $diffIntervalData];
-            } elseif ($options & \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::SEQUENTIAL_PARTS_ONLY && \count($interval) > 0) {
+            } elseif ($options & CarbonInterface::SEQUENTIAL_PARTS_ONLY && \count($interval) > 0) {
                 break;
             }
             // break the loop after we get the required number of parts in array
@@ -1527,14 +1527,14 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             $item = $transChoice($item[0], $item[1], $index, $actualParts);
         }
         if (\count($interval) === 0) {
-            if ($relativeToNow && $options & \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::JUST_NOW) {
+            if ($relativeToNow && $options & CarbonInterface::JUST_NOW) {
                 $key = 'diff_now';
                 $translation = $this->translate($key, $interpolations, null, $translator);
                 if ($translation !== $key) {
                     return $translation;
                 }
             }
-            $count = $options & \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::NO_ZERO_DIFF ? 1 : 0;
+            $count = $options & CarbonInterface::NO_ZERO_DIFF ? 1 : 0;
             $unit = $fallbackUnit[$short ? 1 : 0];
             $interval[] = $this->translate($unit, $interpolations, $count, $translator, $altNumbers);
         }
@@ -1548,14 +1548,14 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         $transId = $relativeToNow ? $isFuture ? 'from_now' : 'ago' : ($isFuture ? 'after' : 'before');
         if ($parts === 1) {
             if ($relativeToNow && $unit === 'day') {
-                if ($count === 1 && $options & \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::ONE_DAY_WORDS) {
+                if ($count === 1 && $options & CarbonInterface::ONE_DAY_WORDS) {
                     $key = $isFuture ? 'diff_tomorrow' : 'diff_yesterday';
                     $translation = $this->translate($key, $interpolations, null, $translator);
                     if ($translation !== $key) {
                         return $translation;
                     }
                 }
-                if ($count === 2 && $options & \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::TWO_DAY_WORDS) {
+                if ($count === 2 && $options & CarbonInterface::TWO_DAY_WORDS) {
                     $key = $isFuture ? 'diff_after_tomorrow' : 'diff_before_yesterday';
                     $translation = $this->translate($key, $interpolations, null, $translator);
                     if ($translation !== $key) {
@@ -1567,7 +1567,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             $time = ($aTime ?: $handleDeclensions($unit, $count)) ?: $time;
         }
         $time = [':time' => $time];
-        return $this->translate($transId, \array_merge($time, $interpolations, $time), null, $translator);
+        return $this->translate($transId, array_merge($time, $interpolations, $time), null, $translator);
     }
     /**
      * Format the instance as a string using the forHumans() function.
@@ -1582,7 +1582,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         if (!$format) {
             return $this->forHumans();
         }
-        if ($format instanceof \Closure) {
+        if ($format instanceof Closure) {
             return $format($this);
         }
         return $this->format($format);
@@ -1599,7 +1599,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public function toDateInterval()
     {
-        return self::castIntervalToClass($this, \DateInterval::class);
+        return self::castIntervalToClass($this, DateInterval::class);
     }
     /**
      * Convert the interval to a CarbonPeriod.
@@ -1611,12 +1611,12 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     public function toPeriod(...$params)
     {
         if ($this->tzName) {
-            $tz = \is_string($this->tzName) ? new \DateTimeZone($this->tzName) : $this->tzName;
-            if ($tz instanceof \DateTimeZone) {
-                \array_unshift($params, $tz);
+            $tz = \is_string($this->tzName) ? new DateTimeZone($this->tzName) : $this->tzName;
+            if ($tz instanceof DateTimeZone) {
+                array_unshift($params, $tz);
             }
         }
-        return \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriod::create($this, ...$params);
+        return CarbonPeriod::create($this, ...$params);
     }
     /**
      * Invert the interval.
@@ -1655,16 +1655,16 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public function add($unit, $value = 1)
     {
-        if (\is_numeric($unit)) {
+        if (is_numeric($unit)) {
             [$value, $unit] = [$unit, $value];
         }
-        if (\is_string($unit) && !\preg_match('/^\\s*\\d/', $unit)) {
+        if (\is_string($unit) && !preg_match('/^\s*\d/', $unit)) {
             $unit = "{$value} {$unit}";
             $value = 1;
         }
         $interval = static::make($unit);
         if (!$interval) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidIntervalException('This type of data cannot be added/subtracted.');
+            throw new InvalidIntervalException('This type of data cannot be added/subtracted.');
         }
         if ($value !== 1) {
             $interval->times($value);
@@ -1690,7 +1690,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public function sub($unit, $value = 1)
     {
-        if (\is_numeric($unit)) {
+        if (is_numeric($unit)) {
             [$value, $unit] = [$unit, $value];
         }
         return $this->add($unit, -(float) $value);
@@ -1721,7 +1721,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return $this
      */
-    public function plus($years = 0, $months = 0, $weeks = 0, $days = 0, $hours = 0, $minutes = 0, $seconds = 0, $microseconds = 0) : self
+    public function plus($years = 0, $months = 0, $weeks = 0, $days = 0, $hours = 0, $minutes = 0, $seconds = 0, $microseconds = 0): self
     {
         return $this->add("\n            {$years} years {$months} months {$weeks} weeks {$days} days\n            {$hours} hours {$minutes} minutes {$seconds} seconds {$microseconds} microseconds\n        ");
     }
@@ -1739,7 +1739,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return $this
      */
-    public function minus($years = 0, $months = 0, $weeks = 0, $days = 0, $hours = 0, $minutes = 0, $seconds = 0, $microseconds = 0) : self
+    public function minus($years = 0, $months = 0, $weeks = 0, $days = 0, $hours = 0, $minutes = 0, $seconds = 0, $microseconds = 0): self
     {
         return $this->sub("\n            {$years} years {$months} months {$weeks} weeks {$days} days\n            {$hours} hours {$minutes} minutes {$seconds} seconds {$microseconds} microseconds\n        ");
     }
@@ -1764,13 +1764,13 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             $this->invert = $this->invert ? 0 : 1;
             $factor = -$factor;
         }
-        $this->years = (int) \round($this->years * $factor);
-        $this->months = (int) \round($this->months * $factor);
-        $this->dayz = (int) \round($this->dayz * $factor);
-        $this->hours = (int) \round($this->hours * $factor);
-        $this->minutes = (int) \round($this->minutes * $factor);
-        $this->seconds = (int) \round($this->seconds * $factor);
-        $this->microseconds = (int) \round($this->microseconds * $factor);
+        $this->years = (int) round($this->years * $factor);
+        $this->months = (int) round($this->months * $factor);
+        $this->dayz = (int) round($this->dayz * $factor);
+        $this->hours = (int) round($this->hours * $factor);
+        $this->minutes = (int) round($this->minutes * $factor);
+        $this->seconds = (int) round($this->seconds * $factor);
+        $this->microseconds = (int) round($this->microseconds * $factor);
         return $this;
     }
     /**
@@ -1819,12 +1819,12 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             $this->invert = $this->invert ? 0 : 1;
             $factor = -$factor;
         }
-        $yearPart = (int) \floor($this->years * $factor);
+        $yearPart = (int) floor($this->years * $factor);
         // Split calculation to prevent imprecision
         if ($yearPart) {
             $this->years -= $yearPart / $factor;
         }
-        return $this->copyProperties(static::create($yearPart)->microseconds(\abs($this->totalMicroseconds) * $factor)->cascade(), \true);
+        return $this->copyProperties(static::create($yearPart)->microseconds(abs($this->totalMicroseconds) * $factor)->cascade(), \true);
     }
     /**
      * Divide and cascade current instance by a given divider.
@@ -1844,17 +1844,17 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return string
      */
-    public static function getDateIntervalSpec(\DateInterval $interval, bool $microseconds = \false, array $skip = [])
+    public static function getDateIntervalSpec(DateInterval $interval, bool $microseconds = \false, array $skip = [])
     {
-        $date = \array_filter([static::PERIOD_YEARS => \abs($interval->y), static::PERIOD_MONTHS => \abs($interval->m), static::PERIOD_DAYS => \abs($interval->d)]);
-        if ($interval->days >= \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DAYS_PER_WEEK * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::WEEKS_PER_MONTH && (!isset($date[static::PERIOD_YEARS]) || \count(\array_intersect(['y', 'year', 'years'], $skip))) && (!isset($date[static::PERIOD_MONTHS]) || \count(\array_intersect(['m', 'month', 'months'], $skip)))) {
-            $date = [static::PERIOD_DAYS => \abs($interval->days)];
+        $date = array_filter([static::PERIOD_YEARS => abs($interval->y), static::PERIOD_MONTHS => abs($interval->m), static::PERIOD_DAYS => abs($interval->d)]);
+        if ($interval->days >= CarbonInterface::DAYS_PER_WEEK * CarbonInterface::WEEKS_PER_MONTH && (!isset($date[static::PERIOD_YEARS]) || \count(array_intersect(['y', 'year', 'years'], $skip))) && (!isset($date[static::PERIOD_MONTHS]) || \count(array_intersect(['m', 'month', 'months'], $skip)))) {
+            $date = [static::PERIOD_DAYS => abs($interval->days)];
         }
-        $seconds = \abs($interval->s);
+        $seconds = abs($interval->s);
         if ($microseconds && $interval->f > 0) {
-            $seconds = \sprintf('%d.%06d', $seconds, \abs($interval->f) * 1000000);
+            $seconds = sprintf('%d.%06d', $seconds, abs($interval->f) * 1000000);
         }
-        $time = \array_filter([static::PERIOD_HOURS => \abs($interval->h), static::PERIOD_MINUTES => \abs($interval->i), static::PERIOD_SECONDS => $seconds]);
+        $time = array_filter([static::PERIOD_HOURS => abs($interval->h), static::PERIOD_MINUTES => abs($interval->i), static::PERIOD_SECONDS => $seconds]);
         $specString = static::PERIOD_PREFIX;
         foreach ($date as $key => $value) {
             $specString .= $value . $key;
@@ -1884,9 +1884,9 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return int
      */
-    public static function compareDateIntervals(\DateInterval $first, \DateInterval $second)
+    public static function compareDateIntervals(DateInterval $first, DateInterval $second)
     {
-        $current = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::now();
+        $current = Carbon::now();
         $passed = $current->avoidMutation()->add($second);
         $current->add($first);
         if ($current < $passed) {
@@ -1904,13 +1904,13 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return int
      */
-    public function compare(\DateInterval $interval)
+    public function compare(DateInterval $interval)
     {
         return static::compareDateIntervals($this, $interval);
     }
     private function invertCascade(array $values)
     {
-        return $this->set(\array_map(function ($value) {
+        return $this->set(array_map(function ($value) {
             return -$value;
         }, $values))->doCascade(\true)->invert();
     }
@@ -1920,7 +1920,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         $originalData['milliseconds'] = (int) ($originalData['microseconds'] / static::getMicrosecondsPerMillisecond());
         $originalData['microseconds'] = $originalData['microseconds'] % static::getMicrosecondsPerMillisecond();
         $originalData['weeks'] = (int) ($this->d / static::getDaysPerWeek());
-        $originalData['daysExcludeWeeks'] = \fmod($this->d, static::getDaysPerWeek());
+        $originalData['daysExcludeWeeks'] = fmod($this->d, static::getDaysPerWeek());
         unset($originalData['days']);
         $newData = $originalData;
         $previous = [];
@@ -1931,23 +1931,23 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                 }
             }
             $value = $newData[$source];
-            $modulo = \fmod($factor + \fmod($value, $factor), $factor);
+            $modulo = fmod($factor + fmod($value, $factor), $factor);
             $newData[$source] = $modulo;
             $newData[$target] += ($value - $modulo) / $factor;
-            $decimalPart = \fmod($newData[$source], 1);
+            $decimalPart = fmod($newData[$source], 1);
             if ($decimalPart !== 0.0) {
                 $unit = $source;
                 foreach ($previous as [$subUnit, $subFactor]) {
                     $newData[$unit] -= $decimalPart;
                     $newData[$subUnit] += $decimalPart * $subFactor;
-                    $decimalPart = \fmod($newData[$subUnit], 1);
+                    $decimalPart = fmod($newData[$subUnit], 1);
                     if ($decimalPart === 0.0) {
                         break;
                     }
                     $unit = $subUnit;
                 }
             }
-            \array_unshift($previous, [$source, $factor]);
+            array_unshift($previous, [$source, $factor]);
         }
         $positive = null;
         if (!$deep) {
@@ -1974,7 +1974,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     {
         return $this->doCascade(\false);
     }
-    public function hasNegativeValues() : bool
+    public function hasNegativeValues(): bool
     {
         foreach ($this->toArray() as $value) {
             if ($value < 0) {
@@ -1983,7 +1983,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         }
         return \false;
     }
-    public function hasPositiveValues() : bool
+    public function hasPositiveValues(): bool
     {
         foreach ($this->toArray() as $value) {
             if ($value > 0) {
@@ -2003,18 +2003,18 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      */
     public function total($unit)
     {
-        $realUnit = $unit = \strtolower($unit);
+        $realUnit = $unit = strtolower($unit);
         if (\in_array($unit, ['days', 'weeks'])) {
             $realUnit = 'dayz';
         } elseif (!\in_array($unit, ['microseconds', 'milliseconds', 'seconds', 'minutes', 'hours', 'dayz', 'months', 'years'])) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownUnitException($unit);
+            throw new UnknownUnitException($unit);
         }
         $result = 0;
         $cumulativeFactor = 0;
         $unitFound = \false;
         $factors = self::getFlipCascadeFactors();
         $daysPerWeek = (int) static::getDaysPerWeek();
-        $values = ['years' => $this->years, 'months' => $this->months, 'weeks' => (int) ($this->d / $daysPerWeek), 'dayz' => \fmod($this->d, $daysPerWeek), 'hours' => $this->hours, 'minutes' => $this->minutes, 'seconds' => $this->seconds, 'milliseconds' => (int) ($this->microseconds / \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND), 'microseconds' => $this->microseconds % \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MICROSECONDS_PER_MILLISECOND];
+        $values = ['years' => $this->years, 'months' => $this->months, 'weeks' => (int) ($this->d / $daysPerWeek), 'dayz' => fmod($this->d, $daysPerWeek), 'hours' => $this->hours, 'minutes' => $this->minutes, 'seconds' => $this->seconds, 'milliseconds' => (int) ($this->microseconds / Carbon::MICROSECONDS_PER_MILLISECOND), 'microseconds' => $this->microseconds % Carbon::MICROSECONDS_PER_MILLISECOND];
         if (isset($factors['dayz']) && $factors['dayz'][0] !== 'weeks') {
             $values['dayz'] += $values['weeks'] * $daysPerWeek;
             $values['weeks'] = 0;
@@ -2049,7 +2049,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             $result += $values[$target];
         }
         if (!$unitFound) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnitNotConfiguredException($unit);
+            throw new UnitNotConfiguredException($unit);
         }
         if ($this->invert) {
             $result *= -1;
@@ -2058,7 +2058,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
             $result /= $daysPerWeek;
         }
         // Cast as int numbers with no decimal part
-        return \fmod($result, 1) === 0.0 ? (int) $result : $result;
+        return fmod($result, 1) === 0.0 ? (int) $result : $result;
     }
     /**
      * Determines if the instance is equal to another
@@ -2069,7 +2069,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function eq($interval) : bool
+    public function eq($interval): bool
     {
         return $this->equalTo($interval);
     }
@@ -2080,7 +2080,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function equalTo($interval) : bool
+    public function equalTo($interval): bool
     {
         $interval = $this->resolveInterval($interval);
         return $interval !== null && $this->totalMicroseconds === $interval->totalMicroseconds;
@@ -2094,7 +2094,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function ne($interval) : bool
+    public function ne($interval): bool
     {
         return $this->notEqualTo($interval);
     }
@@ -2105,7 +2105,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function notEqualTo($interval) : bool
+    public function notEqualTo($interval): bool
     {
         return !$this->eq($interval);
     }
@@ -2118,7 +2118,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function gt($interval) : bool
+    public function gt($interval): bool
     {
         return $this->greaterThan($interval);
     }
@@ -2129,7 +2129,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function greaterThan($interval) : bool
+    public function greaterThan($interval): bool
     {
         $interval = $this->resolveInterval($interval);
         return $interval === null || $this->totalMicroseconds > $interval->totalMicroseconds;
@@ -2143,7 +2143,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function gte($interval) : bool
+    public function gte($interval): bool
     {
         return $this->greaterThanOrEqualTo($interval);
     }
@@ -2154,7 +2154,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function greaterThanOrEqualTo($interval) : bool
+    public function greaterThanOrEqualTo($interval): bool
     {
         return $this->greaterThan($interval) || $this->equalTo($interval);
     }
@@ -2167,7 +2167,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function lt($interval) : bool
+    public function lt($interval): bool
     {
         return $this->lessThan($interval);
     }
@@ -2178,7 +2178,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function lessThan($interval) : bool
+    public function lessThan($interval): bool
     {
         $interval = $this->resolveInterval($interval);
         return $interval !== null && $this->totalMicroseconds < $interval->totalMicroseconds;
@@ -2192,7 +2192,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function lte($interval) : bool
+    public function lte($interval): bool
     {
         return $this->lessThanOrEqualTo($interval);
     }
@@ -2203,7 +2203,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function lessThanOrEqualTo($interval) : bool
+    public function lessThanOrEqualTo($interval): bool
     {
         return $this->lessThan($interval) || $this->equalTo($interval);
     }
@@ -2228,7 +2228,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function between($interval1, $interval2, $equal = \true) : bool
+    public function between($interval1, $interval2, $equal = \true): bool
     {
         return $equal ? $this->greaterThanOrEqualTo($interval1) && $this->lessThanOrEqualTo($interval2) : $this->greaterThan($interval1) && $this->lessThan($interval2);
     }
@@ -2247,7 +2247,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function betweenIncluded($interval1, $interval2) : bool
+    public function betweenIncluded($interval1, $interval2): bool
     {
         return $this->between($interval1, $interval2, \true);
     }
@@ -2266,7 +2266,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function betweenExcluded($interval1, $interval2) : bool
+    public function betweenExcluded($interval1, $interval2): bool
     {
         return $this->between($interval1, $interval2, \false);
     }
@@ -2287,7 +2287,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
      *
      * @return bool
      */
-    public function isBetween($interval1, $interval2, $equal = \true) : bool
+    public function isBetween($interval1, $interval2, $equal = \true): bool
     {
         return $this->between($interval1, $interval2, $equal);
     }
@@ -2307,9 +2307,9 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         if (static::getCascadeFactors() !== static::getDefaultCascadeFactors()) {
             $value = $function($this->total($unit) / $precision) * $precision;
             $inverted = $value < 0;
-            return $this->copyProperties(self::fromString(\number_format(\abs($value), 12, '.', '') . ' ' . $unit)->invert($inverted)->cascade());
+            return $this->copyProperties(self::fromString(number_format(abs($value), 12, '.', '') . ' ' . $unit)->invert($inverted)->cascade());
         }
-        $base = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonImmutable::parse('2000-01-01 00:00:00', 'UTC')->roundUnit($unit, $precision, $function);
+        $base = CarbonImmutable::parse('2000-01-01 00:00:00', 'UTC')->roundUnit($unit, $precision, $function);
         $next = $base->add($this);
         $inverted = $next < $base;
         if ($inverted) {
@@ -2386,7 +2386,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     {
         return $this->round($precision, 'ceil');
     }
-    private function needsDeclension(string $mode, int $index, int $parts) : bool
+    private function needsDeclension(string $mode, int $index, int $parts): bool
     {
         switch ($mode) {
             case 'last':
@@ -2406,7 +2406,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
         }
         if (!self::$floatSettersEnabled) {
             $type = \gettype($value);
-            @\trigger_error("Since 2.70.0, it's deprecated to pass {$type} value for {$name}.\n" . "It's truncated when stored as an integer interval unit.\n" . "From 3.0.0, decimal part will no longer be truncated and will be cascaded to smaller units.\n" . "- To maintain the current behavior, use explicit cast: {$name}((int) \$value)\n" . "- To adopt the new behavior globally, call CarbonInterval::enableFloatSetters()\n", \E_USER_DEPRECATED);
+            @trigger_error("Since 2.70.0, it's deprecated to pass {$type} value for {$name}.\n" . "It's truncated when stored as an integer interval unit.\n" . "From 3.0.0, decimal part will no longer be truncated and will be cascaded to smaller units.\n" . "- To maintain the current behavior, use explicit cast: {$name}((int) \$value)\n" . "- To adopt the new behavior globally, call CarbonInterval::enableFloatSetters()\n", \E_USER_DEPRECATED);
         }
     }
     /**
@@ -2415,7 +2415,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
     private function assertSafeForInteger(string $name, $value)
     {
         if ($value && !\is_int($value) && ($value >= 0x7fffffffffffffff || $value <= -0x7fffffffffffffff)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\OutOfRangeException($name, -0x7fffffffffffffff, 0x7fffffffffffffff, $value);
+            throw new OutOfRangeException($name, -0x7fffffffffffffff, 0x7fffffffffffffff, $value);
         }
     }
     private function handleDecimalPart(string $unit, $value, $integerValue)
@@ -2434,7 +2434,7 @@ class CarbonInterval extends \DateInterval implements \WPDesk\FlexibleSubscripti
                     continue;
                 }
                 if (!$upper && $this->{$property} !== 0) {
-                    throw new \RuntimeException("You cannot set {$unit} to a float value as {$name} would be overridden, " . 'set it first to 0 explicitly if you really want to erase its value');
+                    throw new RuntimeException("You cannot set {$unit} to a float value as {$name} would be overridden, " . 'set it first to 0 explicitly if you really want to erase its value');
                 }
             }
             $this->add($unit, $floatValue - $base);

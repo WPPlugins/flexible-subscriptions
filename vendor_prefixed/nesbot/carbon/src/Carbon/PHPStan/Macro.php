@@ -14,10 +14,10 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan;
 use WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\Adapter;
 use WPDesk\FlexibleSubscriptions\Vendor\PHPStan\Reflection\Php\BuiltinMethodReflection;
 use ReflectionMethod;
-$method = new \ReflectionMethod(\WPDesk\FlexibleSubscriptions\Vendor\PHPStan\Reflection\Php\BuiltinMethodReflection::class, 'getReflection');
-require $method->hasReturnType() && $method->getReturnType()->getName() === \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\Adapter\ReflectionMethod::class ? __DIR__ . '/../../../lazy/Carbon/PHPStan/AbstractMacroStatic.php' : __DIR__ . '/../../../lazy/Carbon/PHPStan/AbstractMacroBuiltin.php';
-$method = new \ReflectionMethod(\WPDesk\FlexibleSubscriptions\Vendor\PHPStan\Reflection\Php\BuiltinMethodReflection::class, 'getFileName');
+$method = new ReflectionMethod(BuiltinMethodReflection::class, 'getReflection');
+require $method->hasReturnType() && $method->getReturnType()->getName() === Adapter\ReflectionMethod::class ? __DIR__ . '/../../../lazy/Carbon/PHPStan/AbstractMacroStatic.php' : __DIR__ . '/../../../lazy/Carbon/PHPStan/AbstractMacroBuiltin.php';
+$method = new ReflectionMethod(BuiltinMethodReflection::class, 'getFileName');
 require $method->hasReturnType() ? __DIR__ . '/../../../lazy/Carbon/PHPStan/MacroStrongType.php' : __DIR__ . '/../../../lazy/Carbon/PHPStan/MacroWeakType.php';
-final class Macro extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan\LazyMacro
+final class Macro extends LazyMacro
 {
 }

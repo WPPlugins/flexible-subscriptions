@@ -8,6 +8,6 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Psr\SimpleCache;
  * When an invalid argument is passed it must throw an exception which implements
  * this interface
  */
-interface InvalidArgumentException extends \WPDesk\FlexibleSubscriptions\Vendor\Psr\SimpleCache\CacheException
+interface InvalidArgumentException extends CacheException
 {
 }

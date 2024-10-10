@@ -4,7 +4,7 @@ declare (strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date;
 
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Format;
-class Iso8601Format implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Format
+class Iso8601Format implements Format
 {
     private \DateTimeImmutable $date;
     public function __construct(\DateTimeInterface $date)
@@ -14,8 +14,8 @@ class Iso8601Format implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forma
         }
         $this->date = $date;
     }
-    public function __toString() : string
+    public function __toString(): string
     {
-        return $this->date->setTimezone(\wp_timezone())->format('c');
+        return $this->date->setTimezone(wp_timezone())->format('c');
     }
 }

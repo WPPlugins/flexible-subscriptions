@@ -13,7 +13,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 use WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface;
 use InvalidArgumentException as BaseInvalidArgumentException;
 use Throwable;
-class NotACarbonClassException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidArgumentException
+class NotACarbonClassException extends BaseInvalidArgumentException implements InvalidArgumentException
 {
     /**
      * The className.
@@ -28,17 +28,17 @@ class NotACarbonClassException extends \InvalidArgumentException implements \WPD
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($className, $code = 0, \Throwable $previous = null)
+    public function __construct($className, $code = 0, Throwable $previous = null)
     {
         $this->className = $className;
-        parent::__construct(\sprintf('Given class does not implement %s: %s', \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::class, $className), $code, $previous);
+        parent::__construct(sprintf('Given class does not implement %s: %s', CarbonInterface::class, $className), $code, $previous);
     }
     /**
      * Get the className.
      *
      * @return string
      */
-    public function getClassName() : string
+    public function getClassName(): string
     {
         return $this->className;
     }

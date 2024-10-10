@@ -17,7 +17,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\Translator
 /**
  * @author Abdellatif Ait boudad <a.aitboudad@gmail.com>
  */
-class DataCollectorTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatorInterface, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\LocaleAwareInterface, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\HttpKernel\CacheWarmer\WarmableInterface
+class DataCollectorTranslator implements TranslatorInterface, TranslatorBagInterface, LocaleAwareInterface, WarmableInterface
 {
     public const MESSAGE_DEFINED = 0;
     public const MESSAGE_MISSING = 1;
@@ -27,10 +27,10 @@ class DataCollectorTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Sy
     /**
      * @param TranslatorInterface&TranslatorBagInterface&LocaleAwareInterface $translator
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatorInterface $translator)
+    public function __construct(TranslatorInterface $translator)
     {
-        if (!$translator instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface || !$translator instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\LocaleAwareInterface) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException(\sprintf('The Translator "%s" must implement TranslatorInterface, TranslatorBagInterface and LocaleAwareInterface.', \get_debug_type($translator)));
+        if (!$translator instanceof TranslatorBagInterface || !$translator instanceof LocaleAwareInterface) {
+            throw new InvalidArgumentException(sprintf('The Translator "%s" must implement TranslatorInterface, TranslatorBagInterface and LocaleAwareInterface.', get_debug_type($translator)));
         }
         $this->translator = $translator;
     }
@@ -67,7 +67,7 @@ class DataCollectorTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Sy
     /**
      * {@inheritdoc}
      */
-    public function getCatalogues() : array
+    public function getCatalogues(): array
     {
         return $this->translator->getCatalogues();
     }
@@ -78,7 +78,7 @@ class DataCollectorTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Sy
      */
     public function warmUp(string $cacheDir)
     {
-        if ($this->translator instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\HttpKernel\CacheWarmer\WarmableInterface) {
+        if ($this->translator instanceof WarmableInterface) {
             return (array) $this->translator->warmUp($cacheDir);
         }
         return [];
@@ -90,7 +90,7 @@ class DataCollectorTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Sy
      */
     public function getFallbackLocales()
     {
-        if ($this->translator instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Translator || \method_exists($this->translator, 'getFallbackLocales')) {
+        if ($this->translator instanceof Translator || method_exists($this->translator, 'getFallbackLocales')) {
             return $this->translator->getFallbackLocales();
         }
         return [];
@@ -132,6 +132,6 @@ class DataCollectorTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Sy
         } else {
             $state = self::MESSAGE_MISSING;
         }
-        $this->messages[] = ['locale' => $locale, 'fallbackLocale' => $fallbackLocale, 'domain' => $domain, 'id' => $id, 'translation' => $translation, 'parameters' => $parameters, 'state' => $state, 'transChoiceNumber' => isset($parameters['%count%']) && \is_numeric($parameters['%count%']) ? $parameters['%count%'] : null];
+        $this->messages[] = ['locale' => $locale, 'fallbackLocale' => $fallbackLocale, 'domain' => $domain, 'id' => $id, 'translation' => $translation, 'parameters' => $parameters, 'state' => $state, 'transChoiceNumber' => isset($parameters['%count%']) && is_numeric($parameters['%count%']) ? $parameters['%count%'] : null];
     }
 }

@@ -24,49 +24,49 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Util\Xliff
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class XliffFileLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\LoaderInterface
+class XliffFileLoader implements LoaderInterface
 {
     /**
      * {@inheritdoc}
      */
     public function load($resource, string $locale, string $domain = 'messages')
     {
-        if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Util\XmlUtils::class)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\RuntimeException('Loading translations from the Xliff format requires the Symfony Config component.');
+        if (!class_exists(XmlUtils::class)) {
+            throw new RuntimeException('Loading translations from the Xliff format requires the Symfony Config component.');
         }
         if (!$this->isXmlString($resource)) {
-            if (!\stream_is_local($resource)) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('This is not a local file "%s".', $resource));
+            if (!stream_is_local($resource)) {
+                throw new InvalidResourceException(sprintf('This is not a local file "%s".', $resource));
             }
-            if (!\file_exists($resource)) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\NotFoundResourceException(\sprintf('File "%s" not found.', $resource));
+            if (!file_exists($resource)) {
+                throw new NotFoundResourceException(sprintf('File "%s" not found.', $resource));
             }
-            if (!\is_file($resource)) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('This is neither a file nor an XLIFF string "%s".', $resource));
+            if (!is_file($resource)) {
+                throw new InvalidResourceException(sprintf('This is neither a file nor an XLIFF string "%s".', $resource));
             }
         }
         try {
             if ($this->isXmlString($resource)) {
-                $dom = \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Util\XmlUtils::parse($resource);
+                $dom = XmlUtils::parse($resource);
             } else {
-                $dom = \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Util\XmlUtils::loadFile($resource);
+                $dom = XmlUtils::loadFile($resource);
             }
-        } catch (\InvalidArgumentException|\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Util\Exception\XmlParsingException|\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Util\Exception\InvalidXmlException $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('Unable to load "%s": ', $resource) . $e->getMessage(), $e->getCode(), $e);
+        } catch (\InvalidArgumentException|XmlParsingException|InvalidXmlException $e) {
+            throw new InvalidResourceException(sprintf('Unable to load "%s": ', $resource) . $e->getMessage(), $e->getCode(), $e);
         }
-        if ($errors = \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Util\XliffUtils::validateSchema($dom)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('Invalid resource provided: "%s"; Errors: ', $resource) . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Util\XliffUtils::getErrorsAsString($errors));
+        if ($errors = XliffUtils::validateSchema($dom)) {
+            throw new InvalidResourceException(sprintf('Invalid resource provided: "%s"; Errors: ', $resource) . XliffUtils::getErrorsAsString($errors));
         }
-        $catalogue = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue($locale);
+        $catalogue = new MessageCatalogue($locale);
         $this->extract($dom, $catalogue, $domain);
-        if (\is_file($resource) && \class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\FileResource::class)) {
-            $catalogue->addResource(new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\FileResource($resource));
+        if (is_file($resource) && class_exists(FileResource::class)) {
+            $catalogue->addResource(new FileResource($resource));
         }
         return $catalogue;
     }
-    private function extract(\DOMDocument $dom, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $catalogue, string $domain)
+    private function extract(\DOMDocument $dom, MessageCatalogue $catalogue, string $domain)
     {
-        $xliffVersion = \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Util\XliffUtils::getVersionNumber($dom);
+        $xliffVersion = XliffUtils::getVersionNumber($dom);
         if ('1.2' === $xliffVersion) {
             $this->extractXliff1($dom, $catalogue, $domain);
         }
@@ -77,10 +77,10 @@ class XliffFileLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Co
     /**
      * Extract messages and metadata from DOMDocument into a MessageCatalogue.
      */
-    private function extractXliff1(\DOMDocument $dom, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $catalogue, string $domain)
+    private function extractXliff1(\DOMDocument $dom, MessageCatalogue $catalogue, string $domain)
     {
-        $xml = \simplexml_import_dom($dom);
-        $encoding = $dom->encoding ? \strtoupper($dom->encoding) : null;
+        $xml = simplexml_import_dom($dom);
+        $encoding = $dom->encoding ? strtoupper($dom->encoding) : null;
         $namespace = 'urn:oasis:names:tc:xliff:document:1.2';
         $xml->registerXPathNamespace('xliff', $namespace);
         foreach ($xml->xpath('//xliff:file') as $file) {
@@ -116,10 +116,10 @@ class XliffFileLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Co
             }
         }
     }
-    private function extractXliff2(\DOMDocument $dom, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $catalogue, string $domain)
+    private function extractXliff2(\DOMDocument $dom, MessageCatalogue $catalogue, string $domain)
     {
-        $xml = \simplexml_import_dom($dom);
-        $encoding = $dom->encoding ? \strtoupper($dom->encoding) : null;
+        $xml = simplexml_import_dom($dom);
+        $encoding = $dom->encoding ? strtoupper($dom->encoding) : null;
         $xml->registerXPathNamespace('xliff', 'urn:oasis:names:tc:xliff:document:2.0');
         foreach ($xml->xpath('//xliff:unit') as $unit) {
             foreach ($unit->segment as $segment) {
@@ -154,14 +154,14 @@ class XliffFileLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Co
     /**
      * Convert a UTF8 string to the specified encoding.
      */
-    private function utf8ToCharset(string $content, ?string $encoding = null) : string
+    private function utf8ToCharset(string $content, ?string $encoding = null): string
     {
         if ('UTF-8' !== $encoding && !empty($encoding)) {
-            return \mb_convert_encoding($content, $encoding, 'UTF-8');
+            return mb_convert_encoding($content, $encoding, 'UTF-8');
         }
         return $content;
     }
-    private function parseNotesMetadata(?\SimpleXMLElement $noteElement = null, ?string $encoding = null) : array
+    private function parseNotesMetadata(?\SimpleXMLElement $noteElement = null, ?string $encoding = null): array
     {
         $notes = [];
         if (null === $noteElement) {
@@ -181,8 +181,8 @@ class XliffFileLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Co
         }
         return $notes;
     }
-    private function isXmlString(string $resource) : bool
+    private function isXmlString(string $resource): bool
     {
-        return 0 === \strpos($resource, '<?xml');
+        return 0 === strpos($resource, '<?xml');
     }
 }

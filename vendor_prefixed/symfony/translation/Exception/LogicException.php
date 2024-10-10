@@ -15,6 +15,6 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exce
  *
  * @author Abdellatif Ait boudad <a.aitboudad@gmail.com>
  */
-class LogicException extends \LogicException implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\ExceptionInterface
+class LogicException extends \LogicException implements ExceptionInterface
 {
 }

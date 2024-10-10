@@ -15,7 +15,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidTimeZoneExcepti
 use DateTimeInterface;
 use DateTimeZone;
 use Throwable;
-class CarbonTimeZone extends \DateTimeZone
+class CarbonTimeZone extends DateTimeZone
 {
     public function __construct($timezone = null)
     {
@@ -24,26 +24,26 @@ class CarbonTimeZone extends \DateTimeZone
     protected static function parseNumericTimezone($timezone)
     {
         if ($timezone <= -100 || $timezone >= 100) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidTimeZoneException('Absolute timezone offset cannot be greater than 100.');
+            throw new InvalidTimeZoneException('Absolute timezone offset cannot be greater than 100.');
         }
-        return ($timezone >= 0 ? '+' : '') . \ltrim($timezone, '+') . ':00';
+        return ($timezone >= 0 ? '+' : '') . ltrim($timezone, '+') . ':00';
     }
     protected static function getDateTimeZoneNameFromMixed($timezone)
     {
         if ($timezone === null) {
-            return \date_default_timezone_get();
+            return date_default_timezone_get();
         }
         if (\is_string($timezone)) {
-            $timezone = \preg_replace('/^\\s*([+-]\\d+)(\\d{2})\\s*$/', '$1:$2', $timezone);
+            $timezone = preg_replace('/^\s*([+-]\d+)(\d{2})\s*$/', '$1:$2', $timezone);
         }
-        if (\is_numeric($timezone)) {
+        if (is_numeric($timezone)) {
             return static::parseNumericTimezone($timezone);
         }
         return $timezone;
     }
     protected static function getDateTimeZoneFromName(&$name)
     {
-        return @\timezone_open($name = (string) static::getDateTimeZoneNameFromMixed($name));
+        return @timezone_open($name = (string) static::getDateTimeZoneNameFromMixed($name));
     }
     /**
      * Cast the current instance into the given class.
@@ -54,11 +54,11 @@ class CarbonTimeZone extends \DateTimeZone
      */
     public function cast(string $className)
     {
-        if (!\method_exists($className, 'instance')) {
-            if (\is_a($className, \DateTimeZone::class, \true)) {
+        if (!method_exists($className, 'instance')) {
+            if (is_a($className, DateTimeZone::class, \true)) {
                 return new $className($this->getName());
             }
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidCastException("{$className} has not the instance() method needed to cast the date.");
+            throw new InvalidCastException("{$className} has not the instance() method needed to cast the date.");
         }
         return $className::instance($this);
     }
@@ -81,14 +81,14 @@ class CarbonTimeZone extends \DateTimeZone
         if ($tz === null) {
             return new static();
         }
-        if (!$tz instanceof \DateTimeZone) {
+        if (!$tz instanceof DateTimeZone) {
             $tz = static::getDateTimeZoneFromName($object);
         }
         if ($tz !== \false) {
             return new static($tz->getName());
         }
-        if (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::isStrictModeEnabled()) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidTimeZoneException('Unknown or bad timezone (' . ($objectDump ?: $object) . ')');
+        if (Carbon::isStrictModeEnabled()) {
+            throw new InvalidTimeZoneException('Unknown or bad timezone (' . ($objectDump ?: $object) . ')');
         }
         return \false;
     }
@@ -131,9 +131,9 @@ class CarbonTimeZone extends \DateTimeZone
      *
      * @return string
      */
-    public function toOffsetName(\DateTimeInterface $date = null)
+    public function toOffsetName(DateTimeInterface $date = null)
     {
-        return static::getOffsetNameFromMinuteOffset($this->getOffset($date ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::now($this)) / 60);
+        return static::getOffsetNameFromMinuteOffset($this->getOffset($date ?: Carbon::now($this)) / 60);
     }
     /**
      * Returns a new CarbonTimeZone object using the offset string instead of region string.
@@ -142,7 +142,7 @@ class CarbonTimeZone extends \DateTimeZone
      *
      * @return CarbonTimeZone
      */
-    public function toOffsetTimeZone(\DateTimeInterface $date = null)
+    public function toOffsetTimeZone(DateTimeInterface $date = null)
     {
         return new static($this->toOffsetName($date));
     }
@@ -157,28 +157,28 @@ class CarbonTimeZone extends \DateTimeZone
      *
      * @return string|false
      */
-    public function toRegionName(\DateTimeInterface $date = null, $isDst = 1)
+    public function toRegionName(DateTimeInterface $date = null, $isDst = 1)
     {
         $name = $this->getName();
-        $firstChar = \substr($name, 0, 1);
+        $firstChar = substr($name, 0, 1);
         if ($firstChar !== '+' && $firstChar !== '-') {
             return $name;
         }
-        $date = $date ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::now($this);
+        $date = $date ?: Carbon::now($this);
         // Integer construction no longer supported since PHP 8
         // @codeCoverageIgnoreStart
         try {
             $offset = @$this->getOffset($date) ?: 0;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $offset = 0;
         }
         // @codeCoverageIgnoreEnd
-        $name = @\timezone_name_from_abbr('', $offset, $isDst);
+        $name = @timezone_name_from_abbr('', $offset, $isDst);
         if ($name) {
             return $name;
         }
-        foreach (\timezone_identifiers_list() as $timezone) {
-            if (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::instance($date)->tz($timezone)->getOffset() === $offset) {
+        foreach (timezone_identifiers_list() as $timezone) {
+            if (Carbon::instance($date)->tz($timezone)->getOffset() === $offset) {
                 return $timezone;
             }
         }
@@ -191,14 +191,14 @@ class CarbonTimeZone extends \DateTimeZone
      *
      * @return CarbonTimeZone|false
      */
-    public function toRegionTimeZone(\DateTimeInterface $date = null)
+    public function toRegionTimeZone(DateTimeInterface $date = null)
     {
         $tz = $this->toRegionName($date);
         if ($tz !== \false) {
             return new static($tz);
         }
-        if (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::isStrictModeEnabled()) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidTimeZoneException('Unknown timezone for offset ' . $this->getOffset($date ?: \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::now($this)) . ' seconds.');
+        if (Carbon::isStrictModeEnabled()) {
+            throw new InvalidTimeZoneException('Unknown timezone for offset ' . $this->getOffset($date ?: Carbon::now($this)) . ' seconds.');
         }
         return \false;
     }
@@ -218,9 +218,9 @@ class CarbonTimeZone extends \DateTimeZone
      * Type 2; A timezone abbreviation, such as GMT
      * Type 3: A timezone identifier, such as Europe/London
      */
-    public function getType() : int
+    public function getType(): int
     {
-        return \preg_match('/"timezone_type";i:(\\d)/', \serialize($this), $match) ? (int) $match[1] : 3;
+        return preg_match('/"timezone_type";i:(\d)/', serialize($this), $match) ? (int) $match[1] : 3;
     }
     /**
      * Create a CarbonTimeZone from mixed input.
@@ -242,7 +242,7 @@ class CarbonTimeZone extends \DateTimeZone
      */
     public static function createFromHourOffset(float $hourOffset)
     {
-        return static::createFromMinuteOffset($hourOffset * \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::MINUTES_PER_HOUR);
+        return static::createFromMinuteOffset($hourOffset * Carbon::MINUTES_PER_HOUR);
     }
     /**
      * Create a CarbonTimeZone from int/float minute offset.
@@ -262,10 +262,10 @@ class CarbonTimeZone extends \DateTimeZone
      *
      * @return string
      */
-    public static function getOffsetNameFromMinuteOffset(float $minutes) : string
+    public static function getOffsetNameFromMinuteOffset(float $minutes): string
     {
-        $minutes = \round($minutes);
-        $unsignedMinutes = \abs($minutes);
-        return ($minutes < 0 ? '-' : '+') . \str_pad((string) \floor($unsignedMinutes / 60), 2, '0', \STR_PAD_LEFT) . ':' . \str_pad((string) ($unsignedMinutes % 60), 2, '0', \STR_PAD_LEFT);
+        $minutes = round($minutes);
+        $unsignedMinutes = abs($minutes);
+        return ($minutes < 0 ? '-' : '+') . str_pad((string) floor($unsignedMinutes / 60), 2, '0', \STR_PAD_LEFT) . ':' . str_pad((string) ($unsignedMinutes % 60), 2, '0', \STR_PAD_LEFT);
     }
 }

@@ -6,7 +6,6 @@ namespace WPDesk\FlexibleSubscriptions\HookProvider\Product;
 use WPDesk\FlexibleSubscriptions\Product\VariableSubscriptionProduct;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Plugin_Info;
 
 class AddToCartTemplate implements HookProvider {
 

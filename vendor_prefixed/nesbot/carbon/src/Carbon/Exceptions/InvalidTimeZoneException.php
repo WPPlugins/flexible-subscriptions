@@ -11,7 +11,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use InvalidArgumentException as BaseInvalidArgumentException;
-class InvalidTimeZoneException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidArgumentException
+class InvalidTimeZoneException extends BaseInvalidArgumentException implements InvalidArgumentException
 {
     //
 }

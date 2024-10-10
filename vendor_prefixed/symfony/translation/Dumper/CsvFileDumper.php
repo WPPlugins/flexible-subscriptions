@@ -16,22 +16,22 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Stealth35
  */
-class CsvFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Dumper\FileDumper
+class CsvFileDumper extends FileDumper
 {
     private $delimiter = ';';
     private $enclosure = '"';
     /**
      * {@inheritdoc}
      */
-    public function formatCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $messages, string $domain, array $options = [])
+    public function formatCatalogue(MessageCatalogue $messages, string $domain, array $options = [])
     {
-        $handle = \fopen('php://memory', 'r+');
+        $handle = fopen('php://memory', 'r+');
         foreach ($messages->all($domain) as $source => $target) {
-            \fputcsv($handle, [$source, $target], $this->delimiter, $this->enclosure);
+            fputcsv($handle, [$source, $target], $this->delimiter, $this->enclosure, '\\');
         }
-        \rewind($handle);
-        $output = \stream_get_contents($handle);
-        \fclose($handle);
+        rewind($handle);
+        $output = stream_get_contents($handle);
+        fclose($handle);
         return $output;
     }
     /**

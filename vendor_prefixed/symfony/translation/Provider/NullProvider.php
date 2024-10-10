@@ -15,20 +15,20 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Translator
 /**
  * @author Mathieu Santostefano <msantostefano@protonmail.com>
  */
-class NullProvider implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\ProviderInterface
+class NullProvider implements ProviderInterface
 {
-    public function __toString() : string
+    public function __toString(): string
     {
         return 'null';
     }
-    public function write(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface $translatorBag, bool $override = \false) : void
+    public function write(TranslatorBagInterface $translatorBag, bool $override = \false): void
     {
     }
-    public function read(array $domains, array $locales) : \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBag
+    public function read(array $domains, array $locales): TranslatorBag
     {
-        return new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBag();
+        return new TranslatorBag();
     }
-    public function delete(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface $translatorBag) : void
+    public function delete(TranslatorBagInterface $translatorBag): void
     {
     }
 }

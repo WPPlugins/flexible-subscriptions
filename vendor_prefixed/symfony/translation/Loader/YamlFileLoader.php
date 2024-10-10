@@ -20,7 +20,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Yaml;
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class YamlFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\FileLoader
+class YamlFileLoader extends FileLoader
 {
     private $yamlParser;
     /**
@@ -29,18 +29,18 @@ class YamlFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compon
     protected function loadResource(string $resource)
     {
         if (null === $this->yamlParser) {
-            if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Parser::class)) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\LogicException('Loading translations from the YAML format requires the Symfony Yaml component.');
+            if (!class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Parser::class)) {
+                throw new LogicException('Loading translations from the YAML format requires the Symfony Yaml component.');
             }
-            $this->yamlParser = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Parser();
+            $this->yamlParser = new YamlParser();
         }
         try {
-            $messages = $this->yamlParser->parseFile($resource, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Yaml::PARSE_CONSTANT);
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Exception\ParseException $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('The file "%s" does not contain valid YAML: ', $resource) . $e->getMessage(), 0, $e);
+            $messages = $this->yamlParser->parseFile($resource, Yaml::PARSE_CONSTANT);
+        } catch (ParseException $e) {
+            throw new InvalidResourceException(sprintf('The file "%s" does not contain valid YAML: ', $resource) . $e->getMessage(), 0, $e);
         }
         if (null !== $messages && !\is_array($messages)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('Unable to load file "%s".', $resource));
+            throw new InvalidResourceException(sprintf('Unable to load file "%s".', $resource));
         }
         return $messages ?: [];
     }

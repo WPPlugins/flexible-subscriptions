@@ -12,10 +12,10 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\MessageFormatter;
 
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\ChoiceMessageFormatterInterface;
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatterInterface;
-if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\MessageFormatter\LazyMessageFormatter::class, \false)) {
-    abstract class LazyMessageFormatter implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatterInterface, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\ChoiceMessageFormatterInterface
+if (!class_exists(LazyMessageFormatter::class, \false)) {
+    abstract class LazyMessageFormatter implements MessageFormatterInterface, ChoiceMessageFormatterInterface
     {
-        protected abstract function transformLocale(?string $locale) : ?string;
+        abstract protected function transformLocale(?string $locale): ?string;
         public function format($message, $locale, array $parameters = [])
         {
             return $this->formatter->format($message, $this->transformLocale($locale), $parameters);

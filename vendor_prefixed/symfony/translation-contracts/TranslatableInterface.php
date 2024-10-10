@@ -15,5 +15,5 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation;
  */
 interface TranslatableInterface
 {
-    public function trans(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatorInterface $translator, ?string $locale = null) : string;
+    public function trans(TranslatorInterface $translator, ?string $locale = null): string;
 }

@@ -13,7 +13,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface;
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class DecoratorResolver implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver
+class DecoratorResolver implements DefinitionResolver
 {
     /**
      * @var ContainerInterface
@@ -29,7 +29,7 @@ class DecoratorResolver implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defin
      *
      * @param DefinitionResolver $definitionResolver Used to resolve nested definitions.
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver $definitionResolver)
+    public function __construct(ContainerInterface $container, DefinitionResolver $definitionResolver)
     {
         $this->container = $container;
         $this->definitionResolver = $definitionResolver;
@@ -41,23 +41,23 @@ class DecoratorResolver implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defin
      *
      * @param DecoratorDefinition $definition
      */
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = [])
+    public function resolve(Definition $definition, array $parameters = [])
     {
         $callable = $definition->getCallable();
-        if (!\is_callable($callable)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition(\sprintf('The decorator "%s" is not callable', $definition->getName()));
+        if (!is_callable($callable)) {
+            throw new InvalidDefinition(sprintf('The decorator "%s" is not callable', $definition->getName()));
         }
         $decoratedDefinition = $definition->getDecoratedDefinition();
-        if (!$decoratedDefinition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        if (!$decoratedDefinition instanceof Definition) {
             if (!$definition->getName()) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition('Decorators cannot be nested in another definition');
+                throw new InvalidDefinition('Decorators cannot be nested in another definition');
             }
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition(\sprintf('Entry "%s" decorates nothing: no previous definition with the same name was found', $definition->getName()));
+            throw new InvalidDefinition(sprintf('Entry "%s" decorates nothing: no previous definition with the same name was found', $definition->getName()));
         }
         $decorated = $this->definitionResolver->resolve($decoratedDefinition, $parameters);
-        return \call_user_func($callable, $decorated, $this->container);
+        return call_user_func($callable, $decorated, $this->container);
     }
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = []) : bool
+    public function isResolvable(Definition $definition, array $parameters = []): bool
     {
         return \true;
     }

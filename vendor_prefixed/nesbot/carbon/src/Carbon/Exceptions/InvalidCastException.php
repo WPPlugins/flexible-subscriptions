@@ -11,7 +11,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use InvalidArgumentException as BaseInvalidArgumentException;
-class InvalidCastException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidArgumentException
+class InvalidCastException extends BaseInvalidArgumentException implements InvalidArgumentException
 {
     //
 }

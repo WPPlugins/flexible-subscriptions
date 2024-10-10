@@ -21,32 +21,32 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Benjamin Eberlei <kontakt@beberlei.de>
  */
-class QtFileLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\LoaderInterface
+class QtFileLoader implements LoaderInterface
 {
     /**
      * {@inheritdoc}
      */
     public function load($resource, string $locale, string $domain = 'messages')
     {
-        if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Util\XmlUtils::class)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\RuntimeException('Loading translations from the QT format requires the Symfony Config component.');
+        if (!class_exists(XmlUtils::class)) {
+            throw new RuntimeException('Loading translations from the QT format requires the Symfony Config component.');
         }
-        if (!\stream_is_local($resource)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('This is not a local file "%s".', $resource));
+        if (!stream_is_local($resource)) {
+            throw new InvalidResourceException(sprintf('This is not a local file "%s".', $resource));
         }
-        if (!\file_exists($resource)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\NotFoundResourceException(\sprintf('File "%s" not found.', $resource));
+        if (!file_exists($resource)) {
+            throw new NotFoundResourceException(sprintf('File "%s" not found.', $resource));
         }
         try {
-            $dom = \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Util\XmlUtils::loadFile($resource);
+            $dom = XmlUtils::loadFile($resource);
         } catch (\InvalidArgumentException $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('Unable to load "%s".', $resource), $e->getCode(), $e);
+            throw new InvalidResourceException(sprintf('Unable to load "%s".', $resource), $e->getCode(), $e);
         }
-        $internalErrors = \libxml_use_internal_errors(\true);
-        \libxml_clear_errors();
+        $internalErrors = libxml_use_internal_errors(\true);
+        libxml_clear_errors();
         $xpath = new \DOMXPath($dom);
         $nodes = $xpath->evaluate('//TS/context/name[text()="' . $domain . '"]');
-        $catalogue = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue($locale);
+        $catalogue = new MessageCatalogue($locale);
         if (1 == $nodes->length) {
             $translations = $nodes->item(0)->nextSibling->parentNode->parentNode->getElementsByTagName('message');
             foreach ($translations as $translation) {
@@ -56,11 +56,11 @@ class QtFileLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compo
                 }
                 $translation = $translation->nextSibling;
             }
-            if (\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\FileResource::class)) {
-                $catalogue->addResource(new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\FileResource($resource));
+            if (class_exists(FileResource::class)) {
+                $catalogue->addResource(new FileResource($resource));
             }
         }
-        \libxml_use_internal_errors($internalErrors);
+        libxml_use_internal_errors($internalErrors);
         return $catalogue;
     }
 }

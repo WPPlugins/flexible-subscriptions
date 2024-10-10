@@ -86,11 +86,11 @@ class Compiler
      * @var ProxyFactory
      */
     private $proxyFactory;
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\DI\Proxy\ProxyFactory $proxyFactory)
+    public function __construct(ProxyFactory $proxyFactory)
     {
         $this->proxyFactory = $proxyFactory;
     }
-    public function getProxyFactory() : \WPDesk\FlexibleSubscriptions\Vendor\DI\Proxy\ProxyFactory
+    public function getProxyFactory(): ProxyFactory
     {
         return $this->proxyFactory;
     }
@@ -99,18 +99,18 @@ class Compiler
      *
      * @return string The compiled container file name.
      */
-    public function compile(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionSource $definitionSource, string $directory, string $className, string $parentClassName, bool $autowiringEnabled) : string
+    public function compile(DefinitionSource $definitionSource, string $directory, string $className, string $parentClassName, bool $autowiringEnabled): string
     {
-        $fileName = \rtrim($directory, '/') . '/' . $className . '.php';
-        if (\file_exists($fileName)) {
+        $fileName = rtrim($directory, '/') . '/' . $className . '.php';
+        if (file_exists($fileName)) {
             // The container is already compiled
             return $fileName;
         }
         $this->autowiringEnabled = $autowiringEnabled;
         // Validate that a valid class name was provided
-        $validClassName = \preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $className);
+        $validClassName = preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $className);
         if (!$validClassName) {
-            throw new \InvalidArgumentException("The container cannot be compiled: `{$className}` is not a valid PHP class name");
+            throw new InvalidArgumentException("The container cannot be compiled: `{$className}` is not a valid PHP class name");
         }
         $this->entriesToCompile = new \ArrayIterator($definitionSource->getDefinitions());
         // We use an ArrayIterator so that we can keep adding new items to the list while we compile entries
@@ -135,7 +135,7 @@ class Compiler
             }
             try {
                 $this->compileDefinition($entryName, $definition);
-            } catch (\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition $e) {
+            } catch (InvalidDefinition $e) {
                 if ($silenceErrors) {
                     // forget the entry
                     unset($this->entryToMethodMapping[$entryName]);
@@ -146,31 +146,31 @@ class Compiler
         }
         $this->containerClass = $className;
         $this->containerParentClass = $parentClassName;
-        \ob_start();
+        ob_start();
         require __DIR__ . '/Template.php';
-        $fileContent = \ob_get_clean();
+        $fileContent = ob_get_clean();
         $fileContent = "<?php\n" . $fileContent;
-        $this->createCompilationDirectory(\dirname($fileName));
+        $this->createCompilationDirectory(dirname($fileName));
         $this->writeFileAtomic($fileName, $fileContent);
         return $fileName;
     }
-    private function writeFileAtomic(string $fileName, string $content) : int
+    private function writeFileAtomic(string $fileName, string $content): int
     {
-        $tmpFile = @\tempnam(\dirname($fileName), 'swap-compile');
+        $tmpFile = @tempnam(dirname($fileName), 'swap-compile');
         if ($tmpFile === \false) {
-            throw new \InvalidArgumentException(\sprintf('Error while creating temporary file in %s', \dirname($fileName)));
+            throw new InvalidArgumentException(sprintf('Error while creating temporary file in %s', dirname($fileName)));
         }
-        @\chmod($tmpFile, 0666);
-        $written = \file_put_contents($tmpFile, $content);
+        @chmod($tmpFile, 0666);
+        $written = file_put_contents($tmpFile, $content);
         if ($written === \false) {
-            @\unlink($tmpFile);
-            throw new \InvalidArgumentException(\sprintf('Error while writing to %s', $tmpFile));
+            @unlink($tmpFile);
+            throw new InvalidArgumentException(sprintf('Error while writing to %s', $tmpFile));
         }
-        @\chmod($tmpFile, 0666);
-        $renamed = @\rename($tmpFile, $fileName);
+        @chmod($tmpFile, 0666);
+        $renamed = @rename($tmpFile, $fileName);
         if (!$renamed) {
-            @\unlink($tmpFile);
-            throw new \InvalidArgumentException(\sprintf('Error while renaming %s to %s', $tmpFile, $fileName));
+            @unlink($tmpFile);
+            throw new InvalidArgumentException(sprintf('Error while renaming %s to %s', $tmpFile, $fileName));
         }
         return $written;
     }
@@ -179,17 +179,17 @@ class Compiler
      * @throws InvalidDefinition
      * @return string The method name
      */
-    private function compileDefinition(string $entryName, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition) : string
+    private function compileDefinition(string $entryName, Definition $definition): string
     {
         // Generate a unique method name
         $methodName = 'get' . ++$this->methodMappingCounter;
         $this->entryToMethodMapping[$entryName] = $methodName;
         switch (\true) {
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ValueDefinition:
+            case $definition instanceof ValueDefinition:
                 $value = $definition->getValue();
                 $code = 'return ' . $this->compileValue($value) . ';';
                 break;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Reference:
+            case $definition instanceof Reference:
                 $targetEntryName = $definition->getTargetEntryName();
                 $code = 'return $this->delegateContainer->get(' . $this->compileValue($targetEntryName) . ');';
                 // If this method is not yet compiled we store it for compilation
@@ -197,12 +197,12 @@ class Compiler
                     $this->entriesToCompile[$targetEntryName] = null;
                 }
                 break;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\StringDefinition:
+            case $definition instanceof StringDefinition:
                 $entryName = $this->compileValue($definition->getName());
                 $expression = $this->compileValue($definition->getExpression());
-                $code = 'return \\DI\\Definition\\StringDefinition::resolveExpression(' . $entryName . ', ' . $expression . ', $this->delegateContainer);';
+                $code = 'return \DI\Definition\StringDefinition::resolveExpression(' . $entryName . ', ' . $expression . ', $this->delegateContainer);';
                 break;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\EnvironmentVariableDefinition:
+            case $definition instanceof EnvironmentVariableDefinition:
                 $variableName = $this->compileValue($definition->getVariableName());
                 $isOptional = $this->compileValue($definition->isOptional());
                 $defaultValue = $this->compileValue($definition->getDefaultValue());
@@ -215,56 +215,56 @@ class Compiler
         return {$defaultValue};
 PHP;
                 break;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ArrayDefinition:
+            case $definition instanceof ArrayDefinition:
                 try {
                     $code = 'return ' . $this->compileValue($definition->getValues()) . ';';
                 } catch (\Exception $e) {
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException(\sprintf('Error while compiling %s. %s', $definition->getName(), $e->getMessage()), 0, $e);
+                    throw new DependencyException(sprintf('Error while compiling %s. %s', $definition->getName(), $e->getMessage()), 0, $e);
                 }
                 break;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition:
-                $compiler = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Compiler\ObjectCreationCompiler($this);
+            case $definition instanceof ObjectDefinition:
+                $compiler = new ObjectCreationCompiler($this);
                 $code = $compiler->compile($definition);
                 $code .= "\n        return \$object;";
                 break;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\DecoratorDefinition:
+            case $definition instanceof DecoratorDefinition:
                 $decoratedDefinition = $definition->getDecoratedDefinition();
-                if (!$decoratedDefinition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+                if (!$decoratedDefinition instanceof Definition) {
                     if (!$definition->getName()) {
-                        throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition('Decorators cannot be nested in another definition');
+                        throw new InvalidDefinition('Decorators cannot be nested in another definition');
                     }
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition(\sprintf('Entry "%s" decorates nothing: no previous definition with the same name was found', $definition->getName()));
+                    throw new InvalidDefinition(sprintf('Entry "%s" decorates nothing: no previous definition with the same name was found', $definition->getName()));
                 }
-                $code = \sprintf('return call_user_func(%s, %s, $this->delegateContainer);', $this->compileValue($definition->getCallable()), $this->compileValue($decoratedDefinition));
+                $code = sprintf('return call_user_func(%s, %s, $this->delegateContainer);', $this->compileValue($definition->getCallable()), $this->compileValue($decoratedDefinition));
                 break;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\FactoryDefinition:
+            case $definition instanceof FactoryDefinition:
                 $value = $definition->getCallable();
                 // Custom error message to help debugging
-                $isInvokableClass = \is_string($value) && \class_exists($value) && \method_exists($value, '__invoke');
+                $isInvokableClass = is_string($value) && class_exists($value) && method_exists($value, '__invoke');
                 if ($isInvokableClass && !$this->autowiringEnabled) {
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition(\sprintf('Entry "%s" cannot be compiled. Invokable classes cannot be automatically resolved if autowiring is disabled on the container, you need to enable autowiring or define the entry manually.', $entryName));
+                    throw new InvalidDefinition(sprintf('Entry "%s" cannot be compiled. Invokable classes cannot be automatically resolved if autowiring is disabled on the container, you need to enable autowiring or define the entry manually.', $entryName));
                 }
                 $definitionParameters = '';
                 if (!empty($definition->getParameters())) {
                     $definitionParameters = ', ' . $this->compileValue($definition->getParameters());
                 }
-                $code = \sprintf('return $this->resolveFactory(%s, %s%s);', $this->compileValue($value), \var_export($entryName, \true), $definitionParameters);
+                $code = sprintf('return $this->resolveFactory(%s, %s%s);', $this->compileValue($value), var_export($entryName, \true), $definitionParameters);
                 break;
             default:
                 // This case should not happen (so it cannot be tested)
-                throw new \Exception('Cannot compile definition of type ' . \get_class($definition));
+                throw new \Exception('Cannot compile definition of type ' . get_class($definition));
         }
         $this->methods[$methodName] = $code;
         return $methodName;
     }
-    public function compileValue($value) : string
+    public function compileValue($value): string
     {
         // Check that the value can be compiled
         $errorMessage = $this->isCompilable($value);
         if ($errorMessage !== \true) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition($errorMessage);
+            throw new InvalidDefinition($errorMessage);
         }
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        if ($value instanceof Definition) {
             // Give it an arbitrary unique name
             $subEntryName = 'subEntry' . ++$this->subEntryCounter;
             // Compile the sub-definition in another method
@@ -272,27 +272,27 @@ PHP;
             // The value is now a method call to that method (which returns the value)
             return "\$this->{$methodName}()";
         }
-        if (\is_array($value)) {
-            $value = \array_map(function ($value, $key) {
+        if (is_array($value)) {
+            $value = array_map(function ($value, $key) {
                 $compiledValue = $this->compileValue($value);
-                $key = \var_export($key, \true);
+                $key = var_export($key, \true);
                 return "            {$key} => {$compiledValue},\n";
-            }, $value, \array_keys($value));
-            $value = \implode('', $value);
+            }, $value, array_keys($value));
+            $value = implode('', $value);
             return "[\n{$value}        ]";
         }
         if ($value instanceof \Closure) {
             return $this->compileClosure($value);
         }
-        return \var_export($value, \true);
+        return var_export($value, \true);
     }
     private function createCompilationDirectory(string $directory)
     {
-        if (!\is_dir($directory) && !@\mkdir($directory, 0777, \true) && !\is_dir($directory)) {
-            throw new \InvalidArgumentException(\sprintf('Compilation directory does not exist and cannot be created: %s.', $directory));
+        if (!is_dir($directory) && !@mkdir($directory, 0777, \true) && !is_dir($directory)) {
+            throw new InvalidArgumentException(sprintf('Compilation directory does not exist and cannot be created: %s.', $directory));
         }
-        if (!\is_writable($directory)) {
-            throw new \InvalidArgumentException(\sprintf('Compilation directory is not writable: %s.', $directory));
+        if (!is_writable($directory)) {
+            throw new InvalidArgumentException(sprintf('Compilation directory is not writable: %s.', $directory));
         }
     }
     /**
@@ -300,25 +300,25 @@ PHP;
      */
     private function isCompilable($value)
     {
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ValueDefinition) {
+        if ($value instanceof ValueDefinition) {
             return $this->isCompilable($value->getValue());
         }
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\DecoratorDefinition) {
+        if ($value instanceof DecoratorDefinition) {
             if (empty($value->getName())) {
                 return 'Decorators cannot be nested in another definition';
             }
         }
         // All other definitions are compilable
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        if ($value instanceof Definition) {
             return \true;
         }
         if ($value instanceof \Closure) {
             return \true;
         }
-        if (\is_object($value)) {
+        if (is_object($value)) {
             return 'An object was found but objects cannot be compiled';
         }
-        if (\is_resource($value)) {
+        if (is_resource($value)) {
             return 'A resource was found but resources cannot be compiled';
         }
         return \true;
@@ -326,19 +326,19 @@ PHP;
     /**
      * @throws \DI\Definition\Exception\InvalidDefinition
      */
-    private function compileClosure(\Closure $closure) : string
+    private function compileClosure(\Closure $closure): string
     {
-        $reflector = new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Support\ReflectionClosure($closure);
+        $reflector = new ReflectionClosure($closure);
         if ($reflector->getUseVariables()) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition('Cannot compile closures which import variables using the `use` keyword');
+            throw new InvalidDefinition('Cannot compile closures which import variables using the `use` keyword');
         }
         if ($reflector->isBindingRequired() || $reflector->isScopeRequired()) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition('Cannot compile closures which use $this or self/static/parent references');
+            throw new InvalidDefinition('Cannot compile closures which use $this or self/static/parent references');
         }
         // Force all closures to be static (add the `static` keyword), i.e. they can't use
         // $this, which makes sense since their code is copied into another class.
         $code = ($reflector->isStatic() ? '' : 'static ') . $reflector->getCode();
-        $code = \trim($code, "\t\n\r;");
+        $code = trim($code, "\t\n\r;");
         return $code;
     }
 }

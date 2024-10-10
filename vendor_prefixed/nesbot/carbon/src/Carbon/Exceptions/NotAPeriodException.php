@@ -11,7 +11,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use InvalidArgumentException as BaseInvalidArgumentException;
-class NotAPeriodException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidArgumentException
+class NotAPeriodException extends BaseInvalidArgumentException implements InvalidArgumentException
 {
     //
 }

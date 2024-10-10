@@ -7,6 +7,6 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerExceptionInterfac
 /**
  * Exception for the Container.
  */
-class DependencyException extends \Exception implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerExceptionInterface
+class DependencyException extends \Exception implements ContainerExceptionInterface
 {
 }

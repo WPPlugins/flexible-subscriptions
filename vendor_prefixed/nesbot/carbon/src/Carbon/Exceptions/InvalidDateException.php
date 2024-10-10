@@ -12,7 +12,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use InvalidArgumentException as BaseInvalidArgumentException;
 use Throwable;
-class InvalidDateException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidArgumentException
+class InvalidDateException extends BaseInvalidArgumentException implements InvalidArgumentException
 {
     /**
      * The invalid field.
@@ -34,7 +34,7 @@ class InvalidDateException extends \InvalidArgumentException implements \WPDesk\
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($field, $value, $code = 0, \Throwable $previous = null)
+    public function __construct($field, $value, $code = 0, Throwable $previous = null)
     {
         $this->field = $field;
         $this->value = $value;

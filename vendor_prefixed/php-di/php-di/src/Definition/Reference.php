@@ -9,7 +9,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class Reference implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\SelfResolvingDefinition
+class Reference implements Definition, SelfResolvingDefinition
 {
     /**
      * Entry name.
@@ -28,7 +28,7 @@ class Reference implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\De
     {
         $this->targetEntryName = $targetEntryName;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -36,15 +36,15 @@ class Reference implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\De
     {
         $this->name = $name;
     }
-    public function getTargetEntryName() : string
+    public function getTargetEntryName(): string
     {
         return $this->targetEntryName;
     }
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container)
+    public function resolve(ContainerInterface $container)
     {
         return $container->get($this->getTargetEntryName());
     }
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container) : bool
+    public function isResolvable(ContainerInterface $container): bool
     {
         return $container->has($this->getTargetEntryName());
     }
@@ -54,6 +54,6 @@ class Reference implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\De
     }
     public function __toString()
     {
-        return \sprintf('get(%s)', $this->targetEntryName);
+        return sprintf('get(%s)', $this->targetEntryName);
     }
 }

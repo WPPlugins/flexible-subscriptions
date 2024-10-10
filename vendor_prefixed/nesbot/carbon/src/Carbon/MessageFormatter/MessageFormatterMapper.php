@@ -14,10 +14,10 @@ use ReflectionMethod;
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatter;
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatterInterface;
 // @codeCoverageIgnoreStart
-$transMethod = new \ReflectionMethod(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatterInterface::class, 'format');
+$transMethod = new ReflectionMethod(MessageFormatterInterface::class, 'format');
 require $transMethod->getParameters()[0]->hasType() ? __DIR__ . '/../../../lazy/Carbon/MessageFormatter/MessageFormatterMapperStrongType.php' : __DIR__ . '/../../../lazy/Carbon/MessageFormatter/MessageFormatterMapperWeakType.php';
 // @codeCoverageIgnoreEnd
-final class MessageFormatterMapper extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\MessageFormatter\LazyMessageFormatter
+final class MessageFormatterMapper extends LazyMessageFormatter
 {
     /**
      * Wrapped formatter.
@@ -25,12 +25,12 @@ final class MessageFormatterMapper extends \WPDesk\FlexibleSubscriptions\Vendor\
      * @var MessageFormatterInterface
      */
     protected $formatter;
-    public function __construct(?\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatterInterface $formatter = null)
+    public function __construct(?MessageFormatterInterface $formatter = null)
     {
-        $this->formatter = $formatter ?? new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatter();
+        $this->formatter = $formatter ?? new MessageFormatter();
     }
-    protected function transformLocale(?string $locale) : ?string
+    protected function transformLocale(?string $locale): ?string
     {
-        return $locale ? \preg_replace('/[_@][A-Za-z][a-z]{2,}/', '', $locale) : $locale;
+        return $locale ? preg_replace('/[_@][A-Za-z][a-z]{2,}/', '', $locale) : $locale;
     }
 }

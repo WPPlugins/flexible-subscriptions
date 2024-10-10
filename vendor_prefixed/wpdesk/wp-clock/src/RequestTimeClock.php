@@ -8,11 +8,11 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface;
 /**
  * Return consistent time whenever called across the entire request lifecycle.
  */
-class RequestTimeClock implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface
+class RequestTimeClock implements ClockInterface
 {
-    public function now() : \DateTimeImmutable
+    public function now(): DateTimeImmutable
     {
-        $request_time = isset($_SERVER['REQUEST_TIME']) ? \absint($_SERVER['REQUEST_TIME']) : 0;
-        return (new \DateTimeImmutable("@{$request_time}"))->setTimezone(\wp_timezone());
+        $request_time = isset($_SERVER['REQUEST_TIME']) ? absint($_SERVER['REQUEST_TIME']) : 0;
+        return (new DateTimeImmutable("@{$request_time}"))->setTimezone(wp_timezone());
     }
 }

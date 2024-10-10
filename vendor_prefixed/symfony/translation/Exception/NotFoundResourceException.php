@@ -15,6 +15,6 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exce
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class NotFoundResourceException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\ExceptionInterface
+class NotFoundResourceException extends \InvalidArgumentException implements ExceptionInterface
 {
 }

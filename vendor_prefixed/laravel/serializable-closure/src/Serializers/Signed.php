@@ -5,7 +5,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serial
 use WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Contracts\Serializable;
 use WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\InvalidSignatureException;
 use WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\MissingSecretKeyException;
-class Signed implements \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Contracts\Serializable
+class Signed implements Serializable
 {
     /**
      * The signer that will sign and verify the closure's signature.
@@ -36,7 +36,7 @@ class Signed implements \WPDesk\FlexibleSubscriptions\Vendor\Laravel\Serializabl
      */
     public function __invoke()
     {
-        return \call_user_func_array($this->closure, \func_get_args());
+        return call_user_func_array($this->closure, func_get_args());
     }
     /**
      * Gets the closure.
@@ -55,9 +55,9 @@ class Signed implements \WPDesk\FlexibleSubscriptions\Vendor\Laravel\Serializabl
     public function __serialize()
     {
         if (!static::$signer) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\MissingSecretKeyException();
+            throw new MissingSecretKeyException();
         }
-        return static::$signer->sign(\serialize(new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Native($this->closure)));
+        return static::$signer->sign(serialize(new Native($this->closure)));
     }
     /**
      * Restore the closure after serialization.
@@ -70,10 +70,10 @@ class Signed implements \WPDesk\FlexibleSubscriptions\Vendor\Laravel\Serializabl
     public function __unserialize($signature)
     {
         if (static::$signer && !static::$signer->verify($signature)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\InvalidSignatureException();
+            throw new InvalidSignatureException();
         }
         /** @var \Laravel\SerializableClosure\Contracts\Serializable $serializable */
-        $serializable = \unserialize($signature['serializable']);
+        $serializable = unserialize($signature['serializable']);
         $this->closure = $serializable->getClosure();
     }
 }

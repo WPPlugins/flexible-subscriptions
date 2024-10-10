@@ -9,7 +9,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\DI\Definition;
  *
  * @author James Harris <james.harris@icecave.com.au>
  */
-class EnvironmentVariableDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition
+class EnvironmentVariableDefinition implements Definition
 {
     /**
      * Entry name.
@@ -46,7 +46,7 @@ class EnvironmentVariableDefinition implements \WPDesk\FlexibleSubscriptions\Ven
         $this->isOptional = $isOptional;
         $this->defaultValue = $defaultValue;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -57,14 +57,14 @@ class EnvironmentVariableDefinition implements \WPDesk\FlexibleSubscriptions\Ven
     /**
      * @return string The name of the environment variable
      */
-    public function getVariableName() : string
+    public function getVariableName(): string
     {
         return $this->variableName;
     }
     /**
      * @return bool Whether or not the environment variable definition is optional
      */
-    public function isOptional() : bool
+    public function isOptional(): bool
     {
         return $this->isOptional;
     }
@@ -83,14 +83,14 @@ class EnvironmentVariableDefinition implements \WPDesk\FlexibleSubscriptions\Ven
     {
         $str = '    variable = ' . $this->variableName . \PHP_EOL . '    optional = ' . ($this->isOptional ? 'yes' : 'no');
         if ($this->isOptional) {
-            if ($this->defaultValue instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+            if ($this->defaultValue instanceof Definition) {
                 $nestedDefinition = (string) $this->defaultValue;
-                $defaultValueStr = \str_replace(\PHP_EOL, \PHP_EOL . '    ', $nestedDefinition);
+                $defaultValueStr = str_replace(\PHP_EOL, \PHP_EOL . '    ', $nestedDefinition);
             } else {
-                $defaultValueStr = \var_export($this->defaultValue, \true);
+                $defaultValueStr = var_export($this->defaultValue, \true);
             }
             $str .= \PHP_EOL . '    default = ' . $defaultValueStr;
         }
-        return \sprintf('Environment variable (' . \PHP_EOL . '%s' . \PHP_EOL . ')', $str);
+        return sprintf('Environment variable (' . \PHP_EOL . '%s' . \PHP_EOL . ')', $str);
     }
 }

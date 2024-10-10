@@ -8,7 +8,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\DI\Definition;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class FactoryDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition
+class FactoryDefinition implements Definition
 {
     /**
      * Entry name.
@@ -36,7 +36,7 @@ class FactoryDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defin
         $this->factory = $factory;
         $this->parameters = $parameters;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -54,13 +54,13 @@ class FactoryDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defin
     /**
      * @return array Array containing the parameters to be passed to the callable, indexed by name.
      */
-    public function getParameters() : array
+    public function getParameters(): array
     {
         return $this->parameters;
     }
     public function replaceNestedDefinitions(callable $replacer)
     {
-        $this->parameters = \array_map($replacer, $this->parameters);
+        $this->parameters = array_map($replacer, $this->parameters);
     }
     public function __toString()
     {

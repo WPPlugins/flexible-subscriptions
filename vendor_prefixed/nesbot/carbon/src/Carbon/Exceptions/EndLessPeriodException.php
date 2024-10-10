@@ -11,7 +11,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use RuntimeException as BaseRuntimeException;
-final class EndLessPeriodException extends \RuntimeException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\RuntimeException
+final class EndLessPeriodException extends BaseRuntimeException implements RuntimeException
 {
     //
 }

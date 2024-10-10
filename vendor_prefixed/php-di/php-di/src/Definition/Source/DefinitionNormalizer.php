@@ -24,7 +24,7 @@ class DefinitionNormalizer
      * @var Autowiring
      */
     private $autowiring;
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\Autowiring $autowiring)
+    public function __construct(Autowiring $autowiring)
     {
         $this->autowiring = $autowiring;
     }
@@ -39,30 +39,30 @@ class DefinitionNormalizer
      *
      * @throws InvalidDefinition
      */
-    public function normalizeRootDefinition($definition, string $name, array $wildcardsReplacements = null) : \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition
+    public function normalizeRootDefinition($definition, string $name, array $wildcardsReplacements = null): Definition
     {
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Helper\DefinitionHelper) {
+        if ($definition instanceof DefinitionHelper) {
             $definition = $definition->getDefinition($name);
-        } elseif (\is_array($definition)) {
-            $definition = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ArrayDefinition($definition);
+        } elseif (is_array($definition)) {
+            $definition = new ArrayDefinition($definition);
         } elseif ($definition instanceof \Closure) {
-            $definition = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\FactoryDefinition($name, $definition);
-        } elseif (!$definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
-            $definition = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ValueDefinition($definition);
+            $definition = new FactoryDefinition($name, $definition);
+        } elseif (!$definition instanceof Definition) {
+            $definition = new ValueDefinition($definition);
         }
         // For a class definition, we replace * in the class name with the matches
         // *Interface -> *Impl => FooInterface -> FooImpl
-        if ($wildcardsReplacements && $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition) {
+        if ($wildcardsReplacements && $definition instanceof ObjectDefinition) {
             $definition->replaceWildcards($wildcardsReplacements);
         }
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\AutowireDefinition) {
+        if ($definition instanceof AutowireDefinition) {
             $definition = $this->autowiring->autowire($name, $definition);
         }
         $definition->setName($name);
         try {
             $definition->replaceNestedDefinitions([$this, 'normalizeNestedDefinition']);
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition $e) {
-            throw \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition::create($definition, \sprintf('Definition "%s" contains an error: %s', $definition->getName(), $e->getMessage()), $e);
+        } catch (InvalidDefinition $e) {
+            throw InvalidDefinition::create($definition, sprintf('Definition "%s" contains an error: %s', $definition->getName(), $e->getMessage()), $e);
         }
         return $definition;
     }
@@ -77,20 +77,20 @@ class DefinitionNormalizer
     public function normalizeNestedDefinition($definition)
     {
         $name = '<nested definition>';
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Helper\DefinitionHelper) {
+        if ($definition instanceof DefinitionHelper) {
             $definition = $definition->getDefinition($name);
-        } elseif (\is_array($definition)) {
-            $definition = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ArrayDefinition($definition);
+        } elseif (is_array($definition)) {
+            $definition = new ArrayDefinition($definition);
         } elseif ($definition instanceof \Closure) {
-            $definition = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\FactoryDefinition($name, $definition);
+            $definition = new FactoryDefinition($name, $definition);
         }
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\DecoratorDefinition) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition('Decorators cannot be nested in another definition');
+        if ($definition instanceof DecoratorDefinition) {
+            throw new InvalidDefinition('Decorators cannot be nested in another definition');
         }
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\AutowireDefinition) {
+        if ($definition instanceof AutowireDefinition) {
             $definition = $this->autowiring->autowire($name, $definition);
         }
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        if ($definition instanceof Definition) {
             $definition->setName($name);
             // Recursively traverse nested definitions
             $definition->replaceNestedDefinitions([$this, 'normalizeNestedDefinition']);

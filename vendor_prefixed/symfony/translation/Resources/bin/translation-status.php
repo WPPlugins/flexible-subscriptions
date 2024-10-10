@@ -72,15 +72,15 @@ foreach ($config['original_files'] as $originalFilePath) {
 $totalMissingTranslations = 0;
 $totalTranslationMismatches = 0;
 foreach ($config['original_files'] as $originalFilePath) {
-    $translationFilePaths = \WPDesk\FlexibleSubscriptions\Vendor\findTranslationFiles($originalFilePath, $config['locale_to_analyze']);
-    $translationStatus = \WPDesk\FlexibleSubscriptions\Vendor\calculateTranslationStatus($originalFilePath, $translationFilePaths);
+    $translationFilePaths = findTranslationFiles($originalFilePath, $config['locale_to_analyze']);
+    $translationStatus = calculateTranslationStatus($originalFilePath, $translationFilePaths);
     $totalMissingTranslations += \array_sum(\array_map(function ($translation) {
         return \count($translation['missingKeys']);
     }, \array_values($translationStatus)));
     $totalTranslationMismatches += \array_sum(\array_map(function ($translation) {
         return \count($translation['mismatches']);
     }, \array_values($translationStatus)));
-    \WPDesk\FlexibleSubscriptions\Vendor\printTranslationStatus($originalFilePath, $translationStatus, $config['verbose_output'], $config['include_completed_languages']);
+    printTranslationStatus($originalFilePath, $translationStatus, $config['verbose_output'], $config['include_completed_languages']);
 }
 exit($totalTranslationMismatches > 0 ? 1 : 0);
 function findTranslationFiles($originalFilePath, $localeToAnalyze)
@@ -92,7 +92,7 @@ function findTranslationFiles($originalFilePath, $localeToAnalyze)
     $translationFiles = \glob($translationsDir . '/' . $translationFileNamePattern, \GLOB_NOSORT);
     \sort($translationFiles);
     foreach ($translationFiles as $filePath) {
-        $locale = \WPDesk\FlexibleSubscriptions\Vendor\extractLocaleFromFilePath($filePath);
+        $locale = extractLocaleFromFilePath($filePath);
         if (null !== $localeToAnalyze && $locale !== $localeToAnalyze) {
             continue;
         }
@@ -103,24 +103,24 @@ function findTranslationFiles($originalFilePath, $localeToAnalyze)
 function calculateTranslationStatus($originalFilePath, $translationFilePaths)
 {
     $translationStatus = [];
-    $allTranslationKeys = \WPDesk\FlexibleSubscriptions\Vendor\extractTranslationKeys($originalFilePath);
+    $allTranslationKeys = extractTranslationKeys($originalFilePath);
     foreach ($translationFilePaths as $locale => $translationPath) {
-        $translatedKeys = \WPDesk\FlexibleSubscriptions\Vendor\extractTranslationKeys($translationPath);
+        $translatedKeys = extractTranslationKeys($translationPath);
         $missingKeys = \array_diff_key($allTranslationKeys, $translatedKeys);
-        $mismatches = \WPDesk\FlexibleSubscriptions\Vendor\findTransUnitMismatches($allTranslationKeys, $translatedKeys);
+        $mismatches = findTransUnitMismatches($allTranslationKeys, $translatedKeys);
         $translationStatus[$locale] = ['total' => \count($allTranslationKeys), 'translated' => \count($translatedKeys), 'missingKeys' => $missingKeys, 'mismatches' => $mismatches];
-        $translationStatus[$locale]['is_completed'] = \WPDesk\FlexibleSubscriptions\Vendor\isTranslationCompleted($translationStatus[$locale]);
+        $translationStatus[$locale]['is_completed'] = isTranslationCompleted($translationStatus[$locale]);
     }
     return $translationStatus;
 }
-function isTranslationCompleted(array $translationStatus) : bool
+function isTranslationCompleted(array $translationStatus): bool
 {
     return $translationStatus['total'] === $translationStatus['translated'] && 0 === \count($translationStatus['mismatches']);
 }
 function printTranslationStatus($originalFilePath, $translationStatus, $verboseOutput, $includeCompletedLanguages)
 {
-    \WPDesk\FlexibleSubscriptions\Vendor\printTitle($originalFilePath);
-    \WPDesk\FlexibleSubscriptions\Vendor\printTable($translationStatus, $verboseOutput, $includeCompletedLanguages);
+    printTitle($originalFilePath);
+    printTable($translationStatus, $verboseOutput, $includeCompletedLanguages);
     echo \PHP_EOL . \PHP_EOL;
 }
 function extractLocaleFromFilePath($filePath)
@@ -142,7 +142,7 @@ function extractTranslationKeys($filePath)
 /**
  * Check whether the trans-unit id and source match with the base translation.
  */
-function findTransUnitMismatches(array $baseTranslationKeys, array $translatedKeys) : array
+function findTransUnitMismatches(array $baseTranslationKeys, array $translatedKeys): array
 {
     $mismatches = [];
     foreach ($baseTranslationKeys as $translationId => $translationKey) {
@@ -172,14 +172,14 @@ function printTable($translations, $verboseOutput, bool $includeCompletedLanguag
             continue;
         }
         if ($translation['translated'] > $translation['total']) {
-            \WPDesk\FlexibleSubscriptions\Vendor\textColorRed();
+            textColorRed();
         } elseif (\count($translation['mismatches']) > 0) {
-            \WPDesk\FlexibleSubscriptions\Vendor\textColorRed();
+            textColorRed();
         } elseif ($translation['is_completed']) {
-            \WPDesk\FlexibleSubscriptions\Vendor\textColorGreen();
+            textColorGreen();
         }
         echo \sprintf('|  Locale: %-' . $longestLocaleNameLength . 's  |  Translated: %2d/%2d  |  Mismatches: %d  |', $locale, $translation['translated'], $translation['total'], \count($translation['mismatches'])) . \PHP_EOL;
-        \WPDesk\FlexibleSubscriptions\Vendor\textColorNormal();
+        textColorNormal();
         $shouldBeClosed = \false;
         if (\true === $verboseOutput && \count($translation['missingKeys']) > 0) {
             echo '|    Missing Translations:' . \PHP_EOL;

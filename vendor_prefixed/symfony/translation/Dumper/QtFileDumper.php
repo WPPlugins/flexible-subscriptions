@@ -16,12 +16,12 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Benjamin Eberlei <kontakt@beberlei.de>
  */
-class QtFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Dumper\FileDumper
+class QtFileDumper extends FileDumper
 {
     /**
      * {@inheritdoc}
      */
-    public function formatCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $messages, string $domain, array $options = [])
+    public function formatCatalogue(MessageCatalogue $messages, string $domain, array $options = [])
     {
         $dom = new \DOMDocument('1.0', 'utf-8');
         $dom->formatOutput = \true;
@@ -33,7 +33,7 @@ class QtFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Componen
             $metadata = $messages->getMetadata($source, $domain);
             if (isset($metadata['sources'])) {
                 foreach ((array) $metadata['sources'] as $location) {
-                    $loc = \explode(':', $location, 2);
+                    $loc = explode(':', $location, 2);
                     $location = $message->appendChild($dom->createElement('location'));
                     $location->setAttribute('filename', $loc[0]);
                     if (isset($loc[1])) {

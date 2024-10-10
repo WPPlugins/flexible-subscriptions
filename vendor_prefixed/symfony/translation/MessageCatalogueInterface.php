@@ -118,5 +118,5 @@ interface MessageCatalogueInterface
     /**
      * Adds a resource for this collection.
      */
-    public function addResource(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\ResourceInterface $resource);
+    public function addResource(ResourceInterface $resource);
 }

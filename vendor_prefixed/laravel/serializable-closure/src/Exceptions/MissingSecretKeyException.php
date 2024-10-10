@@ -3,7 +3,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions;
 
 use Exception;
-class MissingSecretKeyException extends \Exception
+class MissingSecretKeyException extends Exception
 {
     /**
      * Create a new exception instance.

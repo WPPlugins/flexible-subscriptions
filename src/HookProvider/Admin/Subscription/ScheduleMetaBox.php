@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin\Subscription;
 
+use Automattic\WooCommerce\Utilities\OrderUtil;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
@@ -32,12 +33,11 @@ class ScheduleMetaBox implements HookProvider {
 	}
 
 	public function __invoke(): void {
-		$subscriptions_screen_id = 'fsb_subscription'; // with hpos support it will be \wc_get_page_screen_id( 'fsb_subscription' );
 		\add_meta_box(
 			'flexible-subscription-schedule',
 			_x( 'Payment cycles', 'meta box title', 'flexible-subscriptions' ),
 			[ $this, 'output_metabox' ],
-			$subscriptions_screen_id,
+			wc_get_page_screen_id( 'fsb-subscription' ),
 			'side',
 			'default'
 		);

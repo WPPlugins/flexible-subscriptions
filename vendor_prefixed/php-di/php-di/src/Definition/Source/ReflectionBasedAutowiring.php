@@ -12,20 +12,20 @@ use ReflectionNamedType;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class ReflectionBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionSource, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\Autowiring
+class ReflectionBasedAutowiring implements DefinitionSource, Autowiring
 {
-    public function autowire(string $name, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition = null)
+    public function autowire(string $name, ObjectDefinition $definition = null)
     {
         $className = $definition ? $definition->getClassName() : $name;
-        if (!\class_exists($className) && !\interface_exists($className)) {
+        if (!class_exists($className) && !interface_exists($className)) {
             return $definition;
         }
-        $definition = $definition ?: new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition($name);
+        $definition = $definition ?: new ObjectDefinition($name);
         // Constructor
         $class = new \ReflectionClass($className);
         $constructor = $class->getConstructor();
         if ($constructor && $constructor->isPublic()) {
-            $constructorInjection = \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection::constructor($this->getParametersDefinition($constructor));
+            $constructorInjection = MethodInjection::constructor($this->getParametersDefinition($constructor));
             $definition->completeConstructorInjection($constructorInjection);
         }
         return $definition;
@@ -37,14 +37,14 @@ class ReflectionBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
     /**
      * Autowiring cannot guess all existing definitions.
      */
-    public function getDefinitions() : array
+    public function getDefinitions(): array
     {
         return [];
     }
     /**
      * Read the type-hinting from the parameters of the function.
      */
-    private function getParametersDefinition(\ReflectionFunctionAbstract $constructor) : array
+    private function getParametersDefinition(\ReflectionFunctionAbstract $constructor): array
     {
         $parameters = [];
         foreach ($constructor->getParameters() as $index => $parameter) {
@@ -57,7 +57,7 @@ class ReflectionBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
                 // No type
                 continue;
             }
-            if (!$parameterType instanceof \ReflectionNamedType) {
+            if (!$parameterType instanceof ReflectionNamedType) {
                 // Union types are not supported
                 continue;
             }
@@ -65,7 +65,7 @@ class ReflectionBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
                 // Primitive types are not supported
                 continue;
             }
-            $parameters[$index] = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Reference($parameterType->getName());
+            $parameters[$index] = new Reference($parameterType->getName());
         }
         return $parameters;
     }

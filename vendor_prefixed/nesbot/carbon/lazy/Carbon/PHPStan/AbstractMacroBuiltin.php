@@ -13,18 +13,18 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan;
 
 use WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection;
 use ReflectionMethod;
-if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan\AbstractReflectionMacro::class, \false)) {
-    abstract class AbstractReflectionMacro extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan\AbstractMacro
+if (!class_exists(AbstractReflectionMacro::class, \false)) {
+    abstract class AbstractReflectionMacro extends AbstractMacro
     {
         /**
          * {@inheritdoc}
          */
-        public function getReflection() : ?\ReflectionMethod
+        public function getReflection(): ?ReflectionMethod
         {
-            if ($this->reflectionFunction instanceof \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\ReflectionMethod) {
-                return new \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\Adapter\ReflectionMethod($this->reflectionFunction);
+            if ($this->reflectionFunction instanceof Reflection\ReflectionMethod) {
+                return new Reflection\Adapter\ReflectionMethod($this->reflectionFunction);
             }
-            return $this->reflectionFunction instanceof \ReflectionMethod ? $this->reflectionFunction : null;
+            return $this->reflectionFunction instanceof ReflectionMethod ? $this->reflectionFunction : null;
         }
     }
 }

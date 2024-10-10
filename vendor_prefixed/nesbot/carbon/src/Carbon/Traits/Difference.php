@@ -37,10 +37,10 @@ trait Difference
      *
      * @param CarbonInterval $diff
      */
-    protected static function fixNegativeMicroseconds(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval $diff)
+    protected static function fixNegativeMicroseconds(CarbonInterval $diff)
     {
         if ($diff->s !== 0 || $diff->i !== 0 || $diff->h !== 0 || $diff->d !== 0 || $diff->m !== 0 || $diff->y !== 0) {
-            $diff->f = (\round($diff->f * 1000000) + 1000000) / 1000000;
+            $diff->f = (round($diff->f * 1000000) + 1000000) / 1000000;
             $diff->s--;
             if ($diff->s < 0) {
                 $diff->s += 60;
@@ -73,9 +73,9 @@ trait Difference
      *
      * @return CarbonInterval
      */
-    protected static function fixDiffInterval(\DateInterval $diff, $absolute, array $skip = [])
+    protected static function fixDiffInterval(DateInterval $diff, $absolute, array $skip = [])
     {
-        $diff = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval::instance($diff, $skip);
+        $diff = CarbonInterval::instance($diff, $skip);
         // Work-around for https://bugs.php.net/bug.php?id=77145
         // @codeCoverageIgnoreStart
         if ($diff->f > 0 && $diff->y === -1 && $diff->m === 11 && $diff->d >= 27 && $diff->h === 23 && $diff->i === 59 && $diff->s === 59) {
@@ -85,7 +85,7 @@ trait Difference
             $diff->h = 0;
             $diff->i = 0;
             $diff->s = 0;
-            $diff->f = (1000000 - \round($diff->f * 1000000)) / 1000000;
+            $diff->f = (1000000 - round($diff->f * 1000000)) / 1000000;
             $diff->invert();
         } elseif ($diff->f < 0) {
             static::fixNegativeMicroseconds($diff);
@@ -115,7 +115,7 @@ trait Difference
         // The very specific case of 80998 was fixed in PHP 8.1beta3, but it introduced 81458
         // So we still need to keep this for now
         // @codeCoverageIgnoreStart
-        if (\version_compare(\PHP_VERSION, '8.1.0-dev', '>=') && $other->tz !== $this->tz) {
+        if (version_compare(\PHP_VERSION, '8.1.0-dev', '>=') && $other->tz !== $this->tz) {
             $other = $other->avoidMutation()->tz($this->tz);
         }
         // @codeCoverageIgnoreEnd
@@ -170,15 +170,15 @@ trait Difference
     public function diffInMonths($date = null, $absolute = \true)
     {
         $date = $this->resolveCarbon($date)->avoidMutation()->tz($this->tz);
-        [$yearStart, $monthStart, $dayStart] = \explode('-', $this->format('Y-m-dHisu'));
-        [$yearEnd, $monthEnd, $dayEnd] = \explode('-', $date->format('Y-m-dHisu'));
+        [$yearStart, $monthStart, $dayStart] = explode('-', $this->format('Y-m-dHisu'));
+        [$yearEnd, $monthEnd, $dayEnd] = explode('-', $date->format('Y-m-dHisu'));
         $diff = ((int) $yearEnd - (int) $yearStart) * static::MONTHS_PER_YEAR + (int) $monthEnd - (int) $monthStart;
         if ($diff > 0) {
             $diff -= $dayStart > $dayEnd ? 1 : 0;
         } elseif ($diff < 0) {
             $diff += $dayStart < $dayEnd ? 1 : 0;
         }
-        return $absolute ? \abs($diff) : $diff;
+        return $absolute ? abs($diff) : $diff;
     }
     /**
      * Get the difference in weeks rounded down.
@@ -213,9 +213,9 @@ trait Difference
      *
      * @return int
      */
-    public function diffInDaysFiltered(\Closure $callback, $date = null, $absolute = \true)
+    public function diffInDaysFiltered(Closure $callback, $date = null, $absolute = \true)
     {
-        return $this->diffFiltered(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval::day(), $callback, $date, $absolute);
+        return $this->diffFiltered(CarbonInterval::day(), $callback, $date, $absolute);
     }
     /**
      * Get the difference in hours using a filter closure rounded down.
@@ -226,9 +226,9 @@ trait Difference
      *
      * @return int
      */
-    public function diffInHoursFiltered(\Closure $callback, $date = null, $absolute = \true)
+    public function diffInHoursFiltered(Closure $callback, $date = null, $absolute = \true)
     {
-        return $this->diffFiltered(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval::hour(), $callback, $date, $absolute);
+        return $this->diffFiltered(CarbonInterval::hour(), $callback, $date, $absolute);
     }
     /**
      * Get the difference by the given interval using a filter closure.
@@ -240,7 +240,7 @@ trait Difference
      *
      * @return int
      */
-    public function diffFiltered(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval $ci, \Closure $callback, $date = null, $absolute = \true)
+    public function diffFiltered(CarbonInterval $ci, Closure $callback, $date = null, $absolute = \true)
     {
         $start = $this;
         $end = $this->resolveCarbon($date);
@@ -250,7 +250,7 @@ trait Difference
             $end = $this;
             $inverse = \true;
         }
-        $options = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriod::EXCLUDE_END_DATE | ($this->isMutable() ? 0 : \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriod::IMMUTABLE);
+        $options = CarbonPeriod::EXCLUDE_END_DATE | ($this->isMutable() ? 0 : CarbonPeriod::IMMUTABLE);
         $diff = $ci->toPeriod($start, $end, $options)->filter($callback)->count();
         return $inverse && !$absolute ? -$diff : $diff;
     }
@@ -264,7 +264,7 @@ trait Difference
      */
     public function diffInWeekdays($date = null, $absolute = \true)
     {
-        return $this->diffInDaysFiltered(static function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
+        return $this->diffInDaysFiltered(static function (CarbonInterface $date) {
             return $date->isWeekday();
         }, $this->resolveCarbon($date)->avoidMutation()->modify($this->format('H:i:s.u')), $absolute);
     }
@@ -278,7 +278,7 @@ trait Difference
      */
     public function diffInWeekendDays($date = null, $absolute = \true)
     {
-        return $this->diffInDaysFiltered(static function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
+        return $this->diffInDaysFiltered(static function (CarbonInterface $date) {
             return $date->isWeekend();
         }, $this->resolveCarbon($date)->avoidMutation()->modify($this->format('H:i:s.u')), $absolute);
     }
@@ -358,7 +358,7 @@ trait Difference
     public function diffInMicroseconds($date = null, $absolute = \true)
     {
         $diff = $this->diff($date);
-        $value = (int) \round((((($diff->m || $diff->y ? $diff->days : $diff->d) * static::HOURS_PER_DAY + $diff->h) * static::MINUTES_PER_HOUR + $diff->i) * static::SECONDS_PER_MINUTE + ($diff->f + $diff->s)) * static::MICROSECONDS_PER_SECOND);
+        $value = (int) round((((($diff->m || $diff->y ? $diff->days : $diff->d) * static::HOURS_PER_DAY + $diff->h) * static::MINUTES_PER_HOUR + $diff->i) * static::SECONDS_PER_MINUTE + ($diff->f + $diff->s)) * static::MICROSECONDS_PER_SECOND);
         return $absolute || !$diff->invert ? $value : -$value;
     }
     /**
@@ -386,7 +386,7 @@ trait Difference
         /** @var CarbonInterface $date */
         $date = $this->resolveCarbon($date);
         $value = $date->getTimestamp() - $this->getTimestamp();
-        return $absolute ? \abs($value) : $value;
+        return $absolute ? abs($value) : $value;
     }
     /**
      * Get the difference in microseconds using timestamps.
@@ -401,7 +401,7 @@ trait Difference
         /** @var CarbonInterface $date */
         $date = $this->resolveCarbon($date);
         $value = ($date->timestamp - $this->timestamp) * static::MICROSECONDS_PER_SECOND + $date->micro - $this->micro;
-        return $absolute ? \abs($value) : $value;
+        return $absolute ? abs($value) : $value;
     }
     /**
      * Get the difference in milliseconds rounded down using timestamps.
@@ -467,7 +467,7 @@ trait Difference
             return $hoursDiff / static::HOURS_PER_DAY;
         }
         $daysDiff = $this->getIntervalDayDiff($interval);
-        return $daysDiff + \fmod($hoursDiff, static::HOURS_PER_DAY) / static::HOURS_PER_DAY;
+        return $daysDiff + fmod($hoursDiff, static::HOURS_PER_DAY) / static::HOURS_PER_DAY;
     }
     /**
      * Get the difference in weeks as float (microsecond-precision).
@@ -590,7 +590,7 @@ trait Difference
         $date = $this->resolveUTC($date);
         $utc = $this->avoidMutation()->utc();
         $hoursDiff = $utc->floatDiffInRealHours($date, $absolute);
-        return ($hoursDiff < 0 ? -1 : 1) * $utc->diffInDays($date) + \fmod($hoursDiff, static::HOURS_PER_DAY) / static::HOURS_PER_DAY;
+        return ($hoursDiff < 0 ? -1 : 1) * $utc->diffInDays($date) + fmod($hoursDiff, static::HOURS_PER_DAY) / static::HOURS_PER_DAY;
     }
     /**
      * Get the difference in weeks as float (microsecond-precision).
@@ -744,7 +744,7 @@ trait Difference
         }
         $intSyntax = (int) ($intSyntax ?? static::DIFF_RELATIVE_AUTO);
         $intSyntax = $intSyntax === static::DIFF_RELATIVE_AUTO && $other === null ? static::DIFF_RELATIVE_TO_NOW : $intSyntax;
-        $parts = \min(7, \max(1, (int) $parts));
+        $parts = min(7, max(1, (int) $parts));
         $skip = \is_array($syntax) ? $syntax['skip'] ?? [] : [];
         return $this->diffAsCarbonInterval($other, \false, (array) $skip)->setLocalTranslator($this->getLocalTranslator())->forHumans($syntax, (bool) $short, $parts, $options ?? $this->localHumanDiffOptions ?? static::getHumanDiffOptions());
     }
@@ -847,7 +847,7 @@ trait Difference
     public function to($other = null, $syntax = null, $short = \false, $parts = 1, $options = null)
     {
         if (!$syntax && !$other) {
-            $syntax = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_RELATIVE_TO_NOW;
+            $syntax = CarbonInterface::DIFF_RELATIVE_TO_NOW;
         }
         return $this->resolveCarbon($other)->diffForHumans($this, $syntax, $short, $parts, $options);
     }
@@ -920,8 +920,8 @@ trait Difference
     public function fromNow($syntax = null, $short = \false, $parts = 1, $options = null)
     {
         $other = null;
-        if ($syntax instanceof \DateTimeInterface) {
-            [$other, $syntax, $short, $parts, $options] = \array_pad(\func_get_args(), 5, null);
+        if ($syntax instanceof DateTimeInterface) {
+            [$other, $syntax, $short, $parts, $options] = array_pad(\func_get_args(), 5, null);
         }
         return $this->from($other, $syntax, $short, $parts, $options);
     }
@@ -988,8 +988,8 @@ trait Difference
     public function ago($syntax = null, $short = \false, $parts = 1, $options = null)
     {
         $other = null;
-        if ($syntax instanceof \DateTimeInterface) {
-            [$other, $syntax, $short, $parts, $options] = \array_pad(\func_get_args(), 5, null);
+        if ($syntax instanceof DateTimeInterface) {
+            [$other, $syntax, $short, $parts, $options] = array_pad(\func_get_args(), 5, null);
         }
         return $this->from($other, $syntax, $short, $parts, $options);
     }
@@ -1001,10 +1001,10 @@ trait Difference
      */
     public function timespan($other = null, $timezone = null)
     {
-        if (!$other instanceof \DateTimeInterface) {
+        if (!$other instanceof DateTimeInterface) {
             $other = static::parse($other, $timezone);
         }
-        return $this->diffForHumans($other, ['join' => ', ', 'syntax' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_ABSOLUTE, 'options' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::NO_ZERO_DIFF, 'parts' => -1]);
+        return $this->diffForHumans($other, ['join' => ', ', 'syntax' => CarbonInterface::DIFF_ABSOLUTE, 'options' => CarbonInterface::NO_ZERO_DIFF, 'parts' => -1]);
     }
     /**
      * Returns either day of week + time (e.g. "Last Friday at 3:30 PM") if reference time is within 7 days,
@@ -1025,18 +1025,18 @@ trait Difference
         $other = $this->resolveCarbon($referenceTime)->avoidMutation()->setTimezone($this->getTimezone())->startOfDay();
         $diff = $other->diffInDays($current, \false);
         $format = $diff < -6 ? 'sameElse' : ($diff < -1 ? 'lastWeek' : ($diff < 0 ? 'lastDay' : ($diff < 1 ? 'sameDay' : ($diff < 2 ? 'nextDay' : ($diff < 7 ? 'nextWeek' : 'sameElse')))));
-        $format = \array_merge($this->getCalendarFormats(), $formats)[$format];
-        if ($format instanceof \Closure) {
+        $format = array_merge($this->getCalendarFormats(), $formats)[$format];
+        if ($format instanceof Closure) {
             $format = $format($current, $other) ?? '';
         }
         return $this->isoFormat((string) $format);
     }
-    private function getIntervalDayDiff(\DateInterval $interval) : int
+    private function getIntervalDayDiff(DateInterval $interval): int
     {
         $daysDiff = (int) $interval->format('%a');
         $sign = $interval->format('%r') === '-' ? -1 : 1;
-        if (\is_int($interval->days) && $interval->y === 0 && $interval->m === 0 && \version_compare(\PHP_VERSION, '8.1.0-dev', '<') && \abs($interval->d - $daysDiff) === 1) {
-            $daysDiff = \abs($interval->d);
+        if (\is_int($interval->days) && $interval->y === 0 && $interval->m === 0 && version_compare(\PHP_VERSION, '8.1.0-dev', '<') && abs($interval->d - $daysDiff) === 1) {
+            $daysDiff = abs($interval->d);
             // @codeCoverageIgnore
         }
         return $daysDiff * $sign;

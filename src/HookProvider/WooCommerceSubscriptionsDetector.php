@@ -7,6 +7,7 @@ namespace WPDesk\FlexibleSubscriptions\HookProvider;
 use WPDesk\FlexibleSubscriptions\Utils\ExternalPlugin;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Notice\Notice;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\StoppableBinder;
 
 /**
  * As Flexible Subscriptions is fatally incompatible with WooCommerce Subscriptions
@@ -17,7 +18,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Notice\Notice;
  * not if it's **activating**. An attempt to activate WooCommerce Subscriptions, when Flexible
  * Subscriptions is active will lead to the fatal error (reported in WooCommerce Subscription).
  */
-class WooCommerceSubscriptionsDetector implements HookProvider, StoppableProvider {
+class WooCommerceSubscriptionsDetector implements HookProvider, StoppableBinder {
 
 	public function should_stop(): bool {
 		$plugin = new ExternalPlugin( 'woocommerce-subscriptions/woocommerce-subscriptions.php' );

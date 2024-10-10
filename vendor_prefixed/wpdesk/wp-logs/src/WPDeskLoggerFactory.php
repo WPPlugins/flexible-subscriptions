@@ -15,15 +15,17 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Logger\WP\WPCapture;
 /**
  * Manages and facilitates creation of logger
  *
+ * @deprecated 1.13.0 Creates shared log file, which is discouraged. Prefer using {@see SimpleLoggerFactory}.
+ *
  * @package WPDesk\Logger
  */
-class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Logger\BasicLoggerFactory
+class WPDeskLoggerFactory extends BasicLoggerFactory
 {
     const DEFAULT_LOGGER_CHANNEL_NAME = 'wpdesk';
     /** @var string Log to file when level is */
-    const LEVEL_WPDESK_FILE = \WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LogLevel::DEBUG;
+    const LEVEL_WPDESK_FILE = LogLevel::DEBUG;
     /** @var string Log to wc logger when level is */
-    const LEVEL_WC = \WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LogLevel::ERROR;
+    const LEVEL_WC = LogLevel::ERROR;
     /** @var bool Will factory return null logger or not */
     public static $shouldLoggerBeActivated = \true;
     /**
@@ -33,8 +35,8 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      */
     public static function tearDown($name = self::DEFAULT_LOGGER_CHANNEL_NAME)
     {
-        if (\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::hasLogger($name)) {
-            \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::removeLogger($name);
+        if (Registry::hasLogger($name)) {
+            Registry::removeLogger($name);
         }
     }
     /**
@@ -44,12 +46,12 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      */
     public function disableLog($name = self::DEFAULT_LOGGER_CHANNEL_NAME)
     {
-        if (!\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::hasLogger($name)) {
+        if (!Registry::hasLogger($name)) {
             $this->createWPDeskLogger($name);
         }
-        if (\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::hasLogger($name)) {
+        if (Registry::hasLogger($name)) {
             /** @var Logger $logger */
-            $logger = \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::getInstance($name);
+            $logger = Registry::getInstance($name);
             $this->removeAllHandlers($logger);
         }
     }
@@ -72,10 +74,10 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
     public function createWPDeskLogger($name = self::DEFAULT_LOGGER_CHANNEL_NAME)
     {
         if (!self::$shouldLoggerBeActivated) {
-            return new \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger($name);
+            return new Logger($name);
         }
-        if (\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::hasLogger($name)) {
-            return \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::getInstance($name);
+        if (Registry::hasLogger($name)) {
+            return Registry::getInstance($name);
         }
         $logger = $this->createLogger($name);
         if (self::isWPLogPermitted()) {
@@ -95,7 +97,7 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      */
     public static function isWPLogPermitted()
     {
-        return \apply_filters('wpdesk_is_wp_log_capture_permitted', \true);
+        return apply_filters('wpdesk_is_wp_log_capture_permitted', \true);
     }
     /**
      * @param $logger
@@ -103,7 +105,7 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
     private function appendMainLog($logger)
     {
         $wpCapture = $this->captureWPLog();
-        if (\is_writable($wpCapture->get_log_file())) {
+        if (is_writable($wpCapture->get_log_file())) {
             $this->appendFileLog($logger, $wpCapture->get_log_file());
         }
     }
@@ -114,9 +116,9 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
     {
         try {
             $this->pushFileHandle($filename, $logger);
-        } catch (\InvalidArgumentException $e) {
+        } catch (InvalidArgumentException $e) {
             $logger->emergency('Main log file could not be created - invalid filename.');
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $logger->emergency('Main log file could not be written.');
         }
     }
@@ -127,7 +129,7 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
     {
         static $wpCapture;
         if (!$wpCapture) {
-            $wpCapture = new \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Logger\WP\WPCapture(\basename($this->getFileName()));
+            $wpCapture = new WPCapture(basename($this->getFileName()));
             $wpCapture->init_debug_log_file();
         }
         return $wpCapture;
@@ -137,12 +139,12 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      *
      * @param Logger $logger
      */
-    private function captureWooCommerce(\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger $logger)
+    private function captureWooCommerce(Logger $logger)
     {
-        if (!\defined('WPDesk\\FlexibleSubscriptions\\Vendor\\WC_LOG_THRESHOLD')) {
-            \define('WPDesk\\FlexibleSubscriptions\\Vendor\\WC_LOG_THRESHOLD', self::LEVEL_WC);
+        if (!defined('WPDesk\FlexibleSubscriptions\Vendor\WC_LOG_THRESHOLD')) {
+            define('WPDesk\FlexibleSubscriptions\Vendor\WC_LOG_THRESHOLD', self::LEVEL_WC);
         }
-        $wcIntegration = new \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Logger\WC\WooCommerceCapture($logger);
+        $wcIntegration = new WooCommerceCapture($logger);
         $wcIntegration->captureWcLogger();
     }
     /**
@@ -154,9 +156,9 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      * @throws Exception                If a missing directory is not buildable
      * @throws InvalidArgumentException If stream is not a resource or string
      */
-    private function pushFileHandle($filename, \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger $logger)
+    private function pushFileHandle($filename, Logger $logger)
     {
-        $logger->pushHandler(new \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\StreamHandler($filename, self::LEVEL_WPDESK_FILE));
+        $logger->pushHandler(new StreamHandler($filename, self::LEVEL_WPDESK_FILE));
     }
     /**
      * Get filename old way
@@ -176,8 +178,8 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      */
     public function getFileName($name = self::DEFAULT_LOGGER_CHANNEL_NAME)
     {
-        $upload_dir = \wp_upload_dir();
-        return \trailingslashit(\untrailingslashit($upload_dir['basedir'])) . \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Logger\WP\WPCapture::LOG_DIR . \DIRECTORY_SEPARATOR . $name . '_debug.log';
+        $upload_dir = wp_upload_dir();
+        return trailingslashit(untrailingslashit($upload_dir['basedir'])) . WPCapture::LOG_DIR . \DIRECTORY_SEPARATOR . $name . '_debug.log';
     }
     /**
      * Removes all handlers from logger
@@ -186,14 +188,14 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      *
      * @return void
      */
-    private function removeAllHandlers(\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger $logger)
+    private function removeAllHandlers(Logger $logger)
     {
         try {
             while (\true) {
                 $logger->popHandler();
             }
-        } catch (\LogicException $e) {
-            $logger->pushHandler(new \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\NullHandler());
+        } catch (LogicException $e) {
+            $logger->pushHandler(new NullHandler());
         }
     }
     /**
@@ -204,6 +206,6 @@ class WPDeskLoggerFactory extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Lo
      */
     public function isLogWorking($name = self::DEFAULT_LOGGER_CHANNEL_NAME)
     {
-        return \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::hasLogger($name);
+        return Registry::hasLogger($name);
     }
 }

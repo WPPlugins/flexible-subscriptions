@@ -237,9 +237,9 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface;
  *
  * </autodoc>
  */
-class FactoryImmutable extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Factory implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface
+class FactoryImmutable extends Factory implements ClockInterface
 {
-    protected $className = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonImmutable::class;
+    protected $className = CarbonImmutable::class;
     /**
      * Get a Carbon instance for the current date and time.
      *
@@ -247,7 +247,7 @@ class FactoryImmutable extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Facto
      *
      * @return CarbonImmutable
      */
-    public function now($tz = null) : \DateTimeImmutable
+    public function now($tz = null): DateTimeImmutable
     {
         $className = $this->className;
         return new $className(null, $tz);

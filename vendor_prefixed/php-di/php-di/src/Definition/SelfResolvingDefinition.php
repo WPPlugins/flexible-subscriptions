@@ -16,9 +16,9 @@ interface SelfResolvingDefinition
      *
      * @return mixed
      */
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container);
+    public function resolve(ContainerInterface $container);
     /**
      * Check if a definition can be resolved.
      */
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container) : bool;
+    public function isResolvable(ContainerInterface $container): bool;
 }

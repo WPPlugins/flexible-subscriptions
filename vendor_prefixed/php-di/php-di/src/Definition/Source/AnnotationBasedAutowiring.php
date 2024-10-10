@@ -29,7 +29,7 @@ use UnexpectedValueException;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionSource, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\Autowiring
+class AnnotationBasedAutowiring implements DefinitionSource, Autowiring
 {
     /**
      * @var Reader
@@ -47,14 +47,14 @@ class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
     {
         $this->ignorePhpDocErrors = (bool) $ignorePhpDocErrors;
     }
-    public function autowire(string $name, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition = null)
+    public function autowire(string $name, ObjectDefinition $definition = null)
     {
         $className = $definition ? $definition->getClassName() : $name;
-        if (!\class_exists($className) && !\interface_exists($className)) {
+        if (!class_exists($className) && !interface_exists($className)) {
             return $definition;
         }
-        $definition = $definition ?: new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition($name);
-        $class = new \ReflectionClass($className);
+        $definition = $definition ?: new ObjectDefinition($name);
+        $class = new ReflectionClass($className);
         $this->readInjectableAnnotation($class, $definition);
         // Browse the class properties looking for annotated properties
         $this->readProperties($class, $definition);
@@ -74,14 +74,14 @@ class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
     /**
      * Autowiring cannot guess all existing definitions.
      */
-    public function getDefinitions() : array
+    public function getDefinitions(): array
     {
         return [];
     }
     /**
      * Browse the class properties looking for annotated properties.
      */
-    private function readProperties(\ReflectionClass $class, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition)
+    private function readProperties(ReflectionClass $class, ObjectDefinition $definition)
     {
         foreach ($class->getProperties() as $property) {
             if ($property->isStatic()) {
@@ -92,7 +92,7 @@ class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
         // Read also the *private* properties of the parent classes
         /** @noinspection PhpAssignmentInConditionInspection */
         while ($class = $class->getParentClass()) {
-            foreach ($class->getProperties(\ReflectionProperty::IS_PRIVATE) as $property) {
+            foreach ($class->getProperties(ReflectionProperty::IS_PRIVATE) as $property) {
                 if ($property->isStatic()) {
                     continue;
                 }
@@ -100,31 +100,31 @@ class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
             }
         }
     }
-    private function readProperty(\ReflectionProperty $property, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition, $classname = null)
+    private function readProperty(ReflectionProperty $property, ObjectDefinition $definition, $classname = null)
     {
         // Look for @Inject annotation
-        $annotation = $this->getAnnotationReader()->getPropertyAnnotation($property, 'WPDesk\\FlexibleSubscriptions\\Vendor\\DI\\Annotation\\Inject');
-        if (!$annotation instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Annotation\Inject) {
+        $annotation = $this->getAnnotationReader()->getPropertyAnnotation($property, 'WPDesk\FlexibleSubscriptions\Vendor\DI\Annotation\Inject');
+        if (!$annotation instanceof Inject) {
             return;
         }
         // Try to @Inject("name") or look for @var content
         $entryName = $annotation->getName() ?: $this->getPhpDocReader()->getPropertyClass($property);
         // Try using PHP7.4 typed properties
-        if (\PHP_VERSION_ID > 70400 && $entryName === null && $property->getType() instanceof \ReflectionNamedType && (\class_exists($property->getType()->getName()) || \interface_exists($property->getType()->getName()))) {
+        if (\PHP_VERSION_ID > 70400 && $entryName === null && $property->getType() instanceof ReflectionNamedType && (class_exists($property->getType()->getName()) || interface_exists($property->getType()->getName()))) {
             $entryName = $property->getType()->getName();
         }
         if ($entryName === null) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidAnnotation(\sprintf('@Inject found on property %s::%s but unable to guess what to inject, use a @var annotation', $property->getDeclaringClass()->getName(), $property->getName()));
+            throw new InvalidAnnotation(sprintf('@Inject found on property %s::%s but unable to guess what to inject, use a @var annotation', $property->getDeclaringClass()->getName(), $property->getName()));
         }
-        $definition->addPropertyInjection(new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\PropertyInjection($property->getName(), new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Reference($entryName), $classname));
+        $definition->addPropertyInjection(new PropertyInjection($property->getName(), new Reference($entryName), $classname));
     }
     /**
      * Browse the object's methods looking for annotated methods.
      */
-    private function readMethods(\ReflectionClass $class, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $objectDefinition)
+    private function readMethods(ReflectionClass $class, ObjectDefinition $objectDefinition)
     {
         // This will look in all the methods, including those of the parent classes
-        foreach ($class->getMethods(\ReflectionMethod::IS_PUBLIC) as $method) {
+        foreach ($class->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
             if ($method->isStatic()) {
                 continue;
             }
@@ -142,37 +142,37 @@ class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
     /**
      * @return MethodInjection|null
      */
-    private function getMethodInjection(\ReflectionMethod $method)
+    private function getMethodInjection(ReflectionMethod $method)
     {
         // Look for @Inject annotation
         try {
-            $annotation = $this->getAnnotationReader()->getMethodAnnotation($method, 'WPDesk\\FlexibleSubscriptions\\Vendor\\DI\\Annotation\\Inject');
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidAnnotation $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidAnnotation(\sprintf('@Inject annotation on %s::%s is malformed. %s', $method->getDeclaringClass()->getName(), $method->getName(), $e->getMessage()), 0, $e);
+            $annotation = $this->getAnnotationReader()->getMethodAnnotation($method, 'WPDesk\FlexibleSubscriptions\Vendor\DI\Annotation\Inject');
+        } catch (InvalidAnnotation $e) {
+            throw new InvalidAnnotation(sprintf('@Inject annotation on %s::%s is malformed. %s', $method->getDeclaringClass()->getName(), $method->getName(), $e->getMessage()), 0, $e);
         }
         // @Inject on constructor is implicit
         if (!($annotation || $method->isConstructor())) {
             return null;
         }
-        $annotationParameters = $annotation instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Annotation\Inject ? $annotation->getParameters() : [];
+        $annotationParameters = $annotation instanceof Inject ? $annotation->getParameters() : [];
         $parameters = [];
         foreach ($method->getParameters() as $index => $parameter) {
             $entryName = $this->getMethodParameter($index, $parameter, $annotationParameters);
             if ($entryName !== null) {
-                $parameters[$index] = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Reference($entryName);
+                $parameters[$index] = new Reference($entryName);
             }
         }
         if ($method->isConstructor()) {
-            return \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection::constructor($parameters);
+            return MethodInjection::constructor($parameters);
         }
-        return new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection($method->getName(), $parameters);
+        return new MethodInjection($method->getName(), $parameters);
     }
     /**
      * @param int                 $parameterIndex
      *
      * @return string|null Entry name or null if not found.
      */
-    private function getMethodParameter($parameterIndex, \ReflectionParameter $parameter, array $annotationParameters)
+    private function getMethodParameter($parameterIndex, ReflectionParameter $parameter, array $annotationParameters)
     {
         // @Inject has definition for this parameter (by index, or by name)
         if (isset($annotationParameters[$parameterIndex])) {
@@ -187,7 +187,7 @@ class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
         }
         // Try to use the type-hinting
         $parameterType = $parameter->getType();
-        if ($parameterType && $parameterType instanceof \ReflectionNamedType && !$parameterType->isBuiltin()) {
+        if ($parameterType && $parameterType instanceof ReflectionNamedType && !$parameterType->isBuiltin()) {
             return $parameterType->getName();
         }
         // Last resort, look for @param tag
@@ -199,9 +199,9 @@ class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
     public function getAnnotationReader()
     {
         if ($this->annotationReader === null) {
-            \WPDesk\FlexibleSubscriptions\Vendor\Doctrine\Common\Annotations\AnnotationRegistry::registerLoader('class_exists');
-            $this->annotationReader = new \WPDesk\FlexibleSubscriptions\Vendor\Doctrine\Common\Annotations\SimpleAnnotationReader();
-            $this->annotationReader->addNamespace('WPDesk\\FlexibleSubscriptions\\Vendor\\DI\\Annotation');
+            AnnotationRegistry::registerLoader('class_exists');
+            $this->annotationReader = new SimpleAnnotationReader();
+            $this->annotationReader->addNamespace('WPDesk\FlexibleSubscriptions\Vendor\DI\Annotation');
         }
         return $this->annotationReader;
     }
@@ -211,17 +211,17 @@ class AnnotationBasedAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\
     private function getPhpDocReader()
     {
         if ($this->phpDocReader === null) {
-            $this->phpDocReader = new \WPDesk\FlexibleSubscriptions\Vendor\PhpDocReader\PhpDocReader($this->ignorePhpDocErrors);
+            $this->phpDocReader = new PhpDocReader($this->ignorePhpDocErrors);
         }
         return $this->phpDocReader;
     }
-    private function readInjectableAnnotation(\ReflectionClass $class, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition)
+    private function readInjectableAnnotation(ReflectionClass $class, ObjectDefinition $definition)
     {
         try {
             /** @var Injectable|null $annotation */
-            $annotation = $this->getAnnotationReader()->getClassAnnotation($class, 'WPDesk\\FlexibleSubscriptions\\Vendor\\DI\\Annotation\\Injectable');
-        } catch (\UnexpectedValueException $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidAnnotation(\sprintf('Error while reading @Injectable on %s: %s', $class->getName(), $e->getMessage()), 0, $e);
+            $annotation = $this->getAnnotationReader()->getClassAnnotation($class, 'WPDesk\FlexibleSubscriptions\Vendor\DI\Annotation\Injectable');
+        } catch (UnexpectedValueException $e) {
+            throw new InvalidAnnotation(sprintf('Error while reading @Injectable on %s: %s', $class->getName(), $e->getMessage()), 0, $e);
         }
         if (!$annotation) {
             return;

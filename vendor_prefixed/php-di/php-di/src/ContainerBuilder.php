@@ -93,14 +93,14 @@ class ContainerBuilder
     /**
      * Build a container configured for the dev environment.
      */
-    public static function buildDevContainer() : \WPDesk\FlexibleSubscriptions\Vendor\DI\Container
+    public static function buildDevContainer(): Container
     {
-        return new \WPDesk\FlexibleSubscriptions\Vendor\DI\Container();
+        return new Container();
     }
     /**
      * @param string $containerClass Name of the container class, used to create the container.
      */
-    public function __construct(string $containerClass = \WPDesk\FlexibleSubscriptions\Vendor\DI\Container::class)
+    public function __construct(string $containerClass = Container::class)
     {
         $this->containerClass = $containerClass;
     }
@@ -111,44 +111,44 @@ class ContainerBuilder
      */
     public function build()
     {
-        $sources = \array_reverse($this->definitionSources);
+        $sources = array_reverse($this->definitionSources);
         if ($this->useAnnotations) {
-            $autowiring = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\AnnotationBasedAutowiring($this->ignorePhpDocErrors);
+            $autowiring = new AnnotationBasedAutowiring($this->ignorePhpDocErrors);
             $sources[] = $autowiring;
         } elseif ($this->useAutowiring) {
-            $autowiring = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\ReflectionBasedAutowiring();
+            $autowiring = new ReflectionBasedAutowiring();
             $sources[] = $autowiring;
         } else {
-            $autowiring = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\NoAutowiring();
+            $autowiring = new NoAutowiring();
         }
-        $sources = \array_map(function ($definitions) use($autowiring) {
-            if (\is_string($definitions)) {
+        $sources = array_map(function ($definitions) use ($autowiring) {
+            if (is_string($definitions)) {
                 // File
-                return new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionFile($definitions, $autowiring);
-            } elseif (\is_array($definitions)) {
-                return new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionArray($definitions, $autowiring);
+                return new DefinitionFile($definitions, $autowiring);
+            } elseif (is_array($definitions)) {
+                return new DefinitionArray($definitions, $autowiring);
             }
             return $definitions;
         }, $sources);
-        $source = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\SourceChain($sources);
+        $source = new SourceChain($sources);
         // Mutable definition source
-        $source->setMutableDefinitionSource(new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionArray([], $autowiring));
+        $source->setMutableDefinitionSource(new DefinitionArray([], $autowiring));
         if ($this->sourceCache) {
-            if (!\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\SourceCache::isSupported()) {
+            if (!SourceCache::isSupported()) {
                 throw new \Exception('APCu is not enabled, PHP-DI cannot use it as a cache');
             }
             // Wrap the source with the cache decorator
-            $source = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\SourceCache($source, $this->sourceCacheNamespace);
+            $source = new SourceCache($source, $this->sourceCacheNamespace);
         }
-        $proxyFactory = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Proxy\ProxyFactory($this->writeProxiesToFile, $this->proxyDirectory);
+        $proxyFactory = new ProxyFactory($this->writeProxiesToFile, $this->proxyDirectory);
         $this->locked = \true;
         $containerClass = $this->containerClass;
         if ($this->compileToDirectory) {
-            $compiler = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Compiler\Compiler($proxyFactory);
+            $compiler = new Compiler($proxyFactory);
             $compiledContainerFile = $compiler->compile($source, $this->compileToDirectory, $containerClass, $this->containerParentClass, $this->useAutowiring || $this->useAnnotations);
             // Only load the file if it hasn't been already loaded
             // (the container can be created multiple times in the same process)
-            if (!\class_exists($containerClass, \false)) {
+            if (!class_exists($containerClass, \false)) {
                 require $compiledContainerFile;
             }
         }
@@ -170,7 +170,7 @@ class ContainerBuilder
      * @param string $containerClass Name of the compiled class. Customize only if necessary.
      * @param string $containerParentClass Name of the compiled container parent class. Customize only if necessary.
      */
-    public function enableCompilation(string $directory, string $containerClass = 'CompiledContainer', string $containerParentClass = \WPDesk\FlexibleSubscriptions\Vendor\DI\CompiledContainer::class) : self
+    public function enableCompilation(string $directory, string $containerClass = 'CompiledContainer', string $containerParentClass = CompiledContainer::class): self
     {
         $this->ensureNotLocked();
         $this->compileToDirectory = $directory;
@@ -185,7 +185,7 @@ class ContainerBuilder
      *
      * @return $this
      */
-    public function useAutowiring(bool $bool) : self
+    public function useAutowiring(bool $bool): self
     {
         $this->ensureNotLocked();
         $this->useAutowiring = $bool;
@@ -198,7 +198,7 @@ class ContainerBuilder
      *
      * @return $this
      */
-    public function useAnnotations(bool $bool) : self
+    public function useAnnotations(bool $bool): self
     {
         $this->ensureNotLocked();
         $this->useAnnotations = $bool;
@@ -209,7 +209,7 @@ class ContainerBuilder
      *
      * @return $this
      */
-    public function ignorePhpDocErrors(bool $bool) : self
+    public function ignorePhpDocErrors(bool $bool): self
     {
         $this->ensureNotLocked();
         $this->ignorePhpDocErrors = $bool;
@@ -228,12 +228,12 @@ class ContainerBuilder
      * @throws InvalidArgumentException when writeToFile is set to true and the proxy directory is null
      * @return $this
      */
-    public function writeProxiesToFile(bool $writeToFile, string $proxyDirectory = null) : self
+    public function writeProxiesToFile(bool $writeToFile, string $proxyDirectory = null): self
     {
         $this->ensureNotLocked();
         $this->writeProxiesToFile = $writeToFile;
         if ($writeToFile && $proxyDirectory === null) {
-            throw new \InvalidArgumentException('The proxy directory must be specified if you want to write proxies on disk');
+            throw new InvalidArgumentException('The proxy directory must be specified if you want to write proxies on disk');
         }
         $this->proxyDirectory = $proxyDirectory;
         return $this;
@@ -244,7 +244,7 @@ class ContainerBuilder
      *
      * @return $this
      */
-    public function wrapContainer(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $otherContainer) : self
+    public function wrapContainer(ContainerInterface $otherContainer): self
     {
         $this->ensureNotLocked();
         $this->wrapperContainer = $otherContainer;
@@ -258,12 +258,12 @@ class ContainerBuilder
      *                                                      or a DefinitionSource object.
      * @return $this
      */
-    public function addDefinitions(...$definitions) : self
+    public function addDefinitions(...$definitions): self
     {
         $this->ensureNotLocked();
         foreach ($definitions as $definition) {
-            if (!\is_string($definition) && !\is_array($definition) && !$definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionSource) {
-                throw new \InvalidArgumentException(\sprintf('%s parameter must be a string, an array or a DefinitionSource object, %s given', 'ContainerBuilder::addDefinitions()', \is_object($definition) ? \get_class($definition) : \gettype($definition)));
+            if (!is_string($definition) && !is_array($definition) && !$definition instanceof DefinitionSource) {
+                throw new InvalidArgumentException(sprintf('%s parameter must be a string, an array or a DefinitionSource object, %s given', 'ContainerBuilder::addDefinitions()', is_object($definition) ? get_class($definition) : gettype($definition)));
             }
             $this->definitionSources[] = $definition;
         }
@@ -289,7 +289,7 @@ class ContainerBuilder
      * @param string $cacheNamespace use unique namespace per container when sharing a single APC memory pool to prevent cache collisions
      * @return $this
      */
-    public function enableDefinitionCache(string $cacheNamespace = '') : self
+    public function enableDefinitionCache(string $cacheNamespace = ''): self
     {
         $this->ensureNotLocked();
         $this->sourceCache = \true;
@@ -299,7 +299,7 @@ class ContainerBuilder
     /**
      * Are we building a compiled container?
      */
-    public function isCompilationEnabled() : bool
+    public function isCompilationEnabled(): bool
     {
         return (bool) $this->compileToDirectory;
     }

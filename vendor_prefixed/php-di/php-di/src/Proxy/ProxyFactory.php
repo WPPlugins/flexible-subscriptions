@@ -47,7 +47,7 @@ class ProxyFactory
      * @param string $className name of the class to be proxied
      * @param \Closure $initializer initializer to be passed to the proxy
      */
-    public function createProxy(string $className, \Closure $initializer) : \WPDesk\FlexibleSubscriptions\Vendor\ProxyManager\Proxy\LazyLoadingInterface
+    public function createProxy(string $className, \Closure $initializer): LazyLoadingInterface
     {
         $this->createProxyManager();
         return $this->proxyManager->createProxy($className, $initializer);
@@ -72,18 +72,18 @@ class ProxyFactory
         if ($this->proxyManager !== null) {
             return;
         }
-        if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\ProxyManager\Configuration::class)) {
+        if (!class_exists(Configuration::class)) {
             throw new \RuntimeException('The ocramius/proxy-manager library is not installed. Lazy injection requires that library to be installed with Composer in order to work. Run "composer require ocramius/proxy-manager:~2.0".');
         }
-        $config = new \WPDesk\FlexibleSubscriptions\Vendor\ProxyManager\Configuration();
+        $config = new Configuration();
         if ($this->writeProxiesToFile) {
             $config->setProxiesTargetDir($this->proxyDirectory);
-            $config->setGeneratorStrategy(new \WPDesk\FlexibleSubscriptions\Vendor\ProxyManager\GeneratorStrategy\FileWriterGeneratorStrategy(new \WPDesk\FlexibleSubscriptions\Vendor\ProxyManager\FileLocator\FileLocator($this->proxyDirectory)));
+            $config->setGeneratorStrategy(new FileWriterGeneratorStrategy(new FileLocator($this->proxyDirectory)));
             // @phpstan-ignore-next-line
-            \spl_autoload_register($config->getProxyAutoloader());
+            spl_autoload_register($config->getProxyAutoloader());
         } else {
-            $config->setGeneratorStrategy(new \WPDesk\FlexibleSubscriptions\Vendor\ProxyManager\GeneratorStrategy\EvaluatingGeneratorStrategy());
+            $config->setGeneratorStrategy(new EvaluatingGeneratorStrategy());
         }
-        $this->proxyManager = new \WPDesk\FlexibleSubscriptions\Vendor\ProxyManager\Factory\LazyLoadingValueHolderFactory($config);
+        $this->proxyManager = new LazyLoadingValueHolderFactory($config);
     }
 }

@@ -10,7 +10,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ExtendsPreviousDefinition;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class SourceChain implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionSource, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\MutableDefinitionSource
+class SourceChain implements DefinitionSource, MutableDefinitionSource
 {
     /**
      * @var DefinitionSource[]
@@ -30,7 +30,7 @@ class SourceChain implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\
     public function __construct(array $sources)
     {
         // We want a numerically indexed array to ease the traversal later
-        $this->sources = \array_values($sources);
+        $this->sources = array_values($sources);
         $this->rootSource = $this;
     }
     /**
@@ -41,12 +41,12 @@ class SourceChain implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\
      */
     public function getDefinition(string $name, int $startIndex = 0)
     {
-        $count = \count($this->sources);
+        $count = count($this->sources);
         for ($i = $startIndex; $i < $count; ++$i) {
             $source = $this->sources[$i];
             $definition = $source->getDefinition($name);
             if ($definition) {
-                if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ExtendsPreviousDefinition) {
+                if ($definition instanceof ExtendsPreviousDefinition) {
                     $this->resolveExtendedDefinition($definition, $i);
                 }
                 return $definition;
@@ -54,26 +54,26 @@ class SourceChain implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\
         }
         return null;
     }
-    public function getDefinitions() : array
+    public function getDefinitions(): array
     {
         $names = [];
         foreach ($this->sources as $source) {
-            $names = \array_merge($names, $source->getDefinitions());
+            $names = array_merge($names, $source->getDefinitions());
         }
-        $names = \array_keys($names);
-        $definitions = \array_combine($names, \array_map(function (string $name) {
+        $names = array_keys($names);
+        $definitions = array_combine($names, array_map(function (string $name) {
             return $this->getDefinition($name);
         }, $names));
         return $definitions;
     }
-    public function addDefinition(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition)
+    public function addDefinition(Definition $definition)
     {
         if (!$this->mutableSource) {
             throw new \LogicException("The container's definition source has not been initialized correctly");
         }
         $this->mutableSource->addDefinition($definition);
     }
-    private function resolveExtendedDefinition(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ExtendsPreviousDefinition $definition, int $currentIndex)
+    private function resolveExtendedDefinition(ExtendsPreviousDefinition $definition, int $currentIndex)
     {
         // Look in the next sources only (else infinite recursion, and we can only extend
         // entries defined in the previous definition files - a previous == next here because
@@ -83,9 +83,9 @@ class SourceChain implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\
             $definition->setExtendedDefinition($subDefinition);
         }
     }
-    public function setMutableDefinitionSource(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\MutableDefinitionSource $mutableSource)
+    public function setMutableDefinitionSource(MutableDefinitionSource $mutableSource)
     {
         $this->mutableSource = $mutableSource;
-        \array_unshift($this->sources, $mutableSource);
+        array_unshift($this->sources, $mutableSource);
     }
 }

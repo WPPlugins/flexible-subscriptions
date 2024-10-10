@@ -6,6 +6,6 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Invoker\Exception;
 /**
  * Not enough parameters could be resolved to invoke the callable.
  */
-class NotEnoughParametersException extends \WPDesk\FlexibleSubscriptions\Vendor\Invoker\Exception\InvocationException
+class NotEnoughParametersException extends InvocationException
 {
 }

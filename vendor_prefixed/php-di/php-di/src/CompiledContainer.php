@@ -20,7 +20,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\ResolverChain;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-abstract class CompiledContainer extends \WPDesk\FlexibleSubscriptions\Vendor\DI\Container
+abstract class CompiledContainer extends Container
 {
     /**
      * This const is overridden in child classes (compiled containers).
@@ -37,7 +37,7 @@ abstract class CompiledContainer extends \WPDesk\FlexibleSubscriptions\Vendor\DI
     public function get($name)
     {
         // Try to find the entry in the singleton map
-        if (isset($this->resolvedEntries[$name]) || \array_key_exists($name, $this->resolvedEntries)) {
+        if (isset($this->resolvedEntries[$name]) || array_key_exists($name, $this->resolvedEntries)) {
             return $this->resolvedEntries[$name];
         }
         $method = static::METHOD_MAPPING[$name] ?? null;
@@ -45,7 +45,7 @@ abstract class CompiledContainer extends \WPDesk\FlexibleSubscriptions\Vendor\DI
         if ($method !== null) {
             // Check if we are already getting this entry -> circular dependency
             if (isset($this->entriesBeingResolved[$name])) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException("Circular dependency detected while trying to resolve entry '{$name}'");
+                throw new DependencyException("Circular dependency detected while trying to resolve entry '{$name}'");
             }
             $this->entriesBeingResolved[$name] = \true;
             try {
@@ -64,8 +64,8 @@ abstract class CompiledContainer extends \WPDesk\FlexibleSubscriptions\Vendor\DI
      */
     public function has($name)
     {
-        if (!\is_string($name)) {
-            throw new \InvalidArgumentException(\sprintf('The name parameter must be of type string, %s given', \is_object($name) ? \get_class($name) : \gettype($name)));
+        if (!is_string($name)) {
+            throw new \InvalidArgumentException(sprintf('The name parameter must be of type string, %s given', is_object($name) ? get_class($name) : gettype($name)));
         }
         // The parent method is overridden to check in our array, it avoids resolving definitions
         if (isset(static::METHOD_MAPPING[$name])) {
@@ -73,7 +73,7 @@ abstract class CompiledContainer extends \WPDesk\FlexibleSubscriptions\Vendor\DI
         }
         return parent::has($name);
     }
-    protected function setDefinition(string $name, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition)
+    protected function setDefinition(string $name, Definition $definition)
     {
         // It needs to be forbidden because that would mean get() must go through the definitions
         // every time, which kinds of defeats the performance gains of the compiled container
@@ -86,17 +86,17 @@ abstract class CompiledContainer extends \WPDesk\FlexibleSubscriptions\Vendor\DI
     {
         // Initialize the factory resolver
         if (!$this->factoryInvoker) {
-            $parameterResolver = new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\ResolverChain([new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\AssociativeArrayResolver(), new \WPDesk\FlexibleSubscriptions\Vendor\DI\Invoker\FactoryParameterResolver($this->delegateContainer), new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\NumericArrayResolver(), new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\DefaultValueResolver()]);
-            $this->factoryInvoker = new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\Invoker($parameterResolver, $this->delegateContainer);
+            $parameterResolver = new ResolverChain([new AssociativeArrayResolver(), new FactoryParameterResolver($this->delegateContainer), new NumericArrayResolver(), new DefaultValueResolver()]);
+            $this->factoryInvoker = new Invoker($parameterResolver, $this->delegateContainer);
         }
-        $parameters = [$this->delegateContainer, new \WPDesk\FlexibleSubscriptions\Vendor\DI\Compiler\RequestedEntryHolder($entryName)];
-        $parameters = \array_merge($parameters, $extraParameters);
+        $parameters = [$this->delegateContainer, new RequestedEntryHolder($entryName)];
+        $parameters = array_merge($parameters, $extraParameters);
         try {
             return $this->factoryInvoker->call($callable, $parameters);
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\Invoker\Exception\NotCallableException $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition("Entry \"{$entryName}\" cannot be resolved: factory " . $e->getMessage());
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\Invoker\Exception\NotEnoughParametersException $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition("Entry \"{$entryName}\" cannot be resolved: " . $e->getMessage());
+        } catch (NotCallableException $e) {
+            throw new InvalidDefinition("Entry \"{$entryName}\" cannot be resolved: factory " . $e->getMessage());
+        } catch (NotEnoughParametersException $e) {
+            throw new InvalidDefinition("Entry \"{$entryName}\" cannot be resolved: " . $e->getMessage());
         }
     }
 }

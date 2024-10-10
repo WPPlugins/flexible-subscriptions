@@ -29,40 +29,40 @@ final class Dsn
     public function __construct(string $dsn)
     {
         $this->originalDsn = $dsn;
-        if (\false === ($params = \parse_url($dsn))) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException('The translation provider DSN is invalid.');
+        if (\false === $params = parse_url($dsn)) {
+            throw new InvalidArgumentException('The translation provider DSN is invalid.');
         }
         if (!isset($params['scheme'])) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException('The translation provider DSN must contain a scheme.');
+            throw new InvalidArgumentException('The translation provider DSN must contain a scheme.');
         }
         $this->scheme = $params['scheme'];
         if (!isset($params['host'])) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException('The translation provider DSN must contain a host (use "default" by default).');
+            throw new InvalidArgumentException('The translation provider DSN must contain a host (use "default" by default).');
         }
         $this->host = $params['host'];
-        $this->user = '' !== ($params['user'] ?? '') ? \rawurldecode($params['user']) : null;
-        $this->password = '' !== ($params['pass'] ?? '') ? \rawurldecode($params['pass']) : null;
+        $this->user = '' !== ($params['user'] ?? '') ? rawurldecode($params['user']) : null;
+        $this->password = '' !== ($params['pass'] ?? '') ? rawurldecode($params['pass']) : null;
         $this->port = $params['port'] ?? null;
         $this->path = $params['path'] ?? null;
-        \parse_str($params['query'] ?? '', $this->options);
+        parse_str($params['query'] ?? '', $this->options);
     }
-    public function getScheme() : string
+    public function getScheme(): string
     {
         return $this->scheme;
     }
-    public function getHost() : string
+    public function getHost(): string
     {
         return $this->host;
     }
-    public function getUser() : ?string
+    public function getUser(): ?string
     {
         return $this->user;
     }
-    public function getPassword() : ?string
+    public function getPassword(): ?string
     {
         return $this->password;
     }
-    public function getPort(?int $default = null) : ?int
+    public function getPort(?int $default = null): ?int
     {
         return $this->port ?? $default;
     }
@@ -72,20 +72,20 @@ final class Dsn
     }
     public function getRequiredOption(string $key)
     {
-        if (!\array_key_exists($key, $this->options) || '' === \trim($this->options[$key])) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\MissingRequiredOptionException($key);
+        if (!\array_key_exists($key, $this->options) || '' === trim($this->options[$key])) {
+            throw new MissingRequiredOptionException($key);
         }
         return $this->options[$key];
     }
-    public function getOptions() : array
+    public function getOptions(): array
     {
         return $this->options;
     }
-    public function getPath() : ?string
+    public function getPath(): ?string
     {
         return $this->path;
     }
-    public function getOriginalDsn() : string
+    public function getOriginalDsn(): string
     {
         return $this->originalDsn;
     }

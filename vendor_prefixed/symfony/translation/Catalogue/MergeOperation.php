@@ -20,7 +20,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Jean-François Simon <contact@jfsimon.fr>
  */
-class MergeOperation extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Catalogue\AbstractOperation
+class MergeOperation extends AbstractOperation
 {
     /**
      * {@inheritdoc}
@@ -28,12 +28,12 @@ class MergeOperation extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compon
     protected function processDomain(string $domain)
     {
         $this->messages[$domain] = ['all' => [], 'new' => [], 'obsolete' => []];
-        $intlDomain = $domain . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface::INTL_DOMAIN_SUFFIX;
+        $intlDomain = $domain . MessageCatalogueInterface::INTL_DOMAIN_SUFFIX;
         foreach ($this->source->all($domain) as $id => $message) {
             $this->messages[$domain]['all'][$id] = $message;
             $d = $this->source->defines($id, $intlDomain) ? $intlDomain : $domain;
             $this->result->add([$id => $message], $d);
-            if (null !== ($keyMetadata = $this->source->getMetadata($id, $d))) {
+            if (null !== $keyMetadata = $this->source->getMetadata($id, $d)) {
                 $this->result->setMetadata($id, $keyMetadata, $d);
             }
         }
@@ -43,7 +43,7 @@ class MergeOperation extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compon
                 $this->messages[$domain]['new'][$id] = $message;
                 $d = $this->target->defines($id, $intlDomain) ? $intlDomain : $domain;
                 $this->result->add([$id => $message], $d);
-                if (null !== ($keyMetadata = $this->target->getMetadata($id, $d))) {
+                if (null !== $keyMetadata = $this->target->getMetadata($id, $d)) {
                     $this->result->setMetadata($id, $keyMetadata, $d);
                 }
             }

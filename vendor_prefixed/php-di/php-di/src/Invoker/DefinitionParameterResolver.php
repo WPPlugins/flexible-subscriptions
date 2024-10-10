@@ -14,31 +14,31 @@ use ReflectionFunctionAbstract;
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class DefinitionParameterResolver implements \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\ParameterResolver
+class DefinitionParameterResolver implements ParameterResolver
 {
     /**
      * @var DefinitionResolver
      */
     private $definitionResolver;
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver $definitionResolver)
+    public function __construct(DefinitionResolver $definitionResolver)
     {
         $this->definitionResolver = $definitionResolver;
     }
-    public function getParameters(\ReflectionFunctionAbstract $reflection, array $providedParameters, array $resolvedParameters) : array
+    public function getParameters(ReflectionFunctionAbstract $reflection, array $providedParameters, array $resolvedParameters): array
     {
         // Skip parameters already resolved
         if (!empty($resolvedParameters)) {
-            $providedParameters = \array_diff_key($providedParameters, $resolvedParameters);
+            $providedParameters = array_diff_key($providedParameters, $resolvedParameters);
         }
         foreach ($providedParameters as $key => $value) {
-            if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Helper\DefinitionHelper) {
+            if ($value instanceof DefinitionHelper) {
                 $value = $value->getDefinition('');
             }
-            if (!$value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+            if (!$value instanceof Definition) {
                 continue;
             }
             $value = $this->definitionResolver->resolve($value);
-            if (\is_int($key)) {
+            if (is_int($key)) {
                 // Indexed by position
                 $resolvedParameters[$key] = $value;
             } else {

@@ -15,6 +15,6 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exce
  *
  * @author Abdellatif Ait boudad <a.aitboudad@gmail.com>
  */
-class InvalidArgumentException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\ExceptionInterface
+class InvalidArgumentException extends \InvalidArgumentException implements ExceptionInterface
 {
 }

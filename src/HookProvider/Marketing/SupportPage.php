@@ -10,15 +10,16 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Library\Marketing\Boxes\Marketing
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Tracker\OptInPage;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Plugin_Info;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Plugin\Plugin;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Tracker_Persistence_Consent;
 
 class SupportPage implements HookProvider {
 
 	private Renderer $renderer;
 
-	private WPDesk_Plugin_Info $info;
+	private Plugin $info;
 
-	public function __construct( Renderer $renderer, WPDesk_Plugin_Info $info ) {
+	public function __construct( Renderer $renderer, Plugin $info ) {
 		$this->renderer = $renderer;
 		$this->info     = $info;
 	}
@@ -36,7 +37,7 @@ class SupportPage implements HookProvider {
 			esc_html__( 'Start Here', 'flexible-subscriptions' ),
 			'<b style="color: #00FFC2">' . esc_html__( 'Start Here', 'flexible-subscriptions' ) . '</b>',
 			'manage_options',
-			'wpdesk-marketing-' . $this->info->get_plugin_slug(),
+			'wpdesk-marketing-' . $this->info->get_slug(),
 			[ $this, 'render_page_action' ],
 			11
 		);
@@ -52,8 +53,8 @@ class SupportPage implements HookProvider {
 		if ( $consent->is_active() ) {
 			$tracking_nag = null;
 		} else {
-			( new TrackerAssets( $this->info->get_plugin_slug() ) )->admin_enqueue_scripts();
-			$tracking_nag = new OptInPage( $this->info->get_plugin_file_name(), $this->info->get_plugin_slug() );
+			( new TrackerAssets( $this->info->get_slug() ) )->admin_enqueue_scripts();
+			$tracking_nag = new OptInPage( $this->info->get_file(), $this->info->get_slug() );
 		}
 
 		$this->renderer->output_render(

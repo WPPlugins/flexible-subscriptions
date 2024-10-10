@@ -7,14 +7,14 @@ namespace WPDesk\FlexibleSubscriptions\Settings;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface;
 
 class Settings implements ContainerInterface {
-	public function get( string $key, $default = null ) {
+	public function get( $key, $default = null ) {
 		return get_option( $key, $default );
 	}
 
 	/**
 	 * Only check if option exists (may be empty).
 	 */
-	public function has( string $key ): bool {
+	public function has( $key ): bool {
 		return get_option( $key ) !== false;
 	}
 

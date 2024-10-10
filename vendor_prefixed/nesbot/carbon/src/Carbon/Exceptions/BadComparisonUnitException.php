@@ -11,7 +11,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use Throwable;
-class BadComparisonUnitException extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnitException
+class BadComparisonUnitException extends UnitException
 {
     /**
      * The unit.
@@ -26,7 +26,7 @@ class BadComparisonUnitException extends \WPDesk\FlexibleSubscriptions\Vendor\Ca
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($unit, $code = 0, \Throwable $previous = null)
+    public function __construct($unit, $code = 0, Throwable $previous = null)
     {
         $this->unit = $unit;
         parent::__construct("Bad comparison unit: '{$unit}'", $code, $previous);
@@ -36,7 +36,7 @@ class BadComparisonUnitException extends \WPDesk\FlexibleSubscriptions\Vendor\Ca
      *
      * @return string
      */
-    public function getUnit() : string
+    public function getUnit(): string
     {
         return $this->unit;
     }

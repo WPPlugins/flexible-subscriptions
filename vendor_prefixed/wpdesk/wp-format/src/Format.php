@@ -9,5 +9,5 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format;
  */
 interface Format
 {
-    public function __toString() : string;
+    public function __toString(): string;
 }

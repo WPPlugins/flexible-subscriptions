@@ -17,17 +17,17 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\Translator
 /**
  * @author Abdellatif Ait boudad <a.aitboudad@gmail.com>
  */
-class LoggingTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatorInterface, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\LocaleAwareInterface
+class LoggingTranslator implements TranslatorInterface, TranslatorBagInterface, LocaleAwareInterface
 {
     private $translator;
     private $logger;
     /**
      * @param TranslatorInterface&TranslatorBagInterface&LocaleAwareInterface $translator The translator must implement TranslatorBagInterface
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatorInterface $translator, \WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LoggerInterface $logger)
+    public function __construct(TranslatorInterface $translator, LoggerInterface $logger)
     {
-        if (!$translator instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface || !$translator instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\LocaleAwareInterface) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException(\sprintf('The Translator "%s" must implement TranslatorInterface, TranslatorBagInterface and LocaleAwareInterface.', \get_debug_type($translator)));
+        if (!$translator instanceof TranslatorBagInterface || !$translator instanceof LocaleAwareInterface) {
+            throw new InvalidArgumentException(sprintf('The Translator "%s" must implement TranslatorInterface, TranslatorBagInterface and LocaleAwareInterface.', get_debug_type($translator)));
         }
         $this->translator = $translator;
         $this->logger = $logger;
@@ -51,7 +51,7 @@ class LoggingTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\
         if ($prev === $locale) {
             return;
         }
-        $this->logger->debug(\sprintf('The locale of the translator has changed from "%s" to "%s".', $prev, $locale));
+        $this->logger->debug(sprintf('The locale of the translator has changed from "%s" to "%s".', $prev, $locale));
     }
     /**
      * {@inheritdoc}
@@ -70,7 +70,7 @@ class LoggingTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\
     /**
      * {@inheritdoc}
      */
-    public function getCatalogues() : array
+    public function getCatalogues(): array
     {
         return $this->translator->getCatalogues();
     }
@@ -81,7 +81,7 @@ class LoggingTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\
      */
     public function getFallbackLocales()
     {
-        if ($this->translator instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Translator || \method_exists($this->translator, 'getFallbackLocales')) {
+        if ($this->translator instanceof Translator || method_exists($this->translator, 'getFallbackLocales')) {
             return $this->translator->getFallbackLocales();
         }
         return [];

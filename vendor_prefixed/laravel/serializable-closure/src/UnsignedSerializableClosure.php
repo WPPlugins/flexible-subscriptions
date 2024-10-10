@@ -18,12 +18,12 @@ class UnsignedSerializableClosure
      * @param  \Closure  $closure
      * @return void
      */
-    public function __construct(\Closure $closure)
+    public function __construct(Closure $closure)
     {
         if (\PHP_VERSION_ID < 70400) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException();
+            throw new PhpVersionNotSupportedException();
         }
-        $this->serializable = new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Native($closure);
+        $this->serializable = new Serializers\Native($closure);
     }
     /**
      * Resolve the closure with the given arguments.
@@ -33,9 +33,9 @@ class UnsignedSerializableClosure
     public function __invoke()
     {
         if (\PHP_VERSION_ID < 70400) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException();
+            throw new PhpVersionNotSupportedException();
         }
-        return \call_user_func_array($this->serializable, \func_get_args());
+        return call_user_func_array($this->serializable, func_get_args());
     }
     /**
      * Gets the closure.
@@ -45,7 +45,7 @@ class UnsignedSerializableClosure
     public function getClosure()
     {
         if (\PHP_VERSION_ID < 70400) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException();
+            throw new PhpVersionNotSupportedException();
         }
         return $this->serializable->getClosure();
     }

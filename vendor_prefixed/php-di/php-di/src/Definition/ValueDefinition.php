@@ -9,7 +9,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class ValueDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\SelfResolvingDefinition
+class ValueDefinition implements Definition, SelfResolvingDefinition
 {
     /**
      * Entry name.
@@ -27,7 +27,7 @@ class ValueDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definit
     {
         $this->value = $value;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -42,11 +42,11 @@ class ValueDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definit
     {
         return $this->value;
     }
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container)
+    public function resolve(ContainerInterface $container)
     {
         return $this->getValue();
     }
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container) : bool
+    public function isResolvable(ContainerInterface $container): bool
     {
         return \true;
     }
@@ -56,6 +56,6 @@ class ValueDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definit
     }
     public function __toString()
     {
-        return \sprintf('Value (%s)', \var_export($this->value, \true));
+        return sprintf('Value (%s)', var_export($this->value, \true));
     }
 }

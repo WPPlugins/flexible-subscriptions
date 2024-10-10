@@ -25,11 +25,11 @@ interface FormattableHandlerInterface
      * @param  FormatterInterface $formatter
      * @return HandlerInterface   self
      */
-    public function setFormatter(\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Formatter\FormatterInterface $formatter) : \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\HandlerInterface;
+    public function setFormatter(FormatterInterface $formatter): HandlerInterface;
     /**
      * Gets the formatter.
      *
      * @return FormatterInterface
      */
-    public function getFormatter() : \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Formatter\FormatterInterface;
+    public function getFormatter(): FormatterInterface;
 }

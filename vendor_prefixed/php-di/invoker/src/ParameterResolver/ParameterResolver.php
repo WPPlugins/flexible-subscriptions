@@ -22,5 +22,5 @@ interface ParameterResolver
      * @param array $resolvedParameters Parameters resolved (indexed by parameter position).
      * @return array
      */
-    public function getParameters(\ReflectionFunctionAbstract $reflection, array $providedParameters, array $resolvedParameters);
+    public function getParameters(ReflectionFunctionAbstract $reflection, array $providedParameters, array $resolvedParameters);
 }

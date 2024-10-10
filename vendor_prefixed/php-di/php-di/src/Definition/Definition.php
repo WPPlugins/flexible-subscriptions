@@ -11,12 +11,12 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Factory\RequestedEntry;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-interface Definition extends \WPDesk\FlexibleSubscriptions\Vendor\DI\Factory\RequestedEntry
+interface Definition extends RequestedEntry
 {
     /**
      * Returns the name of the entry in the container.
      */
-    public function getName() : string;
+    public function getName(): string;
     /**
      * Set the name of the entry in the container.
      */

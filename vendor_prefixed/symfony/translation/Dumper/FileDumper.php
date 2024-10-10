@@ -21,7 +21,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Michel Salib <michelsalib@hotmail.com>
  */
-abstract class FileDumper implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Dumper\DumperInterface
+abstract class FileDumper implements DumperInterface
 {
     /**
      * A template for the relative paths to files.
@@ -41,36 +41,36 @@ abstract class FileDumper implements \WPDesk\FlexibleSubscriptions\Vendor\Symfon
     /**
      * {@inheritdoc}
      */
-    public function dump(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $messages, array $options = [])
+    public function dump(MessageCatalogue $messages, array $options = [])
     {
         if (!\array_key_exists('path', $options)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException('The file dumper needs a path option.');
+            throw new InvalidArgumentException('The file dumper needs a path option.');
         }
         // save a file for each domain
         foreach ($messages->getDomains() as $domain) {
             $fullpath = $options['path'] . '/' . $this->getRelativePath($domain, $messages->getLocale());
-            if (!\file_exists($fullpath)) {
+            if (!file_exists($fullpath)) {
                 $directory = \dirname($fullpath);
-                if (!\file_exists($directory) && !@\mkdir($directory, 0777, \true)) {
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\RuntimeException(\sprintf('Unable to create directory "%s".', $directory));
+                if (!file_exists($directory) && !@mkdir($directory, 0777, \true)) {
+                    throw new RuntimeException(sprintf('Unable to create directory "%s".', $directory));
                 }
             }
-            $intlDomain = $domain . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue::INTL_DOMAIN_SUFFIX;
+            $intlDomain = $domain . MessageCatalogue::INTL_DOMAIN_SUFFIX;
             $intlMessages = $messages->all($intlDomain);
             if ($intlMessages) {
                 $intlPath = $options['path'] . '/' . $this->getRelativePath($intlDomain, $messages->getLocale());
-                \file_put_contents($intlPath, $this->formatCatalogue($messages, $intlDomain, $options));
+                file_put_contents($intlPath, $this->formatCatalogue($messages, $intlDomain, $options));
                 $messages->replace([], $intlDomain);
                 try {
                     if ($messages->all($domain)) {
-                        \file_put_contents($fullpath, $this->formatCatalogue($messages, $domain, $options));
+                        file_put_contents($fullpath, $this->formatCatalogue($messages, $domain, $options));
                     }
                     continue;
                 } finally {
                     $messages->replace($intlMessages, $intlDomain);
                 }
             }
-            \file_put_contents($fullpath, $this->formatCatalogue($messages, $domain, $options));
+            file_put_contents($fullpath, $this->formatCatalogue($messages, $domain, $options));
         }
     }
     /**
@@ -78,18 +78,18 @@ abstract class FileDumper implements \WPDesk\FlexibleSubscriptions\Vendor\Symfon
      *
      * @return string
      */
-    public abstract function formatCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $messages, string $domain, array $options = []);
+    abstract public function formatCatalogue(MessageCatalogue $messages, string $domain, array $options = []);
     /**
      * Gets the file extension of the dumper.
      *
      * @return string
      */
-    protected abstract function getExtension();
+    abstract protected function getExtension();
     /**
      * Gets the relative file path using the template.
      */
-    private function getRelativePath(string $domain, string $locale) : string
+    private function getRelativePath(string $domain, string $locale): string
     {
-        return \strtr($this->relativePathTemplate, ['%domain%' => $domain, '%locale%' => $locale, '%extension%' => $this->getExtension()]);
+        return strtr($this->relativePathTemplate, ['%domain%' => $domain, '%locale%' => $locale, '%extension%' => $this->getExtension()]);
     }
 }

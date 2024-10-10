@@ -44,10 +44,10 @@ trait Units
                 /* @var CarbonInterface $this */
                 $diff = $this->microsecond + $value;
                 $time = $this->getTimestamp();
-                $seconds = (int) \floor($diff / static::MICROSECONDS_PER_SECOND);
+                $seconds = (int) floor($diff / static::MICROSECONDS_PER_SECOND);
                 $time += $seconds;
                 $diff -= $seconds * static::MICROSECONDS_PER_SECOND;
-                $microtime = \str_pad((string) $diff, 6, '0', \STR_PAD_LEFT);
+                $microtime = str_pad((string) $diff, 6, '0', \STR_PAD_LEFT);
                 $tz = $this->tz;
                 return $this->tz('UTC')->modify("@{$time}.{$microtime}")->tz($tz);
             // @call addRealUnit
@@ -100,7 +100,7 @@ trait Units
                 break;
             default:
                 if ($this->localStrictModeEnabled ?? static::isStrictModeEnabled()) {
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnitException("Invalid unit for real timestamp add/sub: '{$unit}'");
+                    throw new UnitException("Invalid unit for real timestamp add/sub: '{$unit}'");
                 }
                 return $this;
         }
@@ -143,7 +143,7 @@ trait Units
      *
      * @return static
      */
-    public function rawAdd(\DateInterval $interval)
+    public function rawAdd(DateInterval $interval)
     {
         return parent::add($interval);
     }
@@ -164,18 +164,18 @@ trait Units
     public function add($unit, $value = 1, $overflow = null)
     {
         if (\is_string($unit) && \func_num_args() === 1) {
-            $unit = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval::make($unit, [], \true);
+            $unit = CarbonInterval::make($unit, [], \true);
         }
-        if ($unit instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonConverterInterface) {
+        if ($unit instanceof CarbonConverterInterface) {
             return $this->resolveCarbon($unit->convertDate($this, \false));
         }
-        if ($unit instanceof \Closure) {
+        if ($unit instanceof Closure) {
             return $this->resolveCarbon($unit($this, \false));
         }
-        if ($unit instanceof \DateInterval) {
+        if ($unit instanceof DateInterval) {
             return parent::add($unit);
         }
-        if (\is_numeric($unit)) {
+        if (is_numeric($unit)) {
             [$value, $unit] = [$unit, $value];
         }
         return $this->addUnit($unit, $value, $overflow);
@@ -193,7 +193,7 @@ trait Units
     {
         $originalArgs = \func_get_args();
         $date = $this;
-        if (!\is_numeric($value) || !(float) $value) {
+        if (!is_numeric($value) || !(float) $value) {
             return $date->isMutable() ? $date : $date->avoidMutation();
         }
         $unit = self::singularUnit($unit);
@@ -205,10 +205,10 @@ trait Units
         if ($unit === 'weekday') {
             $weekendDays = static::getWeekendDays();
             if ($weekendDays !== [static::SATURDAY, static::SUNDAY]) {
-                $absoluteValue = \abs($value);
-                $sign = $value / \max(1, $absoluteValue);
-                $weekDaysCount = 7 - \min(6, \count(\array_unique($weekendDays)));
-                $weeks = \floor($absoluteValue / $weekDaysCount);
+                $absoluteValue = abs($value);
+                $sign = $value / max(1, $absoluteValue);
+                $weekDaysCount = 7 - min(6, \count(array_unique($weekendDays)));
+                $weeks = floor($absoluteValue / $weekDaysCount);
                 for ($diff = $absoluteValue % $weekDaysCount; $diff; $diff--) {
                     /** @var static $date */
                     $date = $date->addDays($sign);
@@ -220,7 +220,7 @@ trait Units
                 $unit = 'week';
             }
             $timeString = $date->toTimeString();
-        } elseif ($canOverflow = \in_array($unit, ['month', 'year']) && ($overflow === \false || $overflow === null && ($ucUnit = \ucfirst($unit) . 's') && !($this->{'local' . $ucUnit . 'Overflow'} ?? static::{'shouldOverflow' . $ucUnit}()))) {
+        } elseif ($canOverflow = \in_array($unit, ['month', 'year']) && ($overflow === \false || $overflow === null && ($ucUnit = ucfirst($unit) . 's') && !($this->{'local' . $ucUnit . 'Overflow'} ?? static::{'shouldOverflow' . $ucUnit}()))) {
             $day = $date->day;
         }
         $value = (int) $value;
@@ -231,7 +231,7 @@ trait Units
         // Work-around for bug https://bugs.php.net/bug.php?id=75642
         if ($unit === 'micro' || $unit === 'microsecond') {
             $microseconds = $this->micro + $value;
-            $second = (int) \floor($microseconds / static::MICROSECONDS_PER_SECOND);
+            $second = (int) floor($microseconds / static::MICROSECONDS_PER_SECOND);
             $microseconds %= static::MICROSECONDS_PER_SECOND;
             if ($microseconds < 0) {
                 $microseconds += static::MICROSECONDS_PER_SECOND;
@@ -247,13 +247,13 @@ trait Units
             } elseif (isset($canOverflow, $day) && $canOverflow && $day !== $date->day) {
                 $date = $date->modify('last day of previous month');
             }
-        } catch (\DateMalformedStringException $ignoredException) {
+        } catch (DateMalformedStringException $ignoredException) {
             // @codeCoverageIgnore
             $date = null;
             // @codeCoverageIgnore
         }
         if (!$date) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnitException('Unable to add unit ' . \var_export($originalArgs, \true));
+            throw new UnitException('Unable to add unit ' . var_export($originalArgs, \true));
         }
         return $date;
     }
@@ -277,7 +277,7 @@ trait Units
      *
      * @return static
      */
-    public function rawSub(\DateInterval $interval)
+    public function rawSub(DateInterval $interval)
     {
         return parent::sub($interval);
     }
@@ -298,18 +298,18 @@ trait Units
     public function sub($unit, $value = 1, $overflow = null)
     {
         if (\is_string($unit) && \func_num_args() === 1) {
-            $unit = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval::make($unit, [], \true);
+            $unit = CarbonInterval::make($unit, [], \true);
         }
-        if ($unit instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonConverterInterface) {
+        if ($unit instanceof CarbonConverterInterface) {
             return $this->resolveCarbon($unit->convertDate($this, \true));
         }
-        if ($unit instanceof \Closure) {
+        if ($unit instanceof Closure) {
             return $this->resolveCarbon($unit($this, \true));
         }
-        if ($unit instanceof \DateInterval) {
+        if ($unit instanceof DateInterval) {
             return parent::sub($unit);
         }
-        if (\is_numeric($unit)) {
+        if (is_numeric($unit)) {
             [$value, $unit] = [$unit, $value];
         }
         return $this->addUnit($unit, -(float) $value, $overflow);
@@ -328,7 +328,7 @@ trait Units
     public function subtract($unit, $value = 1, $overflow = null)
     {
         if (\is_string($unit) && \func_num_args() === 1) {
-            $unit = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval::make($unit, [], \true);
+            $unit = CarbonInterval::make($unit, [], \true);
         }
         return $this->sub($unit, $value, $overflow);
     }

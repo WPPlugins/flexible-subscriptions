@@ -17,39 +17,39 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Translator
  *
  * @author Mathieu Santostefano <msantostefano@protonmail.com>
  */
-class FilteringProvider implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\ProviderInterface
+class FilteringProvider implements ProviderInterface
 {
     private $provider;
     private $locales;
     private $domains;
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\ProviderInterface $provider, array $locales, array $domains = [])
+    public function __construct(ProviderInterface $provider, array $locales, array $domains = [])
     {
         $this->provider = $provider;
         $this->locales = $locales;
         $this->domains = $domains;
     }
-    public function __toString() : string
+    public function __toString(): string
     {
         return (string) $this->provider;
     }
     /**
      * {@inheritdoc}
      */
-    public function write(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface $translatorBag) : void
+    public function write(TranslatorBagInterface $translatorBag): void
     {
         $this->provider->write($translatorBag);
     }
-    public function read(array $domains, array $locales) : \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBag
+    public function read(array $domains, array $locales): TranslatorBag
     {
-        $domains = !$this->domains ? $domains : \array_intersect($this->domains, $domains);
-        $locales = \array_intersect($this->locales, $locales);
+        $domains = !$this->domains ? $domains : array_intersect($this->domains, $domains);
+        $locales = array_intersect($this->locales, $locales);
         return $this->provider->read($domains, $locales);
     }
-    public function delete(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface $translatorBag) : void
+    public function delete(TranslatorBagInterface $translatorBag): void
     {
         $this->provider->delete($translatorBag);
     }
-    public function getDomains() : array
+    public function getDomains(): array
     {
         return $this->domains;
     }

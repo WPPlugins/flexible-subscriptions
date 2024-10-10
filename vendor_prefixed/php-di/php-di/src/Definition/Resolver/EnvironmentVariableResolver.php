@@ -11,7 +11,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinitio
  *
  * @author James Harris <james.harris@icecave.com.au>
  */
-class EnvironmentVariableResolver implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver
+class EnvironmentVariableResolver implements DefinitionResolver
 {
     /**
      * @var DefinitionResolver
@@ -21,7 +21,7 @@ class EnvironmentVariableResolver implements \WPDesk\FlexibleSubscriptions\Vendo
      * @var callable
      */
     private $variableReader;
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver $definitionResolver, $variableReader = null)
+    public function __construct(DefinitionResolver $definitionResolver, $variableReader = null)
     {
         $this->definitionResolver = $definitionResolver;
         $this->variableReader = $variableReader ?? [$this, 'getEnvVariable'];
@@ -31,23 +31,23 @@ class EnvironmentVariableResolver implements \WPDesk\FlexibleSubscriptions\Vendo
      *
      * @param EnvironmentVariableDefinition $definition
      */
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = [])
+    public function resolve(Definition $definition, array $parameters = [])
     {
-        $value = \call_user_func($this->variableReader, $definition->getVariableName());
+        $value = call_user_func($this->variableReader, $definition->getVariableName());
         if (\false !== $value) {
             return $value;
         }
         if (!$definition->isOptional()) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition(\sprintf("The environment variable '%s' has not been defined", $definition->getVariableName()));
+            throw new InvalidDefinition(sprintf("The environment variable '%s' has not been defined", $definition->getVariableName()));
         }
         $value = $definition->getDefaultValue();
         // Nested definition
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        if ($value instanceof Definition) {
             return $this->definitionResolver->resolve($value);
         }
         return $value;
     }
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = []) : bool
+    public function isResolvable(Definition $definition, array $parameters = []): bool
     {
         return \true;
     }
@@ -58,6 +58,6 @@ class EnvironmentVariableResolver implements \WPDesk\FlexibleSubscriptions\Vendo
         } elseif (isset($_SERVER[$variableName])) {
             return $_SERVER[$variableName];
         }
-        return \getenv($variableName);
+        return getenv($variableName);
     }
 }

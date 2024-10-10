@@ -14,7 +14,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Co
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Compiler\ServiceLocatorTagPass;
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\ContainerBuilder;
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Reference;
-class TranslatorPass implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface
+class TranslatorPass implements CompilerPassInterface
 {
     private $translatorServiceId;
     private $readerServiceId;
@@ -32,7 +32,7 @@ class TranslatorPass implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Com
         $this->debugCommandServiceId = $debugCommandServiceId;
         $this->updateCommandServiceId = $updateCommandServiceId;
     }
-    public function process(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\ContainerBuilder $container)
+    public function process(ContainerBuilder $container)
     {
         if (!$container->hasDefinition($this->translatorServiceId)) {
             return;
@@ -40,7 +40,7 @@ class TranslatorPass implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Com
         $loaders = [];
         $loaderRefs = [];
         foreach ($container->findTaggedServiceIds($this->loaderTag, \true) as $id => $attributes) {
-            $loaderRefs[$id] = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Reference($id);
+            $loaderRefs[$id] = new Reference($id);
             $loaders[$id][] = $attributes[0]['alias'];
             if (isset($attributes[0]['legacy-alias'])) {
                 $loaders[$id][] = $attributes[0]['legacy-alias'];
@@ -54,11 +54,11 @@ class TranslatorPass implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Com
                 }
             }
         }
-        $container->findDefinition($this->translatorServiceId)->replaceArgument(0, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Compiler\ServiceLocatorTagPass::register($container, $loaderRefs))->replaceArgument(3, $loaders);
+        $container->findDefinition($this->translatorServiceId)->replaceArgument(0, ServiceLocatorTagPass::register($container, $loaderRefs))->replaceArgument(3, $loaders);
         if (!$container->hasParameter('twig.default_path')) {
             return;
         }
-        $paths = \array_keys($container->getDefinition('twig.template_iterator')->getArgument(1));
+        $paths = array_keys($container->getDefinition('twig.template_iterator')->getArgument(1));
         if ($container->hasDefinition($this->debugCommandServiceId)) {
             $definition = $container->getDefinition($this->debugCommandServiceId);
             $definition->replaceArgument(4, $container->getParameter('twig.default_path'));

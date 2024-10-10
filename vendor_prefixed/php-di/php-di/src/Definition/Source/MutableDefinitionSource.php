@@ -9,7 +9,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-interface MutableDefinitionSource extends \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionSource
+interface MutableDefinitionSource extends DefinitionSource
 {
-    public function addDefinition(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition);
+    public function addDefinition(Definition $definition);
 }

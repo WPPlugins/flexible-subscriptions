@@ -16,5 +16,5 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  */
 interface TranslatorStrongTypeInterface
 {
-    public function getFromCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface $catalogue, string $id, string $domain = 'messages');
+    public function getFromCatalogue(MessageCatalogueInterface $catalogue, string $id, string $domain = 'messages');
 }

@@ -12,7 +12,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use BadMethodCallException as BaseBadMethodCallException;
 use Throwable;
-class UnknownMethodException extends \BadMethodCallException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\BadMethodCallException
+class UnknownMethodException extends BaseBadMethodCallException implements BadMethodCallException
 {
     /**
      * The method.
@@ -27,7 +27,7 @@ class UnknownMethodException extends \BadMethodCallException implements \WPDesk\
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($method, $code = 0, \Throwable $previous = null)
+    public function __construct($method, $code = 0, Throwable $previous = null)
     {
         $this->method = $method;
         parent::__construct("Method {$method} does not exist.", $code, $previous);
@@ -37,7 +37,7 @@ class UnknownMethodException extends \BadMethodCallException implements \WPDesk\
      *
      * @return string
      */
-    public function getMethod() : string
+    public function getMethod(): string
     {
         return $this->method;
     }

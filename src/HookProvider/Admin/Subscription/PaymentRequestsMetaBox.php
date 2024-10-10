@@ -36,12 +36,11 @@ class PaymentRequestsMetaBox implements HookProvider {
 	}
 
 	public function __invoke(): void {
-		$subscriptions_screen_id = 'fsb_subscription'; // \wc_get_page_screen_id( 'fsb_subscription' );
 		\add_meta_box(
 			'flexible-subscription-renewals',
 			__( 'Subscription history', 'flexible-subscriptions' ),
 			[ $this, 'output_metabox' ],
-			$subscriptions_screen_id,
+			wc_get_page_screen_id( 'fsb_subscription' ),
 			'normal',
 			'low'
 		);

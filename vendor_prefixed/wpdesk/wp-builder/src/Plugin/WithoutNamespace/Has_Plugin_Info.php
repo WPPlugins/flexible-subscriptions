@@ -2,7 +2,7 @@
 
 namespace WPDesk\FlexibleSubscriptions\Vendor;
 
-if (!\interface_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Translatable')) {
+if (!\interface_exists('WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Translatable')) {
     require_once __DIR__ . '/Translatable.php';
 }
 /**
@@ -10,7 +10,7 @@ if (!\interface_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Translatab
  *
  * have to be compatible with PHP 5.2.x
  */
-interface WPDesk_Has_Plugin_Info extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Translatable
+interface WPDesk_Has_Plugin_Info extends WPDesk_Translatable
 {
     /**
      * @return string

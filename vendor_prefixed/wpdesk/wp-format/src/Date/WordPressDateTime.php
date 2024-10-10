@@ -7,7 +7,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Format;
 /**
  * Provides a date with time, respecting global WordPress settings.
  */
-class WordPressDateTime implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Format
+class WordPressDateTime implements Format
 {
     private \DateTimeImmutable $date;
     public function __construct(\DateTimeInterface $date)
@@ -17,8 +17,8 @@ class WordPressDateTime implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\F
         }
         $this->date = $date;
     }
-    public function __toString() : string
+    public function __toString(): string
     {
-        return $this->date->setTimezone(\wp_timezone())->format(\get_option('date_format') . ' ' . \get_option('time_format'));
+        return $this->date->setTimezone(wp_timezone())->format(get_option('date_format') . ' ' . get_option('time_format'));
     }
 }

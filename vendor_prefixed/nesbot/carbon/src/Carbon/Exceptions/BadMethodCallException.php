@@ -10,7 +10,7 @@
  */
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
-interface BadMethodCallException extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\Exception
+interface BadMethodCallException extends Exception
 {
     //
 }

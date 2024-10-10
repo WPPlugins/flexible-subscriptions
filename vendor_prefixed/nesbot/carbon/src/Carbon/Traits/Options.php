@@ -36,19 +36,19 @@ trait Options
      *
      * @var int|string
      */
-    protected static $weekStartsAt = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::MONDAY;
+    protected static $weekStartsAt = CarbonInterface::MONDAY;
     /**
      * Last day of week.
      *
      * @var int|string
      */
-    protected static $weekEndsAt = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::SUNDAY;
+    protected static $weekEndsAt = CarbonInterface::SUNDAY;
     /**
      * Days of weekend.
      *
      * @var array
      */
-    protected static $weekendDays = [\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::SATURDAY, \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::SUNDAY];
+    protected static $weekendDays = [CarbonInterface::SATURDAY, CarbonInterface::SUNDAY];
     /**
      * Format regex patterns.
      *
@@ -84,7 +84,7 @@ trait Options
         's' => '([0-5][0-9])',
         'u' => '([0-9]{1,6})',
         'v' => '([0-9]{1,3})',
-        'e' => '([a-zA-Z]{1,5})|([a-zA-Z]*\\/[a-zA-Z]*)',
+        'e' => '([a-zA-Z]{1,5})|([a-zA-Z]*\/[a-zA-Z]*)',
         'I' => '(0|1)',
         'O' => '([+-](1[0123]|0[0-9])[0134][05])',
         'P' => '([+-](1[0123]|0[0-9]):[0134][05])',
@@ -102,7 +102,7 @@ trait Options
      *
      * @var array
      */
-    protected static $regexFormatModifiers = ['*' => '.+', ' ' => '[   ]', '#' => '[;:\\/.,()-]', '?' => '([^a]|[a])', '!' => '', '|' => '', '+' => ''];
+    protected static $regexFormatModifiers = ['*' => '.+', ' ' => '[   ]', '#' => '[;:\/.,()-]', '?' => '([^a]|[a])', '!' => '', '|' => '', '+' => ''];
     /**
      * Indicates if months should be calculated with overflow.
      * Global setting.
@@ -371,7 +371,7 @@ trait Options
      */
     public function __debugInfo()
     {
-        $infos = \array_filter(\get_object_vars($this), static function ($var) {
+        $infos = array_filter(get_object_vars($this), static function ($var) {
             return $var;
         });
         foreach (['dumpProperties', 'constructedObjectId', 'constructed'] as $property) {
@@ -382,17 +382,17 @@ trait Options
         $this->addExtraDebugInfos($infos);
         return $infos;
     }
-    protected function addExtraDebugInfos(&$infos) : void
+    protected function addExtraDebugInfos(&$infos): void
     {
-        if ($this instanceof \DateTimeInterface) {
+        if ($this instanceof DateTimeInterface) {
             try {
                 if (!isset($infos['date'])) {
-                    $infos['date'] = $this->format(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::MOCK_DATETIME_FORMAT);
+                    $infos['date'] = $this->format(CarbonInterface::MOCK_DATETIME_FORMAT);
                 }
                 if (!isset($infos['timezone'])) {
                     $infos['timezone'] = $this->tzName;
                 }
-            } catch (\Throwable $exception) {
+            } catch (Throwable $exception) {
                 // noop
             }
         }

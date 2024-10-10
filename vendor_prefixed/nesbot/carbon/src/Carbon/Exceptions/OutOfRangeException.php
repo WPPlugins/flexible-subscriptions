@@ -14,7 +14,7 @@ use InvalidArgumentException as BaseInvalidArgumentException;
 use Throwable;
 // This will extends OutOfRangeException instead of InvalidArgumentException since 3.0.0
 // use OutOfRangeException as BaseOutOfRangeException;
-class OutOfRangeException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidArgumentException
+class OutOfRangeException extends BaseInvalidArgumentException implements InvalidArgumentException
 {
     /**
      * The unit or name of the value.
@@ -50,7 +50,7 @@ class OutOfRangeException extends \InvalidArgumentException implements \WPDesk\F
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($unit, $min, $max, $value, $code = 0, \Throwable $previous = null)
+    public function __construct($unit, $min, $max, $value, $code = 0, Throwable $previous = null)
     {
         $this->unit = $unit;
         $this->min = $min;

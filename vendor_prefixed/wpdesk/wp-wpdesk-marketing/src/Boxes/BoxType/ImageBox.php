@@ -7,7 +7,7 @@
  */
 namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Library\Marketing\Boxes\BoxType;
 
-class ImageBox extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Library\Marketing\Boxes\BoxType\Box
+class ImageBox extends Box
 {
     const TYPE = 'image';
 }

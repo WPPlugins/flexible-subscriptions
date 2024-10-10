@@ -23,7 +23,7 @@ class ParameterResolver
     /**
      * @param DefinitionResolver $definitionResolver Will be used to resolve nested definitions.
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver $definitionResolver)
+    public function __construct(DefinitionResolver $definitionResolver)
     {
         $this->definitionResolver = $definitionResolver;
     }
@@ -31,7 +31,7 @@ class ParameterResolver
      * @throws InvalidDefinition A parameter has no value defined or guessable.
      * @return array Parameters to use to call the function.
      */
-    public function resolveParameters(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection $definition = null, \ReflectionMethod $method = null, array $parameters = [])
+    public function resolveParameters(MethodInjection $definition = null, ReflectionMethod $method = null, array $parameters = [])
     {
         $args = [];
         if (!$method) {
@@ -39,10 +39,10 @@ class ParameterResolver
         }
         $definitionParameters = $definition ? $definition->getParameters() : [];
         foreach ($method->getParameters() as $index => $parameter) {
-            if (\array_key_exists($parameter->getName(), $parameters)) {
+            if (array_key_exists($parameter->getName(), $parameters)) {
                 // Look in the $parameters array
                 $value =& $parameters[$parameter->getName()];
-            } elseif (\array_key_exists($index, $definitionParameters)) {
+            } elseif (array_key_exists($index, $definitionParameters)) {
                 // Look in the definition
                 $value =& $definitionParameters[$index];
             } else {
@@ -51,10 +51,10 @@ class ParameterResolver
                     $args[] = $this->getParameterDefaultValue($parameter, $method);
                     continue;
                 }
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition(\sprintf('Parameter $%s of %s has no value defined or guessable', $parameter->getName(), $this->getFunctionName($method)));
+                throw new InvalidDefinition(sprintf('Parameter $%s of %s has no value defined or guessable', $parameter->getName(), $this->getFunctionName($method)));
             }
             // Nested definitions
-            if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+            if ($value instanceof Definition) {
                 // If the container cannot produce the entry, we can use the default parameter value
                 if ($parameter->isOptional() && !$this->definitionResolver->isResolvable($value)) {
                     $value = $this->getParameterDefaultValue($parameter, $method);
@@ -72,15 +72,15 @@ class ParameterResolver
      * @throws InvalidDefinition Can't get default values from PHP internal classes and functions
      * @return mixed
      */
-    private function getParameterDefaultValue(\ReflectionParameter $parameter, \ReflectionMethod $function)
+    private function getParameterDefaultValue(ReflectionParameter $parameter, ReflectionMethod $function)
     {
         try {
             return $parameter->getDefaultValue();
         } catch (\ReflectionException $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition(\sprintf('The parameter "%s" of %s has no type defined or guessable. It has a default value, ' . 'but the default value can\'t be read through Reflection because it is a PHP internal class.', $parameter->getName(), $this->getFunctionName($function)));
+            throw new InvalidDefinition(sprintf('The parameter "%s" of %s has no type defined or guessable. It has a default value, ' . 'but the default value can\'t be read through Reflection because it is a PHP internal class.', $parameter->getName(), $this->getFunctionName($function)));
         }
     }
-    private function getFunctionName(\ReflectionMethod $method) : string
+    private function getFunctionName(ReflectionMethod $method): string
     {
         return $method->getName() . '()';
     }

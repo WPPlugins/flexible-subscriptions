@@ -18,7 +18,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\Translator
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class IdentityTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatorInterface, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\LocaleAwareInterface
+class IdentityTranslator implements TranslatorInterface, LocaleAwareInterface
 {
     use TranslatorTrait;
 }

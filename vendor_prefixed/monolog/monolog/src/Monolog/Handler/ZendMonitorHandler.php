@@ -22,7 +22,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger;
  *
  * @phpstan-import-type FormattedRecord from AbstractProcessingHandler
  */
-class ZendMonitorHandler extends \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\AbstractProcessingHandler
+class ZendMonitorHandler extends AbstractProcessingHandler
 {
     /**
      * Monolog level / ZendMonitor Custom Event priority map
@@ -33,21 +33,21 @@ class ZendMonitorHandler extends \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Ha
     /**
      * @throws MissingExtensionException
      */
-    public function __construct($level = \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::DEBUG, bool $bubble = \true)
+    public function __construct($level = Logger::DEBUG, bool $bubble = \true)
     {
-        if (!\function_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\zend_monitor_custom_event')) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Handler\MissingExtensionException('You must have Zend Server installed with Zend Monitor enabled in order to use this handler');
+        if (!function_exists('WPDesk\FlexibleSubscriptions\Vendor\zend_monitor_custom_event')) {
+            throw new MissingExtensionException('You must have Zend Server installed with Zend Monitor enabled in order to use this handler');
         }
         //zend monitor constants are not defined if zend monitor is not enabled.
-        $this->levelMap = [\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::DEBUG => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_INFO, \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::INFO => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_INFO, \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::NOTICE => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_INFO, \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::WARNING => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_WARNING, \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::ERROR => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_ERROR, \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::CRITICAL => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_ERROR, \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::ALERT => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_ERROR, \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::EMERGENCY => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_ERROR];
+        $this->levelMap = [Logger::DEBUG => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_INFO, Logger::INFO => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_INFO, Logger::NOTICE => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_INFO, Logger::WARNING => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_WARNING, Logger::ERROR => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_ERROR, Logger::CRITICAL => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_ERROR, Logger::ALERT => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_ERROR, Logger::EMERGENCY => \WPDesk\FlexibleSubscriptions\Vendor\ZEND_MONITOR_EVENT_SEVERITY_ERROR];
         parent::__construct($level, $bubble);
     }
     /**
      * {@inheritDoc}
      */
-    protected function write(array $record) : void
+    protected function write(array $record): void
     {
-        $this->writeZendMonitorCustomEvent(\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger::getLevelName($record['level']), $record['message'], $record['formatted'], $this->levelMap[$record['level']]);
+        $this->writeZendMonitorCustomEvent(Logger::getLevelName($record['level']), $record['message'], $record['formatted'], $this->levelMap[$record['level']]);
     }
     /**
      * Write to Zend Monitor Events
@@ -58,21 +58,21 @@ class ZendMonitorHandler extends \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Ha
      *
      * @phpstan-param FormattedRecord $formatted
      */
-    protected function writeZendMonitorCustomEvent(string $type, string $message, array $formatted, int $severity) : void
+    protected function writeZendMonitorCustomEvent(string $type, string $message, array $formatted, int $severity): void
     {
         zend_monitor_custom_event($type, $message, $formatted, $severity);
     }
     /**
      * {@inheritDoc}
      */
-    public function getDefaultFormatter() : \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Formatter\FormatterInterface
+    public function getDefaultFormatter(): FormatterInterface
     {
-        return new \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Formatter\NormalizerFormatter();
+        return new NormalizerFormatter();
     }
     /**
      * @return array<int, int>
      */
-    public function getLevelMap() : array
+    public function getLevelMap(): array
     {
         return $this->levelMap;
     }

@@ -22,7 +22,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Jean-François Simon <contact@jfsimon.fr>
  */
-abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Catalogue\OperationInterface
+abstract class AbstractOperation implements OperationInterface
 {
     public const OBSOLETE_BATCH = 'obsolete';
     public const NEW_BATCH = 'new';
@@ -59,14 +59,14 @@ abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor
     /**
      * @throws LogicException
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface $source, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface $target)
+    public function __construct(MessageCatalogueInterface $source, MessageCatalogueInterface $target)
     {
         if ($source->getLocale() !== $target->getLocale()) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\LogicException('Operated catalogues must belong to the same locale.');
+            throw new LogicException('Operated catalogues must belong to the same locale.');
         }
         $this->source = $source;
         $this->target = $target;
-        $this->result = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue($source->getLocale());
+        $this->result = new MessageCatalogue($source->getLocale());
         $this->messages = [];
     }
     /**
@@ -79,12 +79,12 @@ abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor
             foreach ([$this->source, $this->target] as $catalogue) {
                 foreach ($catalogue->getDomains() as $domain) {
                     $domains[$domain] = $domain;
-                    if ($catalogue->all($domainIcu = $domain . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface::INTL_DOMAIN_SUFFIX)) {
+                    if ($catalogue->all($domainIcu = $domain . MessageCatalogueInterface::INTL_DOMAIN_SUFFIX)) {
                         $domains[$domainIcu] = $domainIcu;
                     }
                 }
             }
-            $this->domains = \array_values($domains);
+            $this->domains = array_values($domains);
         }
         return $this->domains;
     }
@@ -94,7 +94,7 @@ abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor
     public function getMessages(string $domain)
     {
         if (!\in_array($domain, $this->getDomains())) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException(\sprintf('Invalid domain: "%s".', $domain));
+            throw new InvalidArgumentException(sprintf('Invalid domain: "%s".', $domain));
         }
         if (!isset($this->messages[$domain][self::ALL_BATCH])) {
             $this->processDomain($domain);
@@ -107,7 +107,7 @@ abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor
     public function getNewMessages(string $domain)
     {
         if (!\in_array($domain, $this->getDomains())) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException(\sprintf('Invalid domain: "%s".', $domain));
+            throw new InvalidArgumentException(sprintf('Invalid domain: "%s".', $domain));
         }
         if (!isset($this->messages[$domain][self::NEW_BATCH])) {
             $this->processDomain($domain);
@@ -120,7 +120,7 @@ abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor
     public function getObsoleteMessages(string $domain)
     {
         if (!\in_array($domain, $this->getDomains())) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException(\sprintf('Invalid domain: "%s".', $domain));
+            throw new InvalidArgumentException(sprintf('Invalid domain: "%s".', $domain));
         }
         if (!isset($this->messages[$domain][self::OBSOLETE_BATCH])) {
             $this->processDomain($domain);
@@ -142,14 +142,14 @@ abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor
     /**
      * @param self::*_BATCH $batch
      */
-    public function moveMessagesToIntlDomainsIfPossible(string $batch = self::ALL_BATCH) : void
+    public function moveMessagesToIntlDomainsIfPossible(string $batch = self::ALL_BATCH): void
     {
         // If MessageFormatter class does not exists, intl domains are not supported.
-        if (!\class_exists(\MessageFormatter::class)) {
+        if (!class_exists(\MessageFormatter::class)) {
             return;
         }
         foreach ($this->getDomains() as $domain) {
-            $intlDomain = $domain . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface::INTL_DOMAIN_SUFFIX;
+            $intlDomain = $domain . MessageCatalogueInterface::INTL_DOMAIN_SUFFIX;
             switch ($batch) {
                 case self::OBSOLETE_BATCH:
                     $messages = $this->getObsoleteMessages($domain);
@@ -161,14 +161,14 @@ abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor
                     $messages = $this->getMessages($domain);
                     break;
                 default:
-                    throw new \InvalidArgumentException(\sprintf('$batch argument must be one of ["%s", "%s", "%s"].', self::ALL_BATCH, self::NEW_BATCH, self::OBSOLETE_BATCH));
+                    throw new \InvalidArgumentException(sprintf('$batch argument must be one of ["%s", "%s", "%s"].', self::ALL_BATCH, self::NEW_BATCH, self::OBSOLETE_BATCH));
             }
             if (!$messages || !$this->source->all($intlDomain) && $this->source->all($domain)) {
                 continue;
             }
             $result = $this->getResult();
             $allIntlMessages = $result->all($intlDomain);
-            $currentMessages = \array_diff_key($messages, $result->all($domain));
+            $currentMessages = array_diff_key($messages, $result->all($domain));
             $result->replace($currentMessages, $domain);
             $result->replace($allIntlMessages + $messages, $intlDomain);
         }
@@ -179,5 +179,5 @@ abstract class AbstractOperation implements \WPDesk\FlexibleSubscriptions\Vendor
      *
      * @param string $domain The domain which the operation will be performed for
      */
-    protected abstract function processDomain(string $domain);
+    abstract protected function processDomain(string $domain);
 }

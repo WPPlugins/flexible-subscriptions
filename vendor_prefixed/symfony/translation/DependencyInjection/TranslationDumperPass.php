@@ -16,7 +16,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Re
 /**
  * Adds tagged translation.formatter services to translation writer.
  */
-class TranslationDumperPass implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface
+class TranslationDumperPass implements CompilerPassInterface
 {
     private $writerServiceId;
     private $dumperTag;
@@ -28,14 +28,14 @@ class TranslationDumperPass implements \WPDesk\FlexibleSubscriptions\Vendor\Symf
         $this->writerServiceId = $writerServiceId;
         $this->dumperTag = $dumperTag;
     }
-    public function process(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\ContainerBuilder $container)
+    public function process(ContainerBuilder $container)
     {
         if (!$container->hasDefinition($this->writerServiceId)) {
             return;
         }
         $definition = $container->getDefinition($this->writerServiceId);
         foreach ($container->findTaggedServiceIds($this->dumperTag, \true) as $id => $attributes) {
-            $definition->addMethodCall('addDumper', [$attributes[0]['alias'], new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Reference($id)]);
+            $definition->addMethodCall('addDumper', [$attributes[0]['alias'], new Reference($id)]);
         }
     }
 }

@@ -14,21 +14,21 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\HttpClient\ResponseInt
 /**
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class ProviderException extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\RuntimeException implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\ProviderExceptionInterface
+class ProviderException extends RuntimeException implements ProviderExceptionInterface
 {
     private $response;
     private $debug;
-    public function __construct(string $message, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\HttpClient\ResponseInterface $response, int $code = 0, ?\Exception $previous = null)
+    public function __construct(string $message, ResponseInterface $response, int $code = 0, ?\Exception $previous = null)
     {
         $this->response = $response;
         $this->debug = $response->getInfo('debug') ?? '';
         parent::__construct($message, $code, $previous);
     }
-    public function getResponse() : \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\HttpClient\ResponseInterface
+    public function getResponse(): ResponseInterface
     {
         return $this->response;
     }
-    public function getDebug() : string
+    public function getDebug(): string
     {
         return $this->debug;
     }

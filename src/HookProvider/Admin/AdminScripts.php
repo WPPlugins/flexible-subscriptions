@@ -4,14 +4,13 @@ declare( strict_types=1 );
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin;
 
 use WPDesk\FlexibleSubscriptions\PeriodIterator;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Plugin_Info;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Plugin\Plugin;
 
 class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
-	/** @var WPDesk_Plugin_Info */
-	private $plugin_info;
+	private Plugin $plugin_info;
 
-	public function __construct( WPDesk_Plugin_Info $plugin_info ) {
+	public function __construct( Plugin $plugin_info ) {
 		$this->plugin_info = $plugin_info;
 	}
 
@@ -27,14 +26,14 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
 		wp_register_style(
 			'fsb-admin-styles',
-			$this->plugin_info->get_plugin_url() . '/assets/admin/css/admin.css',
+			$this->plugin_info->get_url('/assets/admin/css/admin.css'),
 			[],
 			$this->plugin_info->get_version()
 		);
 
 		wp_register_script(
 			'fsb-product-edit',
-			$this->plugin_info->get_plugin_url() . '/assets/admin/js/product.js',
+			$this->plugin_info->get_url('/assets/admin/js/product.js'),
 			[ 'jquery', 'wp-i18n' ],
 			$this->plugin_info->get_version(),
 			true
@@ -47,7 +46,7 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
 		wp_register_script(
 			'subscription-meta-boxes',
-			$this->plugin_info->get_plugin_url() . '/assets/admin/js/subscription.js',
+			$this->plugin_info->get_url('/assets/admin/js/subscription.js'),
 			[ 'wc-admin-meta-boxes' ],
 			$this->plugin_info->get_version(),
 			false
@@ -62,7 +61,7 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
 		if (
 			$screen->id === 'product' ||
-			$screen->id === 'fsb_subscription' ||
+			$screen->id === wc_get_page_screen_id('fsb_subscription') ||
 			$screen->id === 'edit-fsb_subscription'
 		) {
 			wp_enqueue_style( 'fsb-admin-styles' );
@@ -70,7 +69,7 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
 		if ( $screen->id === 'product' ) {
 			wp_enqueue_script( 'fsb-product-edit' );
-		} elseif ( $screen->id === 'fsb_subscription' ) {
+		} elseif ( $screen->id === wc_get_page_screen_id('fsb_subscription') ) {
 			wp_enqueue_script( 'subscription-meta-boxes' );
 		}
 	}

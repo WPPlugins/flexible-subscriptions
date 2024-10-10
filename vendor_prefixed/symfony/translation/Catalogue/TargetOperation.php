@@ -21,7 +21,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Michael Lee <michael.lee@zerustech.com>
  */
-class TargetOperation extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Catalogue\AbstractOperation
+class TargetOperation extends AbstractOperation
 {
     /**
      * {@inheritdoc}
@@ -29,7 +29,7 @@ class TargetOperation extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compo
     protected function processDomain(string $domain)
     {
         $this->messages[$domain] = ['all' => [], 'new' => [], 'obsolete' => []];
-        $intlDomain = $domain . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface::INTL_DOMAIN_SUFFIX;
+        $intlDomain = $domain . MessageCatalogueInterface::INTL_DOMAIN_SUFFIX;
         // For 'all' messages, the code can't be simplified as ``$this->messages[$domain]['all'] = $target->all($domain);``,
         // because doing so will drop messages like {x: x ∈ source ∧ x ∉ target.all ∧ x ∈ target.fallback}
         //
@@ -43,7 +43,7 @@ class TargetOperation extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compo
                 $this->messages[$domain]['all'][$id] = $message;
                 $d = $this->source->defines($id, $intlDomain) ? $intlDomain : $domain;
                 $this->result->add([$id => $message], $d);
-                if (null !== ($keyMetadata = $this->source->getMetadata($id, $d))) {
+                if (null !== $keyMetadata = $this->source->getMetadata($id, $d)) {
                     $this->result->setMetadata($id, $keyMetadata, $d);
                 }
             } else {
@@ -56,7 +56,7 @@ class TargetOperation extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compo
                 $this->messages[$domain]['new'][$id] = $message;
                 $d = $this->target->defines($id, $intlDomain) ? $intlDomain : $domain;
                 $this->result->add([$id => $message], $d);
-                if (null !== ($keyMetadata = $this->target->getMetadata($id, $d))) {
+                if (null !== $keyMetadata = $this->target->getMetadata($id, $d)) {
                     $this->result->setMetadata($id, $keyMetadata, $d);
                 }
             }

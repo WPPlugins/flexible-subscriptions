@@ -7,7 +7,7 @@
  */
 namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Library\Marketing\Boxes\BoxType;
 
-class SliderBox extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Library\Marketing\Boxes\BoxType\Box
+class SliderBox extends Box
 {
     const TYPE = 'slider';
 }

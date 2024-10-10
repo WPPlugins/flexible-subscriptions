@@ -10,7 +10,7 @@
  */
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
-interface RuntimeException extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\Exception
+interface RuntimeException extends Exception
 {
     //
 }

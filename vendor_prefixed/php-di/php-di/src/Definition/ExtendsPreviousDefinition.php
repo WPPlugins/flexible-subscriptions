@@ -8,7 +8,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\DI\Definition;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-interface ExtendsPreviousDefinition extends \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition
+interface ExtendsPreviousDefinition extends Definition
 {
-    public function setExtendedDefinition(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition);
+    public function setExtendedDefinition(Definition $definition);
 }

@@ -7,7 +7,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Factory\RequestedEntry;
 /**
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class RequestedEntryHolder implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Factory\RequestedEntry
+class RequestedEntryHolder implements RequestedEntry
 {
     /**
      * @var string
@@ -17,7 +17,7 @@ class RequestedEntryHolder implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Fa
     {
         $this->name = $name;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return $this->name;
     }

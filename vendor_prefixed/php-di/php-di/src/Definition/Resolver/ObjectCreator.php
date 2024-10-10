@@ -20,7 +20,7 @@ use ReflectionProperty;
  * @since 4.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class ObjectCreator implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver
+class ObjectCreator implements DefinitionResolver
 {
     /**
      * @var ProxyFactory
@@ -38,11 +38,11 @@ class ObjectCreator implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definitio
      * @param DefinitionResolver $definitionResolver Used to resolve nested definitions.
      * @param ProxyFactory       $proxyFactory       Used to create proxies for lazy injections.
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver $definitionResolver, \WPDesk\FlexibleSubscriptions\Vendor\DI\Proxy\ProxyFactory $proxyFactory)
+    public function __construct(DefinitionResolver $definitionResolver, ProxyFactory $proxyFactory)
     {
         $this->definitionResolver = $definitionResolver;
         $this->proxyFactory = $proxyFactory;
-        $this->parameterResolver = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\ParameterResolver($definitionResolver);
+        $this->parameterResolver = new ParameterResolver($definitionResolver);
     }
     /**
      * Resolve a class definition to a value.
@@ -53,7 +53,7 @@ class ObjectCreator implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definitio
      *
      * @return object|null
      */
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = [])
+    public function resolve(Definition $definition, array $parameters = [])
     {
         // Lazy?
         if ($definition->isLazy()) {
@@ -67,17 +67,17 @@ class ObjectCreator implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definitio
      *
      * @param ObjectDefinition $definition
      */
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = []) : bool
+    public function isResolvable(Definition $definition, array $parameters = []): bool
     {
         return $definition->isInstantiable();
     }
     /**
      * Returns a proxy instance.
      */
-    private function createProxy(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition, array $parameters) : \WPDesk\FlexibleSubscriptions\Vendor\ProxyManager\Proxy\LazyLoadingInterface
+    private function createProxy(ObjectDefinition $definition, array $parameters): LazyLoadingInterface
     {
         /** @noinspection PhpUnusedParameterInspection */
-        $proxy = $this->proxyFactory->createProxy($definition->getClassName(), function (&$wrappedObject, $proxy, $method, $params, &$initializer) use($definition, $parameters) {
+        $proxy = $this->proxyFactory->createProxy($definition->getClassName(), function (&$wrappedObject, $proxy, $method, $params, &$initializer) use ($definition, $parameters) {
             $wrappedObject = $this->createInstance($definition, $parameters);
             $initializer = null;
             // turning off further lazy initialization
@@ -94,31 +94,31 @@ class ObjectCreator implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definitio
      * @throws DependencyException
      * @return object
      */
-    private function createInstance(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition, array $parameters)
+    private function createInstance(ObjectDefinition $definition, array $parameters)
     {
         // Check that the class is instantiable
         if (!$definition->isInstantiable()) {
             // Check that the class exists
             if (!$definition->classExists()) {
-                throw \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition::create($definition, \sprintf('Entry "%s" cannot be resolved: the class doesn\'t exist', $definition->getName()));
+                throw InvalidDefinition::create($definition, sprintf('Entry "%s" cannot be resolved: the class doesn\'t exist', $definition->getName()));
             }
-            throw \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition::create($definition, \sprintf('Entry "%s" cannot be resolved: the class is not instantiable', $definition->getName()));
+            throw InvalidDefinition::create($definition, sprintf('Entry "%s" cannot be resolved: the class is not instantiable', $definition->getName()));
         }
         $classname = $definition->getClassName();
-        $classReflection = new \ReflectionClass($classname);
+        $classReflection = new ReflectionClass($classname);
         $constructorInjection = $definition->getConstructorInjection();
         try {
             $args = $this->parameterResolver->resolveParameters($constructorInjection, $classReflection->getConstructor(), $parameters);
             $object = new $classname(...$args);
             $this->injectMethodsAndProperties($object, $definition);
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\NotFoundExceptionInterface $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException(\sprintf('Error while injecting dependencies into %s: %s', $classReflection->getName(), $e->getMessage()), 0, $e);
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition $e) {
-            throw \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition::create($definition, \sprintf('Entry "%s" cannot be resolved: %s', $definition->getName(), $e->getMessage()));
+        } catch (NotFoundExceptionInterface $e) {
+            throw new DependencyException(sprintf('Error while injecting dependencies into %s: %s', $classReflection->getName(), $e->getMessage()), 0, $e);
+        } catch (InvalidDefinition $e) {
+            throw InvalidDefinition::create($definition, sprintf('Entry "%s" cannot be resolved: %s', $definition->getName(), $e->getMessage()));
         }
         return $object;
     }
-    protected function injectMethodsAndProperties($object, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $objectDefinition)
+    protected function injectMethodsAndProperties($object, ObjectDefinition $objectDefinition)
     {
         // Property injections
         foreach ($objectDefinition->getPropertyInjections() as $propertyInjection) {
@@ -140,25 +140,25 @@ class ObjectCreator implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definitio
      * @throws DependencyException
      * @throws InvalidDefinition
      */
-    private function injectProperty($object, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\PropertyInjection $propertyInjection)
+    private function injectProperty($object, PropertyInjection $propertyInjection)
     {
         $propertyName = $propertyInjection->getPropertyName();
         $value = $propertyInjection->getValue();
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        if ($value instanceof Definition) {
             try {
                 $value = $this->definitionResolver->resolve($value);
-            } catch (\WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException $e) {
+            } catch (DependencyException $e) {
                 throw $e;
-            } catch (\Exception $e) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException(\sprintf('Error while injecting in %s::%s. %s', \get_class($object), $propertyName, $e->getMessage()), 0, $e);
+            } catch (Exception $e) {
+                throw new DependencyException(sprintf('Error while injecting in %s::%s. %s', get_class($object), $propertyName, $e->getMessage()), 0, $e);
             }
         }
         self::setPrivatePropertyValue($propertyInjection->getClassName(), $object, $propertyName, $value);
     }
     public static function setPrivatePropertyValue(string $className = null, $object, string $propertyName, $propertyValue)
     {
-        $className = $className ?: \get_class($object);
-        $property = new \ReflectionProperty($className, $propertyName);
+        $className = $className ?: get_class($object);
+        $property = new ReflectionProperty($className, $propertyName);
         if (!$property->isPublic()) {
             $property->setAccessible(\true);
         }

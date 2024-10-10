@@ -11,7 +11,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use Throwable;
-class UnitNotConfiguredException extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnitException
+class UnitNotConfiguredException extends UnitException
 {
     /**
      * The unit.
@@ -26,7 +26,7 @@ class UnitNotConfiguredException extends \WPDesk\FlexibleSubscriptions\Vendor\Ca
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($unit, $code = 0, \Throwable $previous = null)
+    public function __construct($unit, $code = 0, Throwable $previous = null)
     {
         $this->unit = $unit;
         parent::__construct("Unit {$unit} have no configuration to get total from other units.", $code, $previous);
@@ -36,7 +36,7 @@ class UnitNotConfiguredException extends \WPDesk\FlexibleSubscriptions\Vendor\Ca
      *
      * @return string
      */
-    public function getUnit() : string
+    public function getUnit(): string
     {
         return $this->unit;
     }

@@ -16,7 +16,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class ArrayLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\LoaderInterface
+class ArrayLoader implements LoaderInterface
 {
     /**
      * {@inheritdoc}
@@ -24,7 +24,7 @@ class ArrayLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compon
     public function load($resource, string $locale, string $domain = 'messages')
     {
         $resource = $this->flatten($resource);
-        $catalogue = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue($locale);
+        $catalogue = new MessageCatalogue($locale);
         $catalogue->add($resource, $domain);
         return $catalogue;
     }
@@ -36,7 +36,7 @@ class ArrayLoader implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compon
      * Becomes:
      *   'key.key2.key3' => 'value'
      */
-    private function flatten(array $messages) : array
+    private function flatten(array $messages): array
     {
         $result = [];
         foreach ($messages as $key => $value) {

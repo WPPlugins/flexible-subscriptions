@@ -21,12 +21,12 @@ class SerializableClosure
      * @param  \Closure  $closure
      * @return void
      */
-    public function __construct(\Closure $closure)
+    public function __construct(Closure $closure)
     {
         if (\PHP_VERSION_ID < 70400) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException();
+            throw new PhpVersionNotSupportedException();
         }
-        $this->serializable = \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Signed::$signer ? new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Signed($closure) : new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Native($closure);
+        $this->serializable = Serializers\Signed::$signer ? new Serializers\Signed($closure) : new Serializers\Native($closure);
     }
     /**
      * Resolve the closure with the given arguments.
@@ -36,9 +36,9 @@ class SerializableClosure
     public function __invoke()
     {
         if (\PHP_VERSION_ID < 70400) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException();
+            throw new PhpVersionNotSupportedException();
         }
-        return \call_user_func_array($this->serializable, \func_get_args());
+        return call_user_func_array($this->serializable, func_get_args());
     }
     /**
      * Gets the closure.
@@ -48,7 +48,7 @@ class SerializableClosure
     public function getClosure()
     {
         if (\PHP_VERSION_ID < 70400) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException();
+            throw new PhpVersionNotSupportedException();
         }
         return $this->serializable->getClosure();
     }
@@ -58,9 +58,9 @@ class SerializableClosure
      * @param  Closure  $closure
      * @return \Laravel\SerializableClosure\UnsignedSerializableClosure
      */
-    public static function unsigned(\Closure $closure)
+    public static function unsigned(Closure $closure)
     {
-        return new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\UnsignedSerializableClosure($closure);
+        return new UnsignedSerializableClosure($closure);
     }
     /**
      * Sets the serializable closure secret key.
@@ -70,7 +70,7 @@ class SerializableClosure
      */
     public static function setSecretKey($secret)
     {
-        \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Signed::$signer = $secret ? new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Signers\Hmac($secret) : null;
+        Serializers\Signed::$signer = $secret ? new Hmac($secret) : null;
     }
     /**
      * Sets the serializable closure secret key.
@@ -80,7 +80,7 @@ class SerializableClosure
      */
     public static function transformUseVariablesUsing($transformer)
     {
-        \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Native::$transformUseVariables = $transformer;
+        Serializers\Native::$transformUseVariables = $transformer;
     }
     /**
      * Sets the serializable closure secret key.
@@ -90,7 +90,7 @@ class SerializableClosure
      */
     public static function resolveUseVariablesUsing($resolver)
     {
-        \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Native::$resolveUseVariables = $resolver;
+        Serializers\Native::$resolveUseVariables = $resolver;
     }
     /**
      * Get the serializable representation of the closure.
@@ -111,8 +111,8 @@ class SerializableClosure
      */
     public function __unserialize($data)
     {
-        if (\WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Signed::$signer && !$data['serializable'] instanceof \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Serializers\Signed) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions\InvalidSignatureException();
+        if (Signed::$signer && !$data['serializable'] instanceof Signed) {
+            throw new InvalidSignatureException();
         }
         $this->serializable = $data['serializable'];
     }

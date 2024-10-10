@@ -3,7 +3,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Sanitizer;
 
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Sanitizer;
-class CallableSanitizer implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Sanitizer
+class CallableSanitizer implements Sanitizer
 {
     /** @var callable */
     private $callable;
@@ -11,8 +11,8 @@ class CallableSanitizer implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\F
     {
         $this->callable = $callable;
     }
-    public function sanitize($value) : string
+    public function sanitize($value): string
     {
-        return \call_user_func($this->callable, $value);
+        return call_user_func($this->callable, $value);
     }
 }

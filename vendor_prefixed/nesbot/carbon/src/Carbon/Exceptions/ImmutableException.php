@@ -12,7 +12,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use RuntimeException as BaseRuntimeException;
 use Throwable;
-class ImmutableException extends \RuntimeException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\RuntimeException
+class ImmutableException extends BaseRuntimeException implements RuntimeException
 {
     /**
      * The value.
@@ -27,7 +27,7 @@ class ImmutableException extends \RuntimeException implements \WPDesk\FlexibleSu
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($value, $code = 0, \Throwable $previous = null)
+    public function __construct($value, $code = 0, Throwable $previous = null)
     {
         $this->value = $value;
         parent::__construct("{$value} is immutable.", $code, $previous);
@@ -37,7 +37,7 @@ class ImmutableException extends \RuntimeException implements \WPDesk\FlexibleSu
      *
      * @return string
      */
-    public function getValue() : string
+    public function getValue(): string
     {
         return $this->value;
     }

@@ -50,7 +50,7 @@ trait Converter
         if (!$function) {
             return $this->rawFormat($format);
         }
-        if (\is_string($function) && \method_exists($this, $function)) {
+        if (\is_string($function) && method_exists($this, $function)) {
             $function = [$this, $function];
         }
         return $function(...\func_get_args());
@@ -79,7 +79,7 @@ trait Converter
     public function __toString()
     {
         $format = $this->localToStringFormat ?? static::$toStringFormat;
-        return $format instanceof \Closure ? $format($this) : $this->rawFormat($format ?: (\defined('static::DEFAULT_TO_STRING_FORMAT') ? static::DEFAULT_TO_STRING_FORMAT : \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DEFAULT_TO_STRING_FORMAT));
+        return $format instanceof Closure ? $format($this) : $this->rawFormat($format ?: (\defined('WPDesk\FlexibleSubscriptions\Vendor\static::DEFAULT_TO_STRING_FORMAT') ? static::DEFAULT_TO_STRING_FORMAT : CarbonInterface::DEFAULT_TO_STRING_FORMAT));
     }
     /**
      * Format the instance as date
@@ -119,7 +119,7 @@ trait Converter
      *
      * @return string
      */
-    public function toFormattedDayDateString() : string
+    public function toFormattedDayDateString(): string
     {
         return $this->rawFormat('D, M j, Y');
     }
@@ -176,7 +176,7 @@ trait Converter
             case 'microsecond':
                 return 'H:i:s.u';
         }
-        throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnitException('Precision unit expected among: minute, second, millisecond and microsecond.');
+        throw new UnitException('Precision unit expected among: minute, second, millisecond and microsecond.');
     }
     /**
      * Format the instance as date and time T-separated with no timezone
@@ -194,7 +194,7 @@ trait Converter
      */
     public function toDateTimeLocalString($unitPrecision = 'second')
     {
-        return $this->rawFormat('Y-m-d\\T' . static::getTimeFormatByPrecision($unitPrecision));
+        return $this->rawFormat('Y-m-d\T' . static::getTimeFormatByPrecision($unitPrecision));
     }
     /**
      * Format the instance with day, date and time
@@ -222,7 +222,7 @@ trait Converter
      */
     public function toAtomString()
     {
-        return $this->rawFormat(\DateTime::ATOM);
+        return $this->rawFormat(DateTime::ATOM);
     }
     /**
      * Format the instance as COOKIE
@@ -236,7 +236,7 @@ trait Converter
      */
     public function toCookieString()
     {
-        return $this->rawFormat(\DateTime::COOKIE);
+        return $this->rawFormat(DateTime::COOKIE);
     }
     /**
      * Format the instance as ISO8601
@@ -264,7 +264,7 @@ trait Converter
      */
     public function toRfc822String()
     {
-        return $this->rawFormat(\DateTime::RFC822);
+        return $this->rawFormat(DateTime::RFC822);
     }
     /**
      * Convert the instance to UTC and return as Zulu ISO8601
@@ -280,7 +280,7 @@ trait Converter
      */
     public function toIso8601ZuluString($unitPrecision = 'second')
     {
-        return $this->avoidMutation()->utc()->rawFormat('Y-m-d\\T' . static::getTimeFormatByPrecision($unitPrecision) . '\\Z');
+        return $this->avoidMutation()->utc()->rawFormat('Y-m-d\T' . static::getTimeFormatByPrecision($unitPrecision) . '\Z');
     }
     /**
      * Format the instance as RFC850
@@ -294,7 +294,7 @@ trait Converter
      */
     public function toRfc850String()
     {
-        return $this->rawFormat(\DateTime::RFC850);
+        return $this->rawFormat(DateTime::RFC850);
     }
     /**
      * Format the instance as RFC1036
@@ -308,7 +308,7 @@ trait Converter
      */
     public function toRfc1036String()
     {
-        return $this->rawFormat(\DateTime::RFC1036);
+        return $this->rawFormat(DateTime::RFC1036);
     }
     /**
      * Format the instance as RFC1123
@@ -322,7 +322,7 @@ trait Converter
      */
     public function toRfc1123String()
     {
-        return $this->rawFormat(\DateTime::RFC1123);
+        return $this->rawFormat(DateTime::RFC1123);
     }
     /**
      * Format the instance as RFC2822
@@ -336,7 +336,7 @@ trait Converter
      */
     public function toRfc2822String()
     {
-        return $this->rawFormat(\DateTime::RFC2822);
+        return $this->rawFormat(DateTime::RFC2822);
     }
     /**
      * Format the instance as RFC3339
@@ -353,9 +353,9 @@ trait Converter
      */
     public function toRfc3339String($extended = \false)
     {
-        $format = \DateTime::RFC3339;
+        $format = DateTime::RFC3339;
         if ($extended) {
-            $format = \DateTime::RFC3339_EXTENDED;
+            $format = DateTime::RFC3339_EXTENDED;
         }
         return $this->rawFormat($format);
     }
@@ -371,7 +371,7 @@ trait Converter
      */
     public function toRssString()
     {
-        return $this->rawFormat(\DateTime::RSS);
+        return $this->rawFormat(DateTime::RSS);
     }
     /**
      * Format the instance as W3C
@@ -385,7 +385,7 @@ trait Converter
      */
     public function toW3cString()
     {
-        return $this->rawFormat(\DateTime::W3C);
+        return $this->rawFormat(DateTime::W3C);
     }
     /**
      * Format the instance as RFC7231
@@ -399,7 +399,7 @@ trait Converter
      */
     public function toRfc7231String()
     {
-        return $this->avoidMutation()->setTimezone('GMT')->rawFormat(\defined('static::RFC7231_FORMAT') ? static::RFC7231_FORMAT : \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::RFC7231_FORMAT);
+        return $this->avoidMutation()->setTimezone('GMT')->rawFormat(\defined('WPDesk\FlexibleSubscriptions\Vendor\static::RFC7231_FORMAT') ? static::RFC7231_FORMAT : CarbonInterface::RFC7231_FORMAT);
     }
     /**
      * Get default array representation.
@@ -413,7 +413,7 @@ trait Converter
      */
     public function toArray()
     {
-        return ['year' => $this->year, 'month' => $this->month, 'day' => $this->day, 'dayOfWeek' => $this->dayOfWeek, 'dayOfYear' => $this->dayOfYear, 'hour' => $this->hour, 'minute' => $this->minute, 'second' => $this->second, 'micro' => $this->micro, 'timestamp' => $this->timestamp, 'formatted' => $this->rawFormat(\defined('static::DEFAULT_TO_STRING_FORMAT') ? static::DEFAULT_TO_STRING_FORMAT : \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DEFAULT_TO_STRING_FORMAT), 'timezone' => $this->timezone];
+        return ['year' => $this->year, 'month' => $this->month, 'day' => $this->day, 'dayOfWeek' => $this->dayOfWeek, 'dayOfYear' => $this->dayOfYear, 'hour' => $this->hour, 'minute' => $this->minute, 'second' => $this->second, 'micro' => $this->micro, 'timestamp' => $this->timestamp, 'formatted' => $this->rawFormat(\defined('WPDesk\FlexibleSubscriptions\Vendor\static::DEFAULT_TO_STRING_FORMAT') ? static::DEFAULT_TO_STRING_FORMAT : CarbonInterface::DEFAULT_TO_STRING_FORMAT), 'timezone' => $this->timezone];
     }
     /**
      * Get default object representation.
@@ -493,7 +493,7 @@ trait Converter
      */
     public function toDateTime()
     {
-        return new \DateTime($this->rawFormat('Y-m-d H:i:s.u'), $this->getTimezone());
+        return new DateTime($this->rawFormat('Y-m-d H:i:s.u'), $this->getTimezone());
     }
     /**
      * Return native toDateTimeImmutable PHP object matching the current instance.
@@ -507,7 +507,7 @@ trait Converter
      */
     public function toDateTimeImmutable()
     {
-        return new \DateTimeImmutable($this->rawFormat('Y-m-d H:i:s.u'), $this->getTimezone());
+        return new DateTimeImmutable($this->rawFormat('Y-m-d H:i:s.u'), $this->getTimezone());
     }
     /**
      * @alias toDateTime
@@ -537,13 +537,13 @@ trait Converter
     public function toPeriod($end = null, $interval = null, $unit = null)
     {
         if ($unit) {
-            $interval = \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval::make("{$interval} " . static::pluralUnit($unit));
+            $interval = CarbonInterval::make("{$interval} " . static::pluralUnit($unit));
         }
-        $period = ($this->isMutable() ? new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriod() : new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriodImmutable())->setDateClass(static::class)->setStartDate($this);
+        $period = ($this->isMutable() ? new CarbonPeriod() : new CarbonPeriodImmutable())->setDateClass(static::class)->setStartDate($this);
         if ($interval) {
             $period = $period->setDateInterval($interval);
         }
-        if (\is_int($end) || \is_string($end) && \ctype_digit($end)) {
+        if (\is_int($end) || \is_string($end) && ctype_digit($end)) {
             $period = $period->setRecurrences($end);
         } elseif ($end) {
             $period = $period->setEndDate($end);

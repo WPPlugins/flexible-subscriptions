@@ -16,16 +16,16 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Stealth35
  */
-class IniFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Dumper\FileDumper
+class IniFileDumper extends FileDumper
 {
     /**
      * {@inheritdoc}
      */
-    public function formatCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $messages, string $domain, array $options = [])
+    public function formatCatalogue(MessageCatalogue $messages, string $domain, array $options = [])
     {
         $output = '';
         foreach ($messages->all($domain) as $source => $target) {
-            $escapeTarget = \str_replace('"', '\\"', $target);
+            $escapeTarget = str_replace('"', '\"', $target);
             $output .= $source . '="' . $escapeTarget . "\"\n";
         }
         return $output;

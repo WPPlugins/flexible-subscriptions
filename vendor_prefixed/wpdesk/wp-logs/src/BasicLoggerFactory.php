@@ -10,7 +10,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry;
  *
  * @package WPDesk\Logger
  */
-class BasicLoggerFactory implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Logger\LoggerFactory
+class BasicLoggerFactory implements LoggerFactory
 {
     /** @var string Last created logger name/channel */
     private static $lastLoggerChannel;
@@ -24,12 +24,12 @@ class BasicLoggerFactory implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\
      */
     public function createLogger($name, $handlers = array(), array $processors = array())
     {
-        if (\WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::hasLogger($name)) {
-            return \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::getInstance($name);
+        if (Registry::hasLogger($name)) {
+            return Registry::getInstance($name);
         }
         self::$lastLoggerChannel = $name;
-        $logger = new \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Logger($name, $handlers, $processors);
-        \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::addLogger($logger);
+        $logger = new Logger($name, $handlers, $processors);
+        Registry::addLogger($logger);
         return $logger;
     }
     /**
@@ -44,6 +44,6 @@ class BasicLoggerFactory implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\
         if ($name === null) {
             $name = self::$lastLoggerChannel;
         }
-        return \WPDesk\FlexibleSubscriptions\Vendor\Monolog\Registry::getInstance($name);
+        return Registry::getInstance($name);
     }
 }

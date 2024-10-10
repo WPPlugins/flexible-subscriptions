@@ -9,7 +9,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\DI\Definition;
  * @since  5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class InstanceDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition
+class InstanceDefinition implements Definition
 {
     /**
      * Instance on which to inject dependencies.
@@ -24,12 +24,12 @@ class InstanceDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defi
     /**
      * @param object $instance
      */
-    public function __construct($instance, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $objectDefinition)
+    public function __construct($instance, ObjectDefinition $objectDefinition)
     {
         $this->instance = $instance;
         $this->objectDefinition = $objectDefinition;
     }
-    public function getName() : string
+    public function getName(): string
     {
         // Name are superfluous for instance definitions
         return '';
@@ -45,7 +45,7 @@ class InstanceDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defi
     {
         return $this->instance;
     }
-    public function getObjectDefinition() : \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition
+    public function getObjectDefinition(): ObjectDefinition
     {
         return $this->objectDefinition;
     }

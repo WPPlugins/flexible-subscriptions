@@ -12,7 +12,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use InvalidArgumentException as BaseInvalidArgumentException;
 use Throwable;
-class NotLocaleAwareException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidArgumentException
+class NotLocaleAwareException extends BaseInvalidArgumentException implements InvalidArgumentException
 {
     /**
      * Constructor.
@@ -21,7 +21,7 @@ class NotLocaleAwareException extends \InvalidArgumentException implements \WPDe
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($object, $code = 0, \Throwable $previous = null)
+    public function __construct($object, $code = 0, Throwable $previous = null)
     {
         $dump = \is_object($object) ? \get_class($object) : \gettype($object);
         parent::__construct("{$dump} does neither implements Symfony\\Contracts\\Translation\\LocaleAwareInterface nor getLocale() method.", $code, $previous);

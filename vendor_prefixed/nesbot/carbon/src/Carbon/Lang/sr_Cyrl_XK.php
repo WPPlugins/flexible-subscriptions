@@ -12,9 +12,9 @@ namespace WPDesk\FlexibleSubscriptions\Vendor;
  */
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\PluralizationRules;
 // @codeCoverageIgnoreStart
-if (\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\PluralizationRules::class)) {
-    \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\PluralizationRules::set(static function ($number) {
-        return \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\PluralizationRules::get($number, 'sr');
+if (\class_exists(PluralizationRules::class)) {
+    PluralizationRules::set(static function ($number) {
+        return PluralizationRules::get($number, 'sr');
     }, 'sr_Cyrl_XK');
 }
 // @codeCoverageIgnoreEnd

@@ -6,7 +6,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval;
 /**
  * Interval consiting only of one unit and length, like 3 days, or 1 week.
  */
-class SingleUnitSpec implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\IntervalSpec
+class SingleUnitSpec implements IntervalSpec
 {
     /** @var int<0, max> */
     private int $length;
@@ -18,9 +18,9 @@ class SingleUnitSpec implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Inte
     public function __construct(int $length, string $unit)
     {
         $this->length = $length;
-        $this->unit = \strtoupper($unit);
+        $this->unit = strtoupper($unit);
     }
-    public function __toString() : string
+    public function __toString(): string
     {
         return "P{$this->length}{$this->unit}";
     }

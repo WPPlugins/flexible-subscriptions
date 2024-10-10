@@ -21,10 +21,10 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\VarDumper\Cloner\Data;
  *
  * @final
  */
-class TranslationDataCollector extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\HttpKernel\DataCollector\DataCollector implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\HttpKernel\DataCollector\LateDataCollectorInterface
+class TranslationDataCollector extends DataCollector implements LateDataCollectorInterface
 {
     private $translator;
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\DataCollectorTranslator $translator)
+    public function __construct(DataCollectorTranslator $translator)
     {
         $this->translator = $translator;
     }
@@ -41,7 +41,7 @@ class TranslationDataCollector extends \WPDesk\FlexibleSubscriptions\Vendor\Symf
     /**
      * {@inheritdoc}
      */
-    public function collect(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\HttpFoundation\Request $request, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\HttpFoundation\Response $response, ?\Throwable $exception = null)
+    public function collect(Request $request, Response $response, ?\Throwable $exception = null)
     {
         $this->data['locale'] = $this->translator->getLocale();
         $this->data['fallback_locales'] = $this->translator->getFallbackLocales();
@@ -60,17 +60,17 @@ class TranslationDataCollector extends \WPDesk\FlexibleSubscriptions\Vendor\Symf
     {
         return $this->data['messages'] ?? [];
     }
-    public function getCountMissings() : int
+    public function getCountMissings(): int
     {
-        return $this->data[\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\DataCollectorTranslator::MESSAGE_MISSING] ?? 0;
+        return $this->data[DataCollectorTranslator::MESSAGE_MISSING] ?? 0;
     }
-    public function getCountFallbacks() : int
+    public function getCountFallbacks(): int
     {
-        return $this->data[\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\DataCollectorTranslator::MESSAGE_EQUALS_FALLBACK] ?? 0;
+        return $this->data[DataCollectorTranslator::MESSAGE_EQUALS_FALLBACK] ?? 0;
     }
-    public function getCountDefines() : int
+    public function getCountDefines(): int
     {
-        return $this->data[\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\DataCollectorTranslator::MESSAGE_DEFINED] ?? 0;
+        return $this->data[DataCollectorTranslator::MESSAGE_DEFINED] ?? 0;
     }
     public function getLocale()
     {
@@ -86,7 +86,7 @@ class TranslationDataCollector extends \WPDesk\FlexibleSubscriptions\Vendor\Symf
     /**
      * {@inheritdoc}
      */
-    public function getName() : string
+    public function getName(): string
     {
         return 'translation';
     }
@@ -112,7 +112,7 @@ class TranslationDataCollector extends \WPDesk\FlexibleSubscriptions\Vendor\Symf
     }
     private function computeCount(array $messages)
     {
-        $count = [\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\DataCollectorTranslator::MESSAGE_DEFINED => 0, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\DataCollectorTranslator::MESSAGE_MISSING => 0, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\DataCollectorTranslator::MESSAGE_EQUALS_FALLBACK => 0];
+        $count = [DataCollectorTranslator::MESSAGE_DEFINED => 0, DataCollectorTranslator::MESSAGE_MISSING => 0, DataCollectorTranslator::MESSAGE_EQUALS_FALLBACK => 0];
         foreach ($messages as $message) {
             ++$count[$message['state']];
         }
@@ -120,13 +120,13 @@ class TranslationDataCollector extends \WPDesk\FlexibleSubscriptions\Vendor\Symf
     }
     private function sanitizeString(string $string, int $length = 80)
     {
-        $string = \trim(\preg_replace('/\\s+/', ' ', $string));
-        if (\false !== ($encoding = \mb_detect_encoding($string, null, \true))) {
-            if (\mb_strlen($string, $encoding) > $length) {
-                return \mb_substr($string, 0, $length - 3, $encoding) . '...';
+        $string = trim(preg_replace('/\s+/', ' ', $string));
+        if (\false !== $encoding = mb_detect_encoding($string, null, \true)) {
+            if (mb_strlen($string, $encoding) > $length) {
+                return mb_substr($string, 0, $length - 3, $encoding) . '...';
             }
         } elseif (\strlen($string) > $length) {
-            return \substr($string, 0, $length - 3) . '...';
+            return substr($string, 0, $length - 3) . '...';
         }
         return $string;
     }

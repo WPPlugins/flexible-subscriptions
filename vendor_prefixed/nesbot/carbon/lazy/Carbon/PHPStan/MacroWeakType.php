@@ -11,8 +11,8 @@ declare (strict_types=1);
  */
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan;
 
-if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan\LazyMacro::class, \false)) {
-    abstract class LazyMacro extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan\AbstractReflectionMacro
+if (!class_exists(LazyMacro::class, \false)) {
+    abstract class LazyMacro extends AbstractReflectionMacro
     {
         /**
          * {@inheritdoc}
@@ -22,7 +22,7 @@ if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan\LazyMacro
         public function getFileName()
         {
             $file = $this->reflectionFunction->getFileName();
-            return (($file ? \realpath($file) : null) ?: $file) ?: null;
+            return (($file ? realpath($file) : null) ?: $file) ?: null;
         }
         /**
          * {@inheritdoc}

@@ -18,5 +18,5 @@ interface Autowiring
      * @throws InvalidDefinition An invalid definition was found.
      * @return ObjectDefinition|null
      */
-    public function autowire(string $name, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition = null);
+    public function autowire(string $name, ObjectDefinition $definition = null);
 }

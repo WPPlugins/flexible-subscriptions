@@ -12,7 +12,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use InvalidArgumentException as BaseInvalidArgumentException;
 use Throwable;
-class UnknownSetterException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\BadMethodCallException
+class UnknownSetterException extends BaseInvalidArgumentException implements BadMethodCallException
 {
     /**
      * The setter.
@@ -27,7 +27,7 @@ class UnknownSetterException extends \InvalidArgumentException implements \WPDes
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($setter, $code = 0, \Throwable $previous = null)
+    public function __construct($setter, $code = 0, Throwable $previous = null)
     {
         $this->setter = $setter;
         parent::__construct("Unknown setter '{$setter}'", $code, $previous);
@@ -37,7 +37,7 @@ class UnknownSetterException extends \InvalidArgumentException implements \WPDes
      *
      * @return string
      */
-    public function getSetter() : string
+    public function getSetter(): string
     {
         return $this->setter;
     }

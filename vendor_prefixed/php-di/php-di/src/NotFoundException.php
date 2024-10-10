@@ -7,6 +7,6 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\NotFoundExceptionInterface
 /**
  * Exception thrown when a class or a value is not found in the container.
  */
-class NotFoundException extends \Exception implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\NotFoundExceptionInterface
+class NotFoundException extends \Exception implements NotFoundExceptionInterface
 {
 }

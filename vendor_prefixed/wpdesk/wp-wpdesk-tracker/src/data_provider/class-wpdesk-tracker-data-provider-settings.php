@@ -14,7 +14,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor;
 if (!\defined('ABSPATH')) {
     exit;
 }
-if (!\class_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Tracker_Data_Provider_Settings')) {
+if (!\class_exists('WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Tracker_Data_Provider_Settings')) {
     /**
      * Class WPDesk_Tracker_Data_Provider_Settings
      */

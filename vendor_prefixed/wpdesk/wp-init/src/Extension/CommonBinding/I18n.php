@@ -1,0 +1,26 @@
+<?php
+
+namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Extension\CommonBinding;
+
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Hookable;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Plugin\Plugin;
+class I18n implements Hookable
+{
+    private Plugin $plugin;
+    public function __construct(Plugin $plugin)
+    {
+        $this->plugin = $plugin;
+    }
+    public function hooks(): void
+    {
+        if (did_action('plugins_loaded')) {
+            $this->__invoke();
+        } else {
+            add_action('plugins_loaded', $this);
+        }
+    }
+    public function __invoke(): void
+    {
+        \load_plugin_textdomain($this->plugin->get_slug(), \false, $this->plugin->header()->get('DomainPath'));
+    }
+}

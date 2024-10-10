@@ -27,7 +27,7 @@ use ReflectionParameter;
 use ReflectionType;
 use stdClass;
 use Throwable;
-abstract class AbstractMacro implements \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\Reflection\Php\BuiltinMethodReflection
+abstract class AbstractMacro implements BuiltinMethodReflection
 {
     /**
      * The reflection function/method.
@@ -70,12 +70,12 @@ abstract class AbstractMacro implements \WPDesk\FlexibleSubscriptions\Vendor\PHP
     {
         $this->className = $className;
         $this->methodName = $methodName;
-        $rawReflectionFunction = \is_array($macro) ? new \ReflectionMethod($macro[0], $macro[1]) : new \ReflectionFunction($macro);
+        $rawReflectionFunction = \is_array($macro) ? new ReflectionMethod($macro[0], $macro[1]) : new ReflectionFunction($macro);
         $this->reflectionFunction = self::hasModernParser() ? $this->getReflectionFunction($macro) : $rawReflectionFunction;
         // @codeCoverageIgnore
-        $this->parameters = \array_map(function ($parameter) {
-            if ($parameter instanceof \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\ReflectionParameter) {
-                return new \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\Adapter\ReflectionParameter($parameter);
+        $this->parameters = array_map(function ($parameter) {
+            if ($parameter instanceof BetterReflectionParameter) {
+                return new AdapterReflectionParameter($parameter);
             }
             return $parameter;
             // @codeCoverageIgnore
@@ -83,9 +83,9 @@ abstract class AbstractMacro implements \WPDesk\FlexibleSubscriptions\Vendor\PHP
         if ($rawReflectionFunction->isClosure()) {
             try {
                 $closure = $rawReflectionFunction->getClosure();
-                $boundClosure = \Closure::bind($closure, new \stdClass());
-                $this->static = !$boundClosure || (new \ReflectionFunction($boundClosure))->getClosureThis() === null;
-            } catch (\Throwable $e) {
+                $boundClosure = Closure::bind($closure, new stdClass());
+                $this->static = !$boundClosure || (new ReflectionFunction($boundClosure))->getClosureThis() === null;
+            } catch (Throwable $e) {
                 $this->static = \true;
             }
         }
@@ -95,96 +95,96 @@ abstract class AbstractMacro implements \WPDesk\FlexibleSubscriptions\Vendor\PHP
         if (\is_array($spec) && \count($spec) === 2 && \is_string($spec[1])) {
             \assert($spec[1] !== '');
             if (\is_object($spec[0])) {
-                return \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\ReflectionClass::createFromInstance($spec[0])->getMethod($spec[1]);
+                return BetterReflectionClass::createFromInstance($spec[0])->getMethod($spec[1]);
             }
-            return \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\ReflectionClass::createFromName($spec[0])->getMethod($spec[1]);
+            return BetterReflectionClass::createFromName($spec[0])->getMethod($spec[1]);
         }
         if (\is_string($spec)) {
-            return \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\ReflectionFunction::createFromName($spec);
+            return BetterReflectionFunction::createFromName($spec);
         }
-        if ($spec instanceof \Closure) {
-            return \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\ReflectionFunction::createFromClosure($spec);
+        if ($spec instanceof Closure) {
+            return BetterReflectionFunction::createFromClosure($spec);
         }
-        throw new \InvalidArgumentException('Could not create reflection from the spec given');
+        throw new InvalidArgumentException('Could not create reflection from the spec given');
         // @codeCoverageIgnore
     }
     /**
      * {@inheritdoc}
      */
-    public function getDeclaringClass() : \ReflectionClass
+    public function getDeclaringClass(): ReflectionClass
     {
-        return new \ReflectionClass($this->className);
+        return new ReflectionClass($this->className);
     }
     /**
      * {@inheritdoc}
      */
-    public function isPrivate() : bool
+    public function isPrivate(): bool
     {
         return \false;
     }
     /**
      * {@inheritdoc}
      */
-    public function isPublic() : bool
+    public function isPublic(): bool
     {
         return \true;
     }
     /**
      * {@inheritdoc}
      */
-    public function isFinal() : bool
+    public function isFinal(): bool
     {
         return \false;
     }
     /**
      * {@inheritdoc}
      */
-    public function isInternal() : bool
+    public function isInternal(): bool
     {
         return \false;
     }
     /**
      * {@inheritdoc}
      */
-    public function isAbstract() : bool
+    public function isAbstract(): bool
     {
         return \false;
     }
     /**
      * {@inheritdoc}
      */
-    public function isStatic() : bool
+    public function isStatic(): bool
     {
         return $this->static;
     }
     /**
      * {@inheritdoc}
      */
-    public function getDocComment() : ?string
+    public function getDocComment(): ?string
     {
         return $this->reflectionFunction->getDocComment() ?: null;
     }
     /**
      * {@inheritdoc}
      */
-    public function getName() : string
+    public function getName(): string
     {
         return $this->methodName;
     }
     /**
      * {@inheritdoc}
      */
-    public function getParameters() : array
+    public function getParameters(): array
     {
         return $this->parameters;
     }
     /**
      * {@inheritdoc}
      */
-    public function getReturnType() : ?\ReflectionType
+    public function getReturnType(): ?ReflectionType
     {
         $type = $this->reflectionFunction->getReturnType();
-        if ($type instanceof \ReflectionType) {
+        if ($type instanceof ReflectionType) {
             return $type;
             // @codeCoverageIgnore
         }
@@ -193,45 +193,45 @@ abstract class AbstractMacro implements \WPDesk\FlexibleSubscriptions\Vendor\PHP
     /**
      * {@inheritdoc}
      */
-    public function isDeprecated() : \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\TrinaryLogic
+    public function isDeprecated(): TrinaryLogic
     {
-        return \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\TrinaryLogic::createFromBoolean($this->reflectionFunction->isDeprecated() || \preg_match('/@deprecated/i', $this->getDocComment() ?: ''));
+        return TrinaryLogic::createFromBoolean($this->reflectionFunction->isDeprecated() || preg_match('/@deprecated/i', $this->getDocComment() ?: ''));
     }
     /**
      * {@inheritdoc}
      */
-    public function isVariadic() : bool
+    public function isVariadic(): bool
     {
         return $this->reflectionFunction->isVariadic();
     }
     /**
      * {@inheritdoc}
      */
-    public function getPrototype() : \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\Reflection\Php\BuiltinMethodReflection
+    public function getPrototype(): BuiltinMethodReflection
     {
         return $this;
     }
-    public function getTentativeReturnType() : ?\ReflectionType
+    public function getTentativeReturnType(): ?ReflectionType
     {
         return null;
     }
-    public function returnsByReference() : \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\TrinaryLogic
+    public function returnsByReference(): TrinaryLogic
     {
-        return \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\TrinaryLogic::createNo();
+        return TrinaryLogic::createNo();
     }
     private static function adaptType($type)
     {
-        $method = \method_exists(\WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\Adapter\ReflectionType::class, 'fromTypeOrNull') ? 'fromTypeOrNull' : 'fromReturnTypeOrNull';
+        $method = method_exists(AdapterReflectionType::class, 'fromTypeOrNull') ? 'fromTypeOrNull' : 'fromReturnTypeOrNull';
         // @codeCoverageIgnore
-        return \WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\Adapter\ReflectionType::$method($type);
+        return AdapterReflectionType::$method($type);
     }
-    private static function hasModernParser() : bool
+    private static function hasModernParser(): bool
     {
         static $modernParser = null;
         if ($modernParser !== null) {
             return $modernParser;
         }
-        $modernParser = \method_exists(\WPDesk\FlexibleSubscriptions\Vendor\PHPStan\BetterReflection\Reflection\Adapter\ReflectionType::class, 'fromTypeOrNull');
+        $modernParser = method_exists(AdapterReflectionType::class, 'fromTypeOrNull');
         return $modernParser;
     }
 }

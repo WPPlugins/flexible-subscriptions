@@ -12,7 +12,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\NotFoundExceptionInterface
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class StringDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\SelfResolvingDefinition
+class StringDefinition implements Definition, SelfResolvingDefinition
 {
     /**
      * Entry name.
@@ -27,7 +27,7 @@ class StringDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
     {
         $this->expression = $expression;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -35,15 +35,15 @@ class StringDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
     {
         $this->name = $name;
     }
-    public function getExpression() : string
+    public function getExpression(): string
     {
         return $this->expression;
     }
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container) : string
+    public function resolve(ContainerInterface $container): string
     {
         return self::resolveExpression($this->name, $this->expression, $container);
     }
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container) : bool
+    public function isResolvable(ContainerInterface $container): bool
     {
         return \true;
     }
@@ -58,18 +58,18 @@ class StringDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
     /**
      * Resolve a string expression.
      */
-    public static function resolveExpression(string $entryName, string $expression, \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container) : string
+    public static function resolveExpression(string $entryName, string $expression, ContainerInterface $container): string
     {
-        $callback = function (array $matches) use($entryName, $container) {
+        $callback = function (array $matches) use ($entryName, $container) {
             try {
                 return $container->get($matches[1]);
-            } catch (\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\NotFoundExceptionInterface $e) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException(\sprintf("Error while parsing string expression for entry '%s': %s", $entryName, $e->getMessage()), 0, $e);
+            } catch (NotFoundExceptionInterface $e) {
+                throw new DependencyException(sprintf("Error while parsing string expression for entry '%s': %s", $entryName, $e->getMessage()), 0, $e);
             }
         };
-        $result = \preg_replace_callback('#\\{([^\\{\\}]+)\\}#', $callback, $expression);
+        $result = preg_replace_callback('#\{([^\{\}]+)\}#', $callback, $expression);
         if ($result === null) {
-            throw new \RuntimeException(\sprintf('An unknown error occurred while parsing the string definition: \'%s\'', $expression));
+            throw new \RuntimeException(sprintf('An unknown error occurred while parsing the string definition: \'%s\'', $expression));
         }
         return $result;
     }

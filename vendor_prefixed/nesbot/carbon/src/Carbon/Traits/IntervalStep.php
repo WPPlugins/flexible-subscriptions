@@ -29,7 +29,7 @@ trait IntervalStep
      *
      * @return Closure
      */
-    public function getStep() : ?\Closure
+    public function getStep(): ?Closure
     {
         return $this->step;
     }
@@ -40,7 +40,7 @@ trait IntervalStep
      *
      * @param Closure|null $step
      */
-    public function setStep(?\Closure $step) : void
+    public function setStep(?Closure $step): void
     {
         $this->step = $step;
     }
@@ -54,10 +54,10 @@ trait IntervalStep
      *
      * @return CarbonInterface
      */
-    public function convertDate(\DateTimeInterface $dateTime, bool $negated = \false) : \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface
+    public function convertDate(DateTimeInterface $dateTime, bool $negated = \false): CarbonInterface
     {
         /** @var CarbonInterface $carbonDate */
-        $carbonDate = $dateTime instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface ? $dateTime : $this->resolveCarbon($dateTime);
+        $carbonDate = $dateTime instanceof CarbonInterface ? $dateTime : $this->resolveCarbon($dateTime);
         if ($this->step) {
             return $carbonDate->setDateTimeFrom(($this->step)($carbonDate->avoidMutation(), $negated));
         }
@@ -73,11 +73,11 @@ trait IntervalStep
      *
      * @return Carbon|CarbonImmutable
      */
-    private function resolveCarbon(\DateTimeInterface $dateTime)
+    private function resolveCarbon(DateTimeInterface $dateTime)
     {
-        if ($dateTime instanceof \DateTimeImmutable) {
-            return \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonImmutable::instance($dateTime);
+        if ($dateTime instanceof DateTimeImmutable) {
+            return CarbonImmutable::instance($dateTime);
         }
-        return \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::instance($dateTime);
+        return Carbon::instance($dateTime);
     }
 }

@@ -17,30 +17,30 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Stealth35
  */
-class MoFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Dumper\FileDumper
+class MoFileDumper extends FileDumper
 {
     /**
      * {@inheritdoc}
      */
-    public function formatCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $messages, string $domain, array $options = [])
+    public function formatCatalogue(MessageCatalogue $messages, string $domain, array $options = [])
     {
         $sources = $targets = $sourceOffsets = $targetOffsets = '';
         $offsets = [];
         $size = 0;
         foreach ($messages->all($domain) as $source => $target) {
-            $offsets[] = \array_map('strlen', [$sources, $source, $targets, $target]);
+            $offsets[] = array_map('strlen', [$sources, $source, $targets, $target]);
             $sources .= "\x00" . $source;
             $targets .= "\x00" . $target;
             ++$size;
         }
-        $header = ['magicNumber' => \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\MoFileLoader::MO_LITTLE_ENDIAN_MAGIC, 'formatRevision' => 0, 'count' => $size, 'offsetId' => \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\MoFileLoader::MO_HEADER_SIZE, 'offsetTranslated' => \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\MoFileLoader::MO_HEADER_SIZE + 8 * $size, 'sizeHashes' => 0, 'offsetHashes' => \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\MoFileLoader::MO_HEADER_SIZE + 16 * $size];
+        $header = ['magicNumber' => MoFileLoader::MO_LITTLE_ENDIAN_MAGIC, 'formatRevision' => 0, 'count' => $size, 'offsetId' => MoFileLoader::MO_HEADER_SIZE, 'offsetTranslated' => MoFileLoader::MO_HEADER_SIZE + 8 * $size, 'sizeHashes' => 0, 'offsetHashes' => MoFileLoader::MO_HEADER_SIZE + 16 * $size];
         $sourcesSize = \strlen($sources);
         $sourcesStart = $header['offsetHashes'] + 1;
         foreach ($offsets as $offset) {
             $sourceOffsets .= $this->writeLong($offset[1]) . $this->writeLong($offset[0] + $sourcesStart);
             $targetOffsets .= $this->writeLong($offset[3]) . $this->writeLong($offset[2] + $sourcesStart + $sourcesSize);
         }
-        $output = \implode('', \array_map([$this, 'writeLong'], $header)) . $sourceOffsets . $targetOffsets . $sources . $targets;
+        $output = implode('', array_map([$this, 'writeLong'], $header)) . $sourceOffsets . $targetOffsets . $sources . $targets;
         return $output;
     }
     /**
@@ -50,8 +50,8 @@ class MoFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Componen
     {
         return 'mo';
     }
-    private function writeLong($str) : string
+    private function writeLong($str): string
     {
-        return \pack('V*', $str);
+        return pack('V*', $str);
     }
 }

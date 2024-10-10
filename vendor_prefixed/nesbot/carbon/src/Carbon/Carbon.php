@@ -505,7 +505,7 @@ use DateTimeZone;
  *
  * </autodoc>
  */
-class Carbon extends \DateTime implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface
+class Carbon extends DateTime implements CarbonInterface
 {
     use Date;
     /**

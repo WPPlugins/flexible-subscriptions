@@ -2,16 +2,16 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.1.3\n"
+"Project-Id-Version: Flexible Subscriptions 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-11T07:54:52+00:00\n"
+"POT-Creation-Date: 2024-10-10T13:06:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.10.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: flexible-subscriptions\n"
 
 #. Plugin Name of the plugin
@@ -195,18 +195,40 @@ msgstr ""
 msgid "Note that purchasing a subscription still requires an account."
 msgstr ""
 
-#: src/HookProvider/Admin/DisableSubscriptionCreation.php:24
+#: src/HookProvider/Admin/DisableSubscriptionCreation.php:17
 msgid "Sorry, at this stage it is impossible to create a subscription manually. Try to create a new subscription at checkout and modify it instead."
+msgstr ""
+
+#: src/HookProvider/Admin/PluginLinks.php:30
+msgid "Start here"
+msgstr ""
+
+#: src/HookProvider/Admin/PluginLinks.php:31
+#: src/HookProvider/Admin/SettingsPage.php:37
+#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:198
+msgid "Settings"
+msgstr ""
+
+#: src/HookProvider/Admin/PluginLinks.php:32
+msgid "https://wpde.sk/sub-docs"
+msgstr ""
+
+#: src/HookProvider/Admin/PluginLinks.php:32
+#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:194
+msgid "Docs"
+msgstr ""
+
+#: src/HookProvider/Admin/PluginLinks.php:33
+#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:191
+msgid "Support"
+msgstr ""
+
+#: src/HookProvider/Admin/PluginLinks.php:34
+msgid "Add-on"
 msgstr ""
 
 #: src/HookProvider/Admin/SettingsPage.php:36
 msgid "Flexible Subscriptions settings"
-msgstr ""
-
-#: src/HookProvider/Admin/SettingsPage.php:37
-#: src/Plugin.php:46
-#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:198
-msgid "Settings"
 msgstr ""
 
 #: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:53
@@ -214,7 +236,7 @@ msgctxt "subscription note after linking to a parent order"
 msgid "Subscription linked to parent order %s via admin."
 msgstr ""
 
-#: src/HookProvider/Admin/Subscription/PaymentRequestsMetaBox.php:42
+#: src/HookProvider/Admin/Subscription/PaymentRequestsMetaBox.php:41
 #: templates/myaccount/payment-requests.php:12
 msgid "Subscription history"
 msgstr ""
@@ -224,12 +246,12 @@ msgctxt "meta box title"
 msgid "Payment cycles"
 msgstr ""
 
-#: src/HookProvider/Admin/Subscription/SubscriptionDataMetaBox.php:42
+#: src/HookProvider/Admin/Subscription/SubscriptionDataMetaBox.php:43
 msgctxt "meta box title"
 msgid "Subscription data"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:61
+#: src/HookProvider/Admin/SubscriptionColumns.php:62
 #: templates/admin/subscription/metabox/related-orders.php:79
 #: templates/myaccount/my-subscriptions.php:26
 #: templates/myaccount/my-subscriptions.php:40
@@ -241,7 +263,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:62
+#: src/HookProvider/Admin/SubscriptionColumns.php:63
 #: src/HookProvider/Product/SubscriptionProductType.php:25
 #: src/HookProvider/SubscriptionOrderType.php:29
 #: templates/myaccount/my-subscriptions.php:25
@@ -249,77 +271,77 @@ msgstr ""
 msgid "Subscription"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:63
+#: src/HookProvider/Admin/SubscriptionColumns.php:64
 msgid "Items"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:64
+#: src/HookProvider/Admin/SubscriptionColumns.php:65
 msgid "Total"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:65
+#: src/HookProvider/Admin/SubscriptionColumns.php:66
 msgid "Start Date"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:66
+#: src/HookProvider/Admin/SubscriptionColumns.php:67
 msgid "Trial End"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:67
+#: src/HookProvider/Admin/SubscriptionColumns.php:68
 msgid "Next Payment"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:68
+#: src/HookProvider/Admin/SubscriptionColumns.php:69
 msgid "Last Transaction"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:69
+#: src/HookProvider/Admin/SubscriptionColumns.php:70
 msgid "End Date"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:70
+#: src/HookProvider/Admin/SubscriptionColumns.php:71
 msgctxt "number of payment requests linked to a subscription"
 msgid "Related orders"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:209
+#: src/HookProvider/Admin/SubscriptionColumns.php:216
 msgid "Reactivate"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:210
+#: src/HookProvider/Admin/SubscriptionColumns.php:217
 msgid "Suspend"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:211
+#: src/HookProvider/Admin/SubscriptionColumns.php:218
 #: templates/myaccount/payment-requests.php:97
 msgctxt "an action on a subscription"
 msgid "Cancel"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:212
-#: src/HookProvider/Admin/SubscriptionColumns.php:228
+#: src/HookProvider/Admin/SubscriptionColumns.php:219
+#: src/HookProvider/Admin/SubscriptionColumns.php:235
 msgid "Trash"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:213
-#: src/HookProvider/Admin/SubscriptionColumns.php:232
+#: src/HookProvider/Admin/SubscriptionColumns.php:220
+#: src/HookProvider/Admin/SubscriptionColumns.php:239
 msgid "Delete Permanently"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:228
+#: src/HookProvider/Admin/SubscriptionColumns.php:235
 msgid "Move this item to the Trash"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:232
+#: src/HookProvider/Admin/SubscriptionColumns.php:239
 msgid "Delete this item permanently"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:238
+#: src/HookProvider/Admin/SubscriptionColumns.php:245
 msgid "Cancel Now"
 msgstr ""
 
 #. translators: placeholder is the display name of a payment gateway a subscription was paid by.
-#: src/HookProvider/Admin/SubscriptionColumns.php:266
+#: src/HookProvider/Admin/SubscriptionColumns.php:281
 #: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:15
 msgid "Via %s"
 msgstr ""
@@ -399,8 +421,8 @@ msgstr ""
 msgid "If you like %1$s please leave us a %2$s rating. A huge thanks in advance!"
 msgstr ""
 
-#: src/HookProvider/Marketing/SupportPage.php:36
 #: src/HookProvider/Marketing/SupportPage.php:37
+#: src/HookProvider/Marketing/SupportPage.php:38
 msgid "Start Here"
 msgstr ""
 
@@ -465,11 +487,11 @@ msgstr ""
 msgid "This is where subscriptions are stored."
 msgstr ""
 
-#: src/HookProvider/WooCommerceSubscriptionsDetector.php:34
+#: src/HookProvider/WooCommerceSubscriptionsDetector.php:35
 msgid "We have detected that you currently use WooCommerce Subscriptions. Unfortunately, you cannot use Flexible Subscriptions along the other plugin. Flexible Subscriptions will not be active, until you deactivate WooCommerce Subscriptions."
 msgstr ""
 
-#: src/HookProvider/WooCommerceSubscriptionsDetector.php:42
+#: src/HookProvider/WooCommerceSubscriptionsDetector.php:43
 msgid "Deactivate WooCommerce Subscriptions"
 msgstr ""
 
@@ -556,28 +578,6 @@ msgid "%d year"
 msgid_plural "a %d-year"
 msgstr[0] ""
 msgstr[1] ""
-
-#: src/Plugin.php:45
-msgid "Start here"
-msgstr ""
-
-#: src/Plugin.php:47
-msgid "https://wpde.sk/sub-docs"
-msgstr ""
-
-#: src/Plugin.php:47
-#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:194
-msgid "Docs"
-msgstr ""
-
-#: src/Plugin.php:48
-#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:191
-msgid "Support"
-msgstr ""
-
-#: src/Plugin.php:49
-msgid "Add-on"
-msgstr ""
 
 #: src/Product/ProductEditTips.php:13
 msgid "Automatically expire the subscription after this length of time. This length is in addition to any free trial or amount of time provided before a synchronised first renewal date."
@@ -1278,12 +1278,12 @@ msgstr ""
 msgid "You successfully opted out of collecting usage data by %1$s. If you change your mind, you can always opt in later in the plugin's quick links."
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/PluginActionLinks.php:96
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/PluginActionLinks.php:70
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:41
 msgid "Enable usage tracking"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/PluginActionLinks.php:101
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/PluginActionLinks.php:75
 msgid "Disable usage tracking"
 msgstr ""
 

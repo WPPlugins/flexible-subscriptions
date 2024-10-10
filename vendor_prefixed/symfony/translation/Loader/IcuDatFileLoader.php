@@ -19,18 +19,18 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author stealth35
  */
-class IcuDatFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\IcuResFileLoader
+class IcuDatFileLoader extends IcuResFileLoader
 {
     /**
      * {@inheritdoc}
      */
     public function load($resource, string $locale, string $domain = 'messages')
     {
-        if (!\stream_is_local($resource . '.dat')) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('This is not a local file "%s".', $resource));
+        if (!stream_is_local($resource . '.dat')) {
+            throw new InvalidResourceException(sprintf('This is not a local file "%s".', $resource));
         }
-        if (!\file_exists($resource . '.dat')) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\NotFoundResourceException(\sprintf('File "%s" not found.', $resource));
+        if (!file_exists($resource . '.dat')) {
+            throw new NotFoundResourceException(sprintf('File "%s" not found.', $resource));
         }
         try {
             $rb = new \ResourceBundle($locale, $resource);
@@ -38,15 +38,15 @@ class IcuDatFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Comp
             $rb = null;
         }
         if (!$rb) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('Cannot load resource "%s".', $resource));
-        } elseif (\intl_is_failure($rb->getErrorCode())) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException($rb->getErrorMessage(), $rb->getErrorCode());
+            throw new InvalidResourceException(sprintf('Cannot load resource "%s".', $resource));
+        } elseif (intl_is_failure($rb->getErrorCode())) {
+            throw new InvalidResourceException($rb->getErrorMessage(), $rb->getErrorCode());
         }
         $messages = $this->flatten($rb);
-        $catalogue = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue($locale);
+        $catalogue = new MessageCatalogue($locale);
         $catalogue->add($messages, $domain);
-        if (\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\FileResource::class)) {
-            $catalogue->addResource(new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\FileResource($resource . '.dat'));
+        if (class_exists(FileResource::class)) {
+            $catalogue->addResource(new FileResource($resource . '.dat'));
         }
         return $catalogue;
     }

@@ -15,13 +15,13 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Load
  *
  * @author stealth35
  */
-class IniFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\FileLoader
+class IniFileLoader extends FileLoader
 {
     /**
      * {@inheritdoc}
      */
     protected function loadResource(string $resource)
     {
-        return \parse_ini_file($resource, \true);
+        return parse_ini_file($resource, \true);
     }
 }

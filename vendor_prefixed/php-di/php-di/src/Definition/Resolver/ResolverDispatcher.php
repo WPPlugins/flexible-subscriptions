@@ -22,7 +22,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface;
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class ResolverDispatcher implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver
+class ResolverDispatcher implements DefinitionResolver
 {
     /**
      * @var ContainerInterface
@@ -38,7 +38,7 @@ class ResolverDispatcher implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defi
     private $objectResolver;
     private $instanceResolver;
     private $envVariableResolver;
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $container, \WPDesk\FlexibleSubscriptions\Vendor\DI\Proxy\ProxyFactory $proxyFactory)
+    public function __construct(ContainerInterface $container, ProxyFactory $proxyFactory)
     {
         $this->container = $container;
         $this->proxyFactory = $proxyFactory;
@@ -53,19 +53,19 @@ class ResolverDispatcher implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defi
      *
      * @return mixed Value obtained from the definition.
      */
-    public function resolve(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = [])
+    public function resolve(Definition $definition, array $parameters = [])
     {
         // Special case, tested early for speed
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\SelfResolvingDefinition) {
+        if ($definition instanceof SelfResolvingDefinition) {
             return $definition->resolve($this->container);
         }
         $definitionResolver = $this->getDefinitionResolver($definition);
         return $definitionResolver->resolve($definition, $parameters);
     }
-    public function isResolvable(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = []) : bool
+    public function isResolvable(Definition $definition, array $parameters = []): bool
     {
         // Special case, tested early for speed
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\SelfResolvingDefinition) {
+        if ($definition instanceof SelfResolvingDefinition) {
             return $definition->isResolvable($this->container);
         }
         $definitionResolver = $this->getDefinitionResolver($definition);
@@ -76,41 +76,41 @@ class ResolverDispatcher implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defi
      *
      * @throws \RuntimeException No definition resolver was found for this type of definition.
      */
-    private function getDefinitionResolver(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition) : \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DefinitionResolver
+    private function getDefinitionResolver(Definition $definition): DefinitionResolver
     {
         switch (\true) {
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition:
+            case $definition instanceof ObjectDefinition:
                 if (!$this->objectResolver) {
-                    $this->objectResolver = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\ObjectCreator($this, $this->proxyFactory);
+                    $this->objectResolver = new ObjectCreator($this, $this->proxyFactory);
                 }
                 return $this->objectResolver;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\DecoratorDefinition:
+            case $definition instanceof DecoratorDefinition:
                 if (!$this->decoratorResolver) {
-                    $this->decoratorResolver = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\DecoratorResolver($this->container, $this);
+                    $this->decoratorResolver = new DecoratorResolver($this->container, $this);
                 }
                 return $this->decoratorResolver;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\FactoryDefinition:
+            case $definition instanceof FactoryDefinition:
                 if (!$this->factoryResolver) {
-                    $this->factoryResolver = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\FactoryResolver($this->container, $this);
+                    $this->factoryResolver = new FactoryResolver($this->container, $this);
                 }
                 return $this->factoryResolver;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ArrayDefinition:
+            case $definition instanceof ArrayDefinition:
                 if (!$this->arrayResolver) {
-                    $this->arrayResolver = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\ArrayResolver($this);
+                    $this->arrayResolver = new ArrayResolver($this);
                 }
                 return $this->arrayResolver;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\EnvironmentVariableDefinition:
+            case $definition instanceof EnvironmentVariableDefinition:
                 if (!$this->envVariableResolver) {
-                    $this->envVariableResolver = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\EnvironmentVariableResolver($this);
+                    $this->envVariableResolver = new EnvironmentVariableResolver($this);
                 }
                 return $this->envVariableResolver;
-            case $definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\InstanceDefinition:
+            case $definition instanceof InstanceDefinition:
                 if (!$this->instanceResolver) {
-                    $this->instanceResolver = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\InstanceInjector($this, $this->proxyFactory);
+                    $this->instanceResolver = new InstanceInjector($this, $this->proxyFactory);
                 }
                 return $this->instanceResolver;
             default:
-                throw new \RuntimeException('No definition resolver was configured for definition of type ' . \get_class($definition));
+                throw new \RuntimeException('No definition resolver was configured for definition of type ' . get_class($definition));
         }
     }
 }

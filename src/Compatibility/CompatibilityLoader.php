@@ -4,20 +4,19 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\Compatibility;
 
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Plugin_Info;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Plugin\Plugin;
 
 class CompatibilityLoader {
 
-	/** @var WPDesk_Plugin_Info */
-	private $plugin;
+	private Plugin $plugin;
 
-	public function __construct( WPDesk_Plugin_Info $plugin ) {
+	public function __construct( Plugin $plugin ) {
 		$this->plugin = $plugin;
 	}
 
 	public function load( string $plugin ): void {
 		if ( $plugin === 'woocommerce-subscriptions' ) {
-			$compat_path = $this->plugin->get_plugin_dir() . "/compat/$plugin/index.php";
+			$compat_path = $this->plugin->get_path( "/compat/$plugin/index.php" );
 			if ( file_exists( $compat_path ) ) {
 				require_once $compat_path;
 			}

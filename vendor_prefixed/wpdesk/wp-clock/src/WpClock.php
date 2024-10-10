@@ -8,10 +8,10 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface;
 /**
  * Standard clock, always returning time at the moment of the call, respecting WordPress time zone.
  */
-class WpClock implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface
+class WpClock implements ClockInterface
 {
-    public function now() : \DateTimeImmutable
+    public function now(): DateTimeImmutable
     {
-        return new \DateTimeImmutable('now', \wp_timezone());
+        return new DateTimeImmutable('now', wp_timezone());
     }
 }

@@ -2,13 +2,13 @@
 
 namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field;
 
-class Paragraph extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field\NoValueField
+class Paragraph extends NoValueField
 {
-    public function get_template_name() : string
+    public function get_template_name(): string
     {
         return 'paragraph';
     }
-    public function should_override_form_template() : bool
+    public function should_override_form_template(): bool
     {
         return \true;
     }

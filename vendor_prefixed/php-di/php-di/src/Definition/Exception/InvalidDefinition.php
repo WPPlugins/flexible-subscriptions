@@ -10,10 +10,10 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerExceptionInterfac
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class InvalidDefinition extends \Exception implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerExceptionInterface
+class InvalidDefinition extends \Exception implements ContainerExceptionInterface
 {
-    public static function create(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, string $message, \Exception $previous = null) : self
+    public static function create(Definition $definition, string $message, \Exception $previous = null): self
     {
-        return new self(\sprintf('%s' . \PHP_EOL . 'Full definition:' . \PHP_EOL . '%s', $message, (string) $definition), 0, $previous);
+        return new self(sprintf('%s' . \PHP_EOL . 'Full definition:' . \PHP_EOL . '%s', $message, (string) $definition), 0, $previous);
     }
 }

@@ -19,7 +19,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Yaml;
  *
  * @author Michel Salib <michelsalib@hotmail.com>
  */
-class YamlFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Dumper\FileDumper
+class YamlFileDumper extends FileDumper
 {
     private $extension;
     public function __construct(string $extension = 'yml')
@@ -29,19 +29,19 @@ class YamlFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compon
     /**
      * {@inheritdoc}
      */
-    public function formatCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $messages, string $domain, array $options = [])
+    public function formatCatalogue(MessageCatalogue $messages, string $domain, array $options = [])
     {
-        if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Yaml::class)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\LogicException('Dumping translations in the YAML format requires the Symfony Yaml component.');
+        if (!class_exists(Yaml::class)) {
+            throw new LogicException('Dumping translations in the YAML format requires the Symfony Yaml component.');
         }
         $data = $messages->all($domain);
         if (isset($options['as_tree']) && $options['as_tree']) {
-            $data = \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Util\ArrayConverter::expandToTree($data);
+            $data = ArrayConverter::expandToTree($data);
         }
         if (isset($options['inline']) && ($inline = (int) $options['inline']) > 0) {
-            return \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Yaml::dump($data, $inline);
+            return Yaml::dump($data, $inline);
         }
-        return \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Yaml\Yaml::dump($data);
+        return Yaml::dump($data);
     }
     /**
      * {@inheritdoc}

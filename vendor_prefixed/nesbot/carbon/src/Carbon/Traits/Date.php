@@ -548,19 +548,19 @@ trait Date
      */
     protected static $days = [
         // @call isDayOfWeek
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::SUNDAY => 'Sunday',
+        CarbonInterface::SUNDAY => 'Sunday',
         // @call isDayOfWeek
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::MONDAY => 'Monday',
+        CarbonInterface::MONDAY => 'Monday',
         // @call isDayOfWeek
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::TUESDAY => 'Tuesday',
+        CarbonInterface::TUESDAY => 'Tuesday',
         // @call isDayOfWeek
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::WEDNESDAY => 'Wednesday',
+        CarbonInterface::WEDNESDAY => 'Wednesday',
         // @call isDayOfWeek
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::THURSDAY => 'Thursday',
+        CarbonInterface::THURSDAY => 'Thursday',
         // @call isDayOfWeek
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::FRIDAY => 'Friday',
+        CarbonInterface::FRIDAY => 'Friday',
         // @call isDayOfWeek
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::SATURDAY => 'Saturday',
+        CarbonInterface::SATURDAY => 'Saturday',
     ];
     /**
      * Will UTF8 encoding be used to print localized date/time ?
@@ -617,7 +617,7 @@ trait Date
      */
     protected static function safeCreateDateTimeZone($object, $objectDump = null)
     {
-        return \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonTimeZone::instance($object, $objectDump);
+        return CarbonTimeZone::instance($object, $objectDump);
     }
     /**
      * Get the TimeZone associated with the Carbon instance (as CarbonTimeZone).
@@ -629,7 +629,7 @@ trait Date
     #[ReturnTypeWillChange]
     public function getTimezone()
     {
-        return \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonTimeZone::instance(parent::getTimezone());
+        return CarbonTimeZone::instance(parent::getTimezone());
     }
     /**
      * List of minimum and maximums for each unit.
@@ -638,7 +638,7 @@ trait Date
      *
      * @return array
      */
-    protected static function getRangesByUnit(int $daysInMonth = 31) : array
+    protected static function getRangesByUnit(int $daysInMonth = 31): array
     {
         return [
             // @call roundUnit
@@ -683,9 +683,9 @@ trait Date
      *
      * @return static
      */
-    public function avoidMutation() : self
+    public function avoidMutation(): self
     {
-        if ($this instanceof \DateTimeImmutable) {
+        if ($this instanceof DateTimeImmutable) {
             return $this;
         }
         return clone $this;
@@ -713,8 +713,8 @@ trait Date
         foreach ((array) $other as $expect) {
             $message .= "{$expect}, ";
         }
-        if (!$date instanceof \DateTime && !$date instanceof \DateTimeInterface) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidTypeException($message . 'DateTime or DateTimeInterface, ' . (\is_object($date) ? \get_class($date) : \gettype($date)) . ' given');
+        if (!$date instanceof DateTime && !$date instanceof DateTimeInterface) {
+            throw new InvalidTypeException($message . 'DateTime or DateTimeInterface, ' . (\is_object($date) ? \get_class($date) : \gettype($date)) . ' given');
         }
     }
     /**
@@ -745,7 +745,7 @@ trait Date
      *
      * @return static
      */
-    protected function resolveUTC($date = null) : self
+    protected function resolveUTC($date = null): self
     {
         if (!$date) {
             return static::now('UTC');
@@ -766,10 +766,10 @@ trait Date
      */
     public function carbonize($date = null)
     {
-        if ($date instanceof \DateInterval) {
+        if ($date instanceof DateInterval) {
             return $this->avoidMutation()->add($date);
         }
-        if ($date instanceof \DatePeriod || $date instanceof \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriod) {
+        if ($date instanceof DatePeriod || $date instanceof CarbonPeriod) {
             $date = $date->getStartDate();
         }
         return $this->resolveCarbon($date);
@@ -875,9 +875,9 @@ trait Date
         switch (\true) {
             case isset($formats[$name]):
                 $format = $formats[$name];
-                $method = \str_starts_with($format, '%') ? 'formatLocalized' : 'rawFormat';
+                $method = str_starts_with($format, '%') ? 'formatLocalized' : 'rawFormat';
                 $value = $this->{$method}($format);
-                return \is_numeric($value) ? (int) $value : $value;
+                return is_numeric($value) ? (int) $value : $value;
             // @property-read string long name of weekday translated according to Carbon locale, in english if no translation available for current language
             case $name === 'dayName':
                 return $this->getTranslatedDayName();
@@ -908,7 +908,7 @@ trait Date
             case $name === 'millisecond':
             // @property int
             case $name === 'milli':
-                return (int) \floor((int) $this->rawFormat('u') / 1000);
+                return (int) floor((int) $this->rawFormat('u') / 1000);
             // @property int 1 through 53
             case $name === 'week':
                 return (int) $this->week();
@@ -929,10 +929,10 @@ trait Date
                 return $this->isoWeeksInYear();
             // @property-read int 1 through 5
             case $name === 'weekOfMonth':
-                return (int) \ceil($this->day / static::DAYS_PER_WEEK);
+                return (int) ceil($this->day / static::DAYS_PER_WEEK);
             // @property-read int 1 through 5
             case $name === 'weekNumberInMonth':
-                return (int) \ceil(($this->day + $this->avoidMutation()->startOfMonth()->dayOfWeekIso - 1) / static::DAYS_PER_WEEK);
+                return (int) ceil(($this->day + $this->avoidMutation()->startOfMonth()->dayOfWeekIso - 1) / static::DAYS_PER_WEEK);
             // @property-read int 0 through 6
             case $name === 'firstWeekDay':
                 return $this->localTranslator ? $this->getTranslationMessage('first_day_of_week') ?? 0 : static::getWeekStartsAt();
@@ -951,11 +951,11 @@ trait Date
             // @property-read int the quarter of this instance, 1 - 4
             // @call isSameUnit
             case $name === 'quarter':
-                return (int) \ceil($this->month / static::MONTHS_PER_QUARTER);
+                return (int) ceil($this->month / static::MONTHS_PER_QUARTER);
             // @property-read int the decade of this instance
             // @call isSameUnit
             case $name === 'decade':
-                return (int) \ceil($this->year / static::YEARS_PER_DECADE);
+                return (int) ceil($this->year / static::YEARS_PER_DECADE);
             // @property-read int the century of this instance
             // @call isSameUnit
             case $name === 'century':
@@ -965,7 +965,7 @@ trait Date
                     $year = -$year;
                     $factor = -1;
                 }
-                return (int) ($factor * \ceil($year / static::YEARS_PER_CENTURY));
+                return (int) ($factor * ceil($year / static::YEARS_PER_CENTURY));
             // @property-read int the millennium of this instance
             // @call isSameUnit
             case $name === 'millennium':
@@ -975,7 +975,7 @@ trait Date
                     $year = -$year;
                     $factor = -1;
                 }
-                return (int) ($factor * \ceil($year / static::YEARS_PER_MILLENNIUM));
+                return (int) ($factor * ceil($year / static::YEARS_PER_MILLENNIUM));
             // @property int the timezone offset in seconds from UTC
             case $name === 'offset':
                 return $this->getOffset();
@@ -990,14 +990,14 @@ trait Date
                 return $this->rawFormat('I') === '1';
             // @property-read bool checks if the timezone is local, true if local, false otherwise
             case $name === 'local':
-                return $this->getOffset() === $this->avoidMutation()->setTimezone(\date_default_timezone_get())->getOffset();
+                return $this->getOffset() === $this->avoidMutation()->setTimezone(date_default_timezone_get())->getOffset();
             // @property-read bool checks if the timezone is UTC, true if UTC, false otherwise
             case $name === 'utc':
                 return $this->getOffset() === 0;
             // @property CarbonTimeZone $timezone the current timezone
             // @property CarbonTimeZone $tz alias of $timezone
             case $name === 'timezone' || $name === 'tz':
-                return \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonTimeZone::instance($this->getTimezone());
+                return CarbonTimeZone::instance($this->getTimezone());
             // @property-read string $timezoneName the current timezone name
             // @property-read string $tzName alias of $timezoneName
             case $name === 'timezoneName' || $name === 'tzName':
@@ -1006,11 +1006,11 @@ trait Date
             case $name === 'locale':
                 return $this->getTranslatorLocale();
             default:
-                $macro = $this->getLocalMacro('get' . \ucfirst($name));
+                $macro = $this->getLocalMacro('get' . ucfirst($name));
                 if ($macro) {
                     return $this->executeCallableWithContext($macro);
                 }
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownGetterException($name);
+                throw new UnknownGetterException($name);
         }
     }
     /**
@@ -1024,7 +1024,7 @@ trait Date
     {
         try {
             $this->__get($name);
-        } catch (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownGetterException|\ReflectionException $e) {
+        } catch (UnknownGetterException|ReflectionException $e) {
             return \false;
         }
         return \true;
@@ -1041,7 +1041,7 @@ trait Date
      */
     public function __set($name, $value)
     {
-        if ($this->constructedObjectId === \spl_object_hash($this)) {
+        if ($this->constructedObjectId === spl_object_hash($this)) {
             $this->set($name, $value);
             return;
         }
@@ -1060,7 +1060,7 @@ trait Date
     public function set($name, $value = null)
     {
         if ($this->isImmutable()) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\ImmutableException(\sprintf('%s class', static::class));
+            throw new ImmutableException(sprintf('%s class', static::class));
         }
         if (\is_array($name)) {
             foreach ($name as $key => $value) {
@@ -1075,7 +1075,7 @@ trait Date
             case 'microseconds':
             case 'microsecond':
             case 'micro':
-                if (\str_starts_with($name, 'milli')) {
+                if (str_starts_with($name, 'milli')) {
                     $value *= 1000;
                 }
                 while ($value < 0) {
@@ -1086,7 +1086,7 @@ trait Date
                     $this->addSecond();
                     $value -= static::MICROSECONDS_PER_SECOND;
                 }
-                $this->modify($this->rawFormat('H:i:s.') . \str_pad((string) \round($value), 6, '0', \STR_PAD_LEFT));
+                $this->modify($this->rawFormat('H:i:s.') . str_pad((string) round($value), 6, '0', \STR_PAD_LEFT));
                 break;
             case 'year':
             case 'month':
@@ -1094,7 +1094,7 @@ trait Date
             case 'hour':
             case 'minute':
             case 'second':
-                [$year, $month, $day, $hour, $minute, $second] = \array_map('intval', \explode('-', $this->rawFormat('Y-n-j-G-i-s')));
+                [$year, $month, $day, $hour, $minute, $second] = array_map('intval', explode('-', $this->rawFormat('Y-n-j-G-i-s')));
                 ${$name} = $value;
                 $this->setDateTime($year, $month, $day, $hour, $minute, $second);
                 break;
@@ -1130,13 +1130,13 @@ trait Date
                 $this->setTimezone($value);
                 break;
             default:
-                $macro = $this->getLocalMacro('set' . \ucfirst($name));
+                $macro = $this->getLocalMacro('set' . ucfirst($name));
                 if ($macro) {
                     $this->executeCallableWithContext($macro, $value);
                     break;
                 }
                 if ($this->localStrictModeEnabled ?? static::isStrictModeEnabled()) {
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownSetterException($name);
+                    throw new UnknownSetterException($name);
                 }
                 $this->{$name} = $value;
         }
@@ -1147,10 +1147,10 @@ trait Date
         $key = $baseKey . $keySuffix;
         $standaloneKey = "{$key}_standalone";
         $baseTranslation = $this->getTranslationMessage($key);
-        if ($baseTranslation instanceof \Closure) {
+        if ($baseTranslation instanceof Closure) {
             return $baseTranslation($this, $context, $subKey) ?: $defaultValue;
         }
-        if ($this->getTranslationMessage("{$standaloneKey}.{$subKey}") && (!$context || ($regExp = $this->getTranslationMessage("{$baseKey}_regexp")) && !\preg_match($regExp, $context))) {
+        if ($this->getTranslationMessage("{$standaloneKey}.{$subKey}") && (!$context || ($regExp = $this->getTranslationMessage("{$baseKey}_regexp")) && !preg_match($regExp, $context))) {
             $key = $standaloneKey;
         }
         return $this->getTranslationMessage("{$key}.{$subKey}", null, $defaultValue);
@@ -1264,7 +1264,7 @@ trait Date
      *
      * @return int
      */
-    public function getDaysFromStartOfWeek(int $weekStartsAt = null) : int
+    public function getDaysFromStartOfWeek(int $weekStartsAt = null): int
     {
         $firstDay = (int) ($weekStartsAt ?? $this->getTranslationMessage('first_day_of_week') ?? 0);
         return ($this->dayOfWeek + 7 - $firstDay) % 7;
@@ -1307,8 +1307,8 @@ trait Date
                 $date = $date->setDateTimeFrom($end);
             }
             return $date;
-        } catch (\BadMethodCallException|\ReflectionException $exception) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownUnitException($valueUnit, 0, $exception);
+        } catch (BadMethodCallException|ReflectionException $exception) {
+            throw new UnknownUnitException($valueUnit, 0, $exception);
         }
     }
     /**
@@ -1349,7 +1349,7 @@ trait Date
         if (\func_num_args() < 1) {
             return $this->offsetMinutes;
         }
-        return $this->setTimezone(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonTimeZone::createFromMinuteOffset($minuteOffset));
+        return $this->setTimezone(CarbonTimeZone::createFromMinuteOffset($minuteOffset));
     }
     /**
      * Set the date with gregorian year, month and day numbers.
@@ -1441,7 +1441,7 @@ trait Date
      */
     public function setTimeFromTimeString($time)
     {
-        if (!\str_contains($time, ':')) {
+        if (!str_contains($time, ':')) {
             $time .= ':0';
         }
         return $this->modify($time);
@@ -1483,7 +1483,7 @@ trait Date
     {
         $tz = static::safeCreateDateTimeZone($value);
         if ($tz === \false && !self::isStrictModeEnabled()) {
-            $tz = new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonTimeZone();
+            $tz = new CarbonTimeZone();
         }
         return parent::setTimezone($tz);
     }
@@ -1556,7 +1556,7 @@ trait Date
     ///////////////////////////////////////////////////////////////////
     /////////////////////// WEEK SPECIAL DAYS /////////////////////////
     ///////////////////////////////////////////////////////////////////
-    private static function getFirstDayOfWeek() : int
+    private static function getFirstDayOfWeek(): int
     {
         return (int) static::getTranslationMessageWith(static::getTranslator(), 'first_day_of_week');
     }
@@ -1586,7 +1586,7 @@ trait Date
      */
     public static function setWeekStartsAt($day)
     {
-        static::$weekStartsAt = $day === static::WEEK_DAY_AUTO ? $day : \max(0, (7 + $day) % 7);
+        static::$weekStartsAt = $day === static::WEEK_DAY_AUTO ? $day : max(0, (7 + $day) % 7);
     }
     /**
      * Get the last day of week
@@ -1615,7 +1615,7 @@ trait Date
      */
     public static function setWeekEndsAt($day)
     {
-        static::$weekEndsAt = $day === static::WEEK_DAY_AUTO ? $day : \max(0, (7 + $day) % 7);
+        static::$weekEndsAt = $day === static::WEEK_DAY_AUTO ? $day : max(0, (7 + $day) % 7);
     }
     /**
      * Get weekend days
@@ -1666,12 +1666,12 @@ trait Date
      */
     public static function hasRelativeKeywords($time)
     {
-        if (!$time || \strtotime($time) === \false) {
+        if (!$time || strtotime($time) === \false) {
             return \false;
         }
-        $date1 = new \DateTime('2000-01-01T00:00:00Z');
+        $date1 = new DateTime('2000-01-01T00:00:00Z');
         $date1->modify($time);
-        $date2 = new \DateTime('2001-12-25T00:00:00Z');
+        $date2 = new DateTime('2001-12-25T00:00:00Z');
         $date2->modify($time);
         return $date1 != $date2;
     }
@@ -1705,13 +1705,13 @@ trait Date
     public function formatLocalized($format)
     {
         // Check for Windows to find and replace the %e modifier correctly.
-        if (\strtoupper(\substr(\PHP_OS, 0, 3)) === 'WIN') {
-            $format = \preg_replace('#(?<!%)((?:%%)*)%e#', '\\1%#d', $format);
+        if (strtoupper(substr(\PHP_OS, 0, 3)) === 'WIN') {
+            $format = preg_replace('#(?<!%)((?:%%)*)%e#', '\1%#d', $format);
             // @codeCoverageIgnore
         }
-        $time = \strtotime($this->toDateTimeString());
-        $formatted = $this->localStrictModeEnabled ?? static::isStrictModeEnabled() ? \strftime($format, $time) : @\strftime($format, $time);
-        return static::$utf8 ? \function_exists('mb_convert_encoding') ? \mb_convert_encoding($formatted, 'UTF-8', \mb_list_encodings()) : \utf8_encode($formatted) : $formatted;
+        $time = strtotime($this->toDateTimeString());
+        $formatted = $this->localStrictModeEnabled ?? static::isStrictModeEnabled() ? strftime($format, $time) : @strftime($format, $time);
+        return static::$utf8 ? \function_exists('mb_convert_encoding') ? mb_convert_encoding($formatted, 'UTF-8', mb_list_encodings()) : utf8_encode($formatted) : $formatted;
     }
     /**
      * Returns list of locale formats for ISO formatting.
@@ -1744,38 +1744,38 @@ trait Date
     {
         static $units = null;
         if ($units === null) {
-            $units = ['OD' => ['getAltNumber', ['day']], 'OM' => ['getAltNumber', ['month']], 'OY' => ['getAltNumber', ['year']], 'OH' => ['getAltNumber', ['hour']], 'Oh' => ['getAltNumber', ['h']], 'Om' => ['getAltNumber', ['minute']], 'Os' => ['getAltNumber', ['second']], 'D' => 'day', 'DD' => ['rawFormat', ['d']], 'Do' => ['ordinal', ['day', 'D']], 'd' => 'dayOfWeek', 'dd' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date, $originalFormat = null) {
+            $units = ['OD' => ['getAltNumber', ['day']], 'OM' => ['getAltNumber', ['month']], 'OY' => ['getAltNumber', ['year']], 'OH' => ['getAltNumber', ['hour']], 'Oh' => ['getAltNumber', ['h']], 'Om' => ['getAltNumber', ['minute']], 'Os' => ['getAltNumber', ['second']], 'D' => 'day', 'DD' => ['rawFormat', ['d']], 'Do' => ['ordinal', ['day', 'D']], 'd' => 'dayOfWeek', 'dd' => function (CarbonInterface $date, $originalFormat = null) {
                 return $date->getTranslatedMinDayName($originalFormat);
-            }, 'ddd' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date, $originalFormat = null) {
+            }, 'ddd' => function (CarbonInterface $date, $originalFormat = null) {
                 return $date->getTranslatedShortDayName($originalFormat);
-            }, 'dddd' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date, $originalFormat = null) {
+            }, 'dddd' => function (CarbonInterface $date, $originalFormat = null) {
                 return $date->getTranslatedDayName($originalFormat);
-            }, 'DDD' => 'dayOfYear', 'DDDD' => ['getPaddedUnit', ['dayOfYear', 3]], 'DDDo' => ['ordinal', ['dayOfYear', 'DDD']], 'e' => ['weekday', []], 'E' => 'dayOfWeekIso', 'H' => ['rawFormat', ['G']], 'HH' => ['rawFormat', ['H']], 'h' => ['rawFormat', ['g']], 'hh' => ['rawFormat', ['h']], 'k' => 'noZeroHour', 'kk' => ['getPaddedUnit', ['noZeroHour']], 'hmm' => ['rawFormat', ['gi']], 'hmmss' => ['rawFormat', ['gis']], 'Hmm' => ['rawFormat', ['Gi']], 'Hmmss' => ['rawFormat', ['Gis']], 'm' => 'minute', 'mm' => ['rawFormat', ['i']], 'a' => 'meridiem', 'A' => 'upperMeridiem', 's' => 'second', 'ss' => ['getPaddedUnit', ['second']], 'S' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
-                return (string) \floor($date->micro / 100000);
-            }, 'SS' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
-                return \str_pad((string) \floor($date->micro / 10000), 2, '0', \STR_PAD_LEFT);
-            }, 'SSS' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
-                return \str_pad((string) \floor($date->micro / 1000), 3, '0', \STR_PAD_LEFT);
-            }, 'SSSS' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
-                return \str_pad((string) \floor($date->micro / 100), 4, '0', \STR_PAD_LEFT);
-            }, 'SSSSS' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
-                return \str_pad((string) \floor($date->micro / 10), 5, '0', \STR_PAD_LEFT);
-            }, 'SSSSSS' => ['getPaddedUnit', ['micro', 6]], 'SSSSSSS' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
-                return \str_pad((string) \floor($date->micro * 10), 7, '0', \STR_PAD_LEFT);
-            }, 'SSSSSSSS' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
-                return \str_pad((string) \floor($date->micro * 100), 8, '0', \STR_PAD_LEFT);
-            }, 'SSSSSSSSS' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
-                return \str_pad((string) \floor($date->micro * 1000), 9, '0', \STR_PAD_LEFT);
-            }, 'M' => 'month', 'MM' => ['rawFormat', ['m']], 'MMM' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date, $originalFormat = null) {
+            }, 'DDD' => 'dayOfYear', 'DDDD' => ['getPaddedUnit', ['dayOfYear', 3]], 'DDDo' => ['ordinal', ['dayOfYear', 'DDD']], 'e' => ['weekday', []], 'E' => 'dayOfWeekIso', 'H' => ['rawFormat', ['G']], 'HH' => ['rawFormat', ['H']], 'h' => ['rawFormat', ['g']], 'hh' => ['rawFormat', ['h']], 'k' => 'noZeroHour', 'kk' => ['getPaddedUnit', ['noZeroHour']], 'hmm' => ['rawFormat', ['gi']], 'hmmss' => ['rawFormat', ['gis']], 'Hmm' => ['rawFormat', ['Gi']], 'Hmmss' => ['rawFormat', ['Gis']], 'm' => 'minute', 'mm' => ['rawFormat', ['i']], 'a' => 'meridiem', 'A' => 'upperMeridiem', 's' => 'second', 'ss' => ['getPaddedUnit', ['second']], 'S' => function (CarbonInterface $date) {
+                return (string) floor($date->micro / 100000);
+            }, 'SS' => function (CarbonInterface $date) {
+                return str_pad((string) floor($date->micro / 10000), 2, '0', \STR_PAD_LEFT);
+            }, 'SSS' => function (CarbonInterface $date) {
+                return str_pad((string) floor($date->micro / 1000), 3, '0', \STR_PAD_LEFT);
+            }, 'SSSS' => function (CarbonInterface $date) {
+                return str_pad((string) floor($date->micro / 100), 4, '0', \STR_PAD_LEFT);
+            }, 'SSSSS' => function (CarbonInterface $date) {
+                return str_pad((string) floor($date->micro / 10), 5, '0', \STR_PAD_LEFT);
+            }, 'SSSSSS' => ['getPaddedUnit', ['micro', 6]], 'SSSSSSS' => function (CarbonInterface $date) {
+                return str_pad((string) floor($date->micro * 10), 7, '0', \STR_PAD_LEFT);
+            }, 'SSSSSSSS' => function (CarbonInterface $date) {
+                return str_pad((string) floor($date->micro * 100), 8, '0', \STR_PAD_LEFT);
+            }, 'SSSSSSSSS' => function (CarbonInterface $date) {
+                return str_pad((string) floor($date->micro * 1000), 9, '0', \STR_PAD_LEFT);
+            }, 'M' => 'month', 'MM' => ['rawFormat', ['m']], 'MMM' => function (CarbonInterface $date, $originalFormat = null) {
                 $month = $date->getTranslatedShortMonthName($originalFormat);
                 $suffix = $date->getTranslationMessage('mmm_suffix');
                 if ($suffix && $month !== $date->monthName) {
                     $month .= $suffix;
                 }
                 return $month;
-            }, 'MMMM' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date, $originalFormat = null) {
+            }, 'MMMM' => function (CarbonInterface $date, $originalFormat = null) {
                 return $date->getTranslatedMonthName($originalFormat);
-            }, 'Mo' => ['ordinal', ['month', 'M']], 'Q' => 'quarter', 'Qo' => ['ordinal', ['quarter', 'M']], 'G' => 'isoWeekYear', 'GG' => ['getPaddedUnit', ['isoWeekYear']], 'GGG' => ['getPaddedUnit', ['isoWeekYear', 3]], 'GGGG' => ['getPaddedUnit', ['isoWeekYear', 4]], 'GGGGG' => ['getPaddedUnit', ['isoWeekYear', 5]], 'g' => 'weekYear', 'gg' => ['getPaddedUnit', ['weekYear']], 'ggg' => ['getPaddedUnit', ['weekYear', 3]], 'gggg' => ['getPaddedUnit', ['weekYear', 4]], 'ggggg' => ['getPaddedUnit', ['weekYear', 5]], 'W' => 'isoWeek', 'WW' => ['getPaddedUnit', ['isoWeek']], 'Wo' => ['ordinal', ['isoWeek', 'W']], 'w' => 'week', 'ww' => ['getPaddedUnit', ['week']], 'wo' => ['ordinal', ['week', 'w']], 'x' => ['valueOf', []], 'X' => 'timestamp', 'Y' => 'year', 'YY' => ['rawFormat', ['y']], 'YYYY' => ['getPaddedUnit', ['year', 4]], 'YYYYY' => ['getPaddedUnit', ['year', 5]], 'YYYYYY' => function (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface $date) {
+            }, 'Mo' => ['ordinal', ['month', 'M']], 'Q' => 'quarter', 'Qo' => ['ordinal', ['quarter', 'M']], 'G' => 'isoWeekYear', 'GG' => ['getPaddedUnit', ['isoWeekYear']], 'GGG' => ['getPaddedUnit', ['isoWeekYear', 3]], 'GGGG' => ['getPaddedUnit', ['isoWeekYear', 4]], 'GGGGG' => ['getPaddedUnit', ['isoWeekYear', 5]], 'g' => 'weekYear', 'gg' => ['getPaddedUnit', ['weekYear']], 'ggg' => ['getPaddedUnit', ['weekYear', 3]], 'gggg' => ['getPaddedUnit', ['weekYear', 4]], 'ggggg' => ['getPaddedUnit', ['weekYear', 5]], 'W' => 'isoWeek', 'WW' => ['getPaddedUnit', ['isoWeek']], 'Wo' => ['ordinal', ['isoWeek', 'W']], 'w' => 'week', 'ww' => ['getPaddedUnit', ['week']], 'wo' => ['ordinal', ['week', 'w']], 'x' => ['valueOf', []], 'X' => 'timestamp', 'Y' => 'year', 'YY' => ['rawFormat', ['y']], 'YYYY' => ['getPaddedUnit', ['year', 4]], 'YYYYY' => ['getPaddedUnit', ['year', 5]], 'YYYYYY' => function (CarbonInterface $date) {
                 return ($date->year < 0 ? '' : '+') . $date->getPaddedUnit('year', 6);
             }, 'z' => ['rawFormat', ['T']], 'zz' => 'tzName', 'Z' => ['getOffsetString', []], 'ZZ' => ['getOffsetString', ['']]];
         }
@@ -1793,7 +1793,7 @@ trait Date
      */
     public function getPaddedUnit($unit, $length = 2, $padString = '0', $padType = \STR_PAD_LEFT)
     {
-        return ($this->{$unit} < 0 ? '-' : '') . \str_pad((string) \abs($this->{$unit}), $length, $padString, $padType);
+        return ($this->{$unit} < 0 ? '-' : '') . str_pad((string) abs($this->{$unit}), $length, $padString, $padType);
     }
     /**
      * Return a property with its ordinal.
@@ -1803,7 +1803,7 @@ trait Date
      *
      * @return string
      */
-    public function ordinal(string $key, ?string $period = null) : string
+    public function ordinal(string $key, ?string $period = null): string
     {
         $number = $this->{$key};
         $result = $this->translate('ordinal', [':number' => $number, ':period' => (string) $period]);
@@ -1816,7 +1816,7 @@ trait Date
      *
      * @return string
      */
-    public function meridiem(bool $isLower = \false) : string
+    public function meridiem(bool $isLower = \false): string
     {
         $hour = $this->hour;
         $index = $hour < 12 ? 0 : 1;
@@ -1835,7 +1835,7 @@ trait Date
                 return $isLower ? $this->latinMeridiem : $this->latinUpperMeridiem;
             }
         } elseif ($isLower) {
-            $result = \mb_strtolower($result);
+            $result = mb_strtolower($result);
         }
         return $result;
     }
@@ -1846,7 +1846,7 @@ trait Date
      *
      * @return string
      */
-    public function getAltNumber(string $key) : string
+    public function getAltNumber(string $key): string
     {
         return $this->translateNumber(\strlen($key) > 1 ? $this->{$key} : $this->rawFormat('h'));
     }
@@ -1858,18 +1858,18 @@ trait Date
      *
      * @return string
      */
-    public function isoFormat(string $format, ?string $originalFormat = null) : string
+    public function isoFormat(string $format, ?string $originalFormat = null): string
     {
         $result = '';
-        $length = \mb_strlen($format);
+        $length = mb_strlen($format);
         $originalFormat = $originalFormat ?: $format;
         $inEscaped = \false;
         $formats = null;
         $units = null;
         for ($i = 0; $i < $length; $i++) {
-            $char = \mb_substr($format, $i, 1);
+            $char = mb_substr($format, $i, 1);
             if ($char === '\\') {
-                $result .= \mb_substr($format, ++$i, 1);
+                $result .= mb_substr($format, ++$i, 1);
                 continue;
             }
             if ($char === '[' && !$inEscaped) {
@@ -1884,40 +1884,40 @@ trait Date
                 $result .= $char;
                 continue;
             }
-            $input = \mb_substr($format, $i);
-            if (\preg_match('/^(LTS|LT|l{1,4}|L{1,4})/', $input, $match)) {
+            $input = mb_substr($format, $i);
+            if (preg_match('/^(LTS|LT|l{1,4}|L{1,4})/', $input, $match)) {
                 if ($formats === null) {
                     $formats = $this->getIsoFormats();
                 }
                 $code = $match[0];
-                $sequence = $formats[$code] ?? \preg_replace_callback('/MMMM|MM|DD|dddd/', function ($code) {
-                    return \mb_substr($code[0], 1);
-                }, $formats[\strtoupper($code)] ?? '');
-                $rest = \mb_substr($format, $i + \mb_strlen($code));
-                $format = \mb_substr($format, 0, $i) . $sequence . $rest;
-                $length = \mb_strlen($format);
+                $sequence = $formats[$code] ?? preg_replace_callback('/MMMM|MM|DD|dddd/', function ($code) {
+                    return mb_substr($code[0], 1);
+                }, $formats[strtoupper($code)] ?? '');
+                $rest = mb_substr($format, $i + mb_strlen($code));
+                $format = mb_substr($format, 0, $i) . $sequence . $rest;
+                $length = mb_strlen($format);
                 $input = $sequence . $rest;
             }
-            if (\preg_match('/^' . \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::ISO_FORMAT_REGEXP . '/', $input, $match)) {
+            if (preg_match('/^' . CarbonInterface::ISO_FORMAT_REGEXP . '/', $input, $match)) {
                 $code = $match[0];
                 if ($units === null) {
                     $units = static::getIsoUnits();
                 }
                 $sequence = $units[$code] ?? '';
-                if ($sequence instanceof \Closure) {
+                if ($sequence instanceof Closure) {
                     $sequence = $sequence($this, $originalFormat);
                 } elseif (\is_array($sequence)) {
                     try {
                         $sequence = $this->{$sequence[0]}(...$sequence[1]);
-                    } catch (\ReflectionException|\InvalidArgumentException|\BadMethodCallException $e) {
+                    } catch (ReflectionException|InvalidArgumentException|BadMethodCallException $e) {
                         $sequence = '';
                     }
                 } elseif (\is_string($sequence)) {
                     $sequence = $this->{$sequence} ?? $code;
                 }
-                $format = \mb_substr($format, 0, $i) . $sequence . \mb_substr($format, $i + \mb_strlen($code));
-                $i += \mb_strlen((string) $sequence) - 1;
-                $length = \mb_strlen($format);
+                $format = mb_substr($format, 0, $i) . $sequence . mb_substr($format, $i + mb_strlen($code));
+                $i += mb_strlen((string) $sequence) - 1;
+                $length = mb_strlen($format);
                 $char = $sequence;
             }
             $result .= $char;
@@ -1935,7 +1935,7 @@ trait Date
         if ($replacements === null) {
             $replacements = ['d' => \true, 'D' => 'ddd', 'j' => \true, 'l' => 'dddd', 'N' => \true, 'S' => function ($date) {
                 $day = $date->rawFormat('j');
-                return \str_replace((string) $day, '', $date->isoFormat('Do'));
+                return str_replace((string) $day, '', $date->isoFormat('Do'));
             }, 'w' => \true, 'z' => \true, 'W' => \true, 'F' => 'MMMM', 'm' => \true, 'M' => 'MMM', 'n' => \true, 't' => \true, 'L' => \true, 'o' => \true, 'Y' => \true, 'y' => \true, 'a' => 'a', 'A' => 'A', 'B' => \true, 'g' => \true, 'G' => \true, 'h' => \true, 'H' => \true, 'i' => \true, 's' => \true, 'u' => \true, 'v' => \true, 'E' => \true, 'I' => \true, 'O' => \true, 'P' => \true, 'Z' => \true, 'c' => \true, 'r' => \true, 'U' => \true, 'T' => \true];
         }
         return $replacements;
@@ -1948,22 +1948,22 @@ trait Date
      *
      * @return string
      */
-    public function translatedFormat(string $format) : string
+    public function translatedFormat(string $format): string
     {
         $replacements = static::getFormatsToIsoReplacements();
         $context = '';
         $isoFormat = '';
-        $length = \mb_strlen($format);
+        $length = mb_strlen($format);
         for ($i = 0; $i < $length; $i++) {
-            $char = \mb_substr($format, $i, 1);
+            $char = mb_substr($format, $i, 1);
             if ($char === '\\') {
-                $replacement = \mb_substr($format, $i, 2);
+                $replacement = mb_substr($format, $i, 2);
                 $isoFormat .= $replacement;
                 $i++;
                 continue;
             }
             if (!isset($replacements[$char])) {
-                $replacement = \preg_match('/^[A-Za-z]$/', $char) ? "\\{$char}" : $char;
+                $replacement = preg_match('/^[A-Za-z]$/', $char) ? "\\{$char}" : $char;
                 $isoFormat .= $replacement;
                 $context .= $replacement;
                 continue;
@@ -1978,7 +1978,7 @@ trait Date
                 $context .= $contextReplacements[$char] ?? ' ';
                 continue;
             }
-            if ($replacement instanceof \Closure) {
+            if ($replacement instanceof Closure) {
                 $replacement = '[' . $replacement($this) . ']';
                 $isoFormat .= $replacement;
                 $context .= $replacement;
@@ -2003,16 +2003,16 @@ trait Date
     {
         $second = $this->getOffset();
         $symbol = $second < 0 ? '-' : '+';
-        $minute = \abs($second) / static::SECONDS_PER_MINUTE;
-        $hour = \str_pad((string) \floor($minute / static::MINUTES_PER_HOUR), 2, '0', \STR_PAD_LEFT);
-        $minute = \str_pad((string) ((int) $minute % static::MINUTES_PER_HOUR), 2, '0', \STR_PAD_LEFT);
+        $minute = abs($second) / static::SECONDS_PER_MINUTE;
+        $hour = str_pad((string) floor($minute / static::MINUTES_PER_HOUR), 2, '0', \STR_PAD_LEFT);
+        $minute = str_pad((string) ((int) $minute % static::MINUTES_PER_HOUR), 2, '0', \STR_PAD_LEFT);
         return "{$symbol}{$hour}{$separator}{$minute}";
     }
     protected static function executeStaticCallable($macro, ...$parameters)
     {
-        return static::bindMacroContext(null, function () use(&$macro, &$parameters) {
-            if ($macro instanceof \Closure) {
-                $boundMacro = @\Closure::bind($macro, null, static::class);
+        return static::bindMacroContext(null, function () use (&$macro, &$parameters) {
+            if ($macro instanceof Closure) {
+                $boundMacro = @Closure::bind($macro, null, static::class);
                 return ($boundMacro ?: $macro)(...$parameters);
             }
             return $macro(...$parameters);
@@ -2034,12 +2034,12 @@ trait Date
             foreach (static::getGenericMacros() as $callback) {
                 try {
                     return static::executeStaticCallable($callback, $method, ...$parameters);
-                } catch (\BadMethodCallException $exception) {
+                } catch (BadMethodCallException $exception) {
                     continue;
                 }
             }
             if (static::isStrictModeEnabled()) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownMethodException(\sprintf('%s::%s', static::class, $method));
+                throw new UnknownMethodException(sprintf('%s::%s', static::class, $method));
             }
             return null;
         }
@@ -2058,7 +2058,7 @@ trait Date
         $unit = static::singularUnit($unit);
         $dateUnits = ['year', 'month', 'day'];
         if (\in_array($unit, $dateUnits)) {
-            return $this->setDate(...\array_map(function ($name) use($unit, $value) {
+            return $this->setDate(...array_map(function ($name) use ($unit, $value) {
                 return (int) ($name === $unit ? $value : $this->{$name});
             }, $dateUnits));
         }
@@ -2069,7 +2069,7 @@ trait Date
         } elseif ($unit === 'microsecond') {
             $unit = 'micro';
         }
-        return $this->setTime(...\array_map(function ($name) use($unit, $value) {
+        return $this->setTime(...array_map(function ($name) use ($unit, $value) {
             return (int) ($name === $unit ? $value : $this->{$name});
         }, $units));
     }
@@ -2080,9 +2080,9 @@ trait Date
      *
      * @return string
      */
-    public static function singularUnit(string $unit) : string
+    public static function singularUnit(string $unit): string
     {
-        $unit = \rtrim(\mb_strtolower($unit), 's');
+        $unit = rtrim(mb_strtolower($unit), 's');
         if ($unit === 'centurie') {
             return 'century';
         }
@@ -2098,9 +2098,9 @@ trait Date
      *
      * @return string
      */
-    public static function pluralUnit(string $unit) : string
+    public static function pluralUnit(string $unit): string
     {
-        $unit = \rtrim(\strtolower($unit), 's');
+        $unit = rtrim(strtolower($unit), 's');
         if ($unit === 'century') {
             return 'centuries';
         }
@@ -2111,7 +2111,7 @@ trait Date
     }
     protected function executeCallable($macro, ...$parameters)
     {
-        if ($macro instanceof \Closure) {
+        if ($macro instanceof Closure) {
             $boundMacro = @$macro->bindTo($this, static::class) ?: @$macro->bindTo(null, static::class);
             return ($boundMacro ?: $macro)(...$parameters);
         }
@@ -2119,7 +2119,7 @@ trait Date
     }
     protected function executeCallableWithContext($macro, ...$parameters)
     {
-        return static::bindMacroContext($this, function () use(&$macro, &$parameters) {
+        return static::bindMacroContext($this, function () use (&$macro, &$parameters) {
             return $this->executeCallable($macro, ...$parameters);
         });
     }
@@ -2127,7 +2127,7 @@ trait Date
     {
         foreach (static::$globalGenericMacros as $list) {
             foreach ($list as $macro) {
-                (yield $macro);
+                yield $macro;
             }
         }
     }
@@ -2151,25 +2151,25 @@ trait Date
         ];
         $diffSyntaxModes = [
             // @call diffForHumans
-            'Absolute' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_ABSOLUTE,
+            'Absolute' => CarbonInterface::DIFF_ABSOLUTE,
             // @call diffForHumans
-            'Relative' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_RELATIVE_AUTO,
+            'Relative' => CarbonInterface::DIFF_RELATIVE_AUTO,
             // @call diffForHumans
-            'RelativeToNow' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_RELATIVE_TO_NOW,
+            'RelativeToNow' => CarbonInterface::DIFF_RELATIVE_TO_NOW,
             // @call diffForHumans
-            'RelativeToOther' => \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::DIFF_RELATIVE_TO_OTHER,
+            'RelativeToOther' => CarbonInterface::DIFF_RELATIVE_TO_OTHER,
         ];
-        $sizePattern = \implode('|', \array_keys($diffSizes));
-        $syntaxPattern = \implode('|', \array_keys($diffSyntaxModes));
-        if (\preg_match("/^(?<size>{$sizePattern})(?<syntax>{$syntaxPattern})DiffForHumans\$/", $method, $match)) {
-            $dates = \array_filter($parameters, function ($parameter) {
-                return $parameter instanceof \DateTimeInterface;
+        $sizePattern = implode('|', array_keys($diffSizes));
+        $syntaxPattern = implode('|', array_keys($diffSyntaxModes));
+        if (preg_match("/^(?<size>{$sizePattern})(?<syntax>{$syntaxPattern})DiffForHumans\$/", $method, $match)) {
+            $dates = array_filter($parameters, function ($parameter) {
+                return $parameter instanceof DateTimeInterface;
             });
             $other = null;
             if (\count($dates)) {
-                $key = \key($dates);
-                $other = \current($dates);
-                \array_splice($parameters, $key, 1);
+                $key = key($dates);
+                $other = current($dates);
+                array_splice($parameters, $key, 1);
             }
             return $this->diffForHumans($other, $diffSyntaxModes[$match['syntax']], $diffSizes[$match['size']], ...$parameters);
         }
@@ -2177,9 +2177,9 @@ trait Date
         if ($roundedValue !== null) {
             return $roundedValue;
         }
-        $unit = \rtrim($method, 's');
-        if (\str_starts_with($unit, 'is')) {
-            $word = \substr($unit, 2);
+        $unit = rtrim($method, 's');
+        if (str_starts_with($unit, 'is')) {
+            $word = substr($unit, 2);
             if (\in_array($word, static::$days, \true)) {
                 return $this->isDayOfWeek($word);
             }
@@ -2199,21 +2199,21 @@ trait Date
                     return $this->dst;
             }
         }
-        $action = \substr($unit, 0, 3);
+        $action = substr($unit, 0, 3);
         $overflow = null;
         if ($action === 'set') {
-            $unit = \strtolower(\substr($unit, 3));
+            $unit = strtolower(substr($unit, 3));
         }
         if (\in_array($unit, static::$units, \true)) {
             return $this->setUnit($unit, ...$parameters);
         }
         if ($action === 'add' || $action === 'sub') {
-            $unit = \substr($unit, 3);
-            if (\str_starts_with($unit, 'Real')) {
-                $unit = static::singularUnit(\substr($unit, 4));
+            $unit = substr($unit, 3);
+            if (str_starts_with($unit, 'Real')) {
+                $unit = static::singularUnit(substr($unit, 4));
                 return $this->{"{$action}RealUnit"}($unit, ...$parameters);
             }
-            if (\preg_match('/^(Month|Quarter|Year|Decade|Century|Centurie|Millennium|Millennia)s?(No|With|Without|WithNo)Overflow$/', $unit, $match)) {
+            if (preg_match('/^(Month|Quarter|Year|Decade|Century|Centurie|Millennium|Millennia)s?(No|With|Without|WithNo)Overflow$/', $unit, $match)) {
                 $unit = $match[1];
                 $overflow = $match[2] === 'With';
             }
@@ -2222,54 +2222,54 @@ trait Date
         if (static::isModifiableUnit($unit)) {
             return $this->{"{$action}Unit"}($unit, $this->getMagicParameter($parameters, 0, 'value', 1), $overflow);
         }
-        $sixFirstLetters = \substr($unit, 0, 6);
+        $sixFirstLetters = substr($unit, 0, 6);
         $factor = -1;
         if ($sixFirstLetters === 'isLast') {
             $sixFirstLetters = 'isNext';
             $factor = 1;
         }
         if ($sixFirstLetters === 'isNext') {
-            $lowerUnit = \strtolower(\substr($unit, 6));
+            $lowerUnit = strtolower(substr($unit, 6));
             if (static::isModifiableUnit($lowerUnit)) {
                 return $this->copy()->addUnit($lowerUnit, $factor, \false)->isSameUnit($lowerUnit, ...$parameters);
             }
         }
         if ($sixFirstLetters === 'isSame') {
             try {
-                return $this->isSameUnit(\strtolower(\substr($unit, 6)), ...$parameters);
-            } catch (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\BadComparisonUnitException $exception) {
+                return $this->isSameUnit(strtolower(substr($unit, 6)), ...$parameters);
+            } catch (BadComparisonUnitException $exception) {
                 // Try next
             }
         }
-        if (\str_starts_with($unit, 'isCurrent')) {
+        if (str_starts_with($unit, 'isCurrent')) {
             try {
-                return $this->isCurrentUnit(\strtolower(\substr($unit, 9)));
-            } catch (\WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\BadComparisonUnitException|\BadMethodCallException $exception) {
+                return $this->isCurrentUnit(strtolower(substr($unit, 9)));
+            } catch (BadComparisonUnitException|BadMethodCallException $exception) {
                 // Try next
             }
         }
-        if (\str_ends_with($method, 'Until')) {
+        if (str_ends_with($method, 'Until')) {
             try {
-                $unit = static::singularUnit(\substr($method, 0, -5));
+                $unit = static::singularUnit(substr($method, 0, -5));
                 return $this->range($this->getMagicParameter($parameters, 0, 'endDate', $this), $this->getMagicParameter($parameters, 1, 'factor', 1), $unit);
-            } catch (\InvalidArgumentException $exception) {
+            } catch (InvalidArgumentException $exception) {
                 // Try macros
             }
         }
-        return static::bindMacroContext($this, function () use(&$method, &$parameters) {
+        return static::bindMacroContext($this, function () use (&$method, &$parameters) {
             $macro = $this->getLocalMacro($method);
             if (!$macro) {
                 foreach ([$this->localGenericMacros ?: [], static::getGenericMacros()] as $list) {
                     foreach ($list as $callback) {
                         try {
                             return $this->executeCallable($callback, $method, ...$parameters);
-                        } catch (\BadMethodCallException $exception) {
+                        } catch (BadMethodCallException $exception) {
                             continue;
                         }
                     }
                 }
                 if ($this->localStrictModeEnabled ?? static::isStrictModeEnabled()) {
-                    throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownMethodException($method);
+                    throw new UnknownMethodException($method);
                 }
                 return null;
             }

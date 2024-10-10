@@ -26,11 +26,11 @@ class ServiceProvider extends \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Su
     protected $appGetter = null;
     /** @var callable|null */
     protected $localeGetter = null;
-    public function setAppGetter(?callable $appGetter) : void
+    public function setAppGetter(?callable $appGetter): void
     {
         $this->appGetter = $appGetter;
     }
-    public function setLocaleGetter(?callable $localeGetter) : void
+    public function setLocaleGetter(?callable $localeGetter): void
     {
         $this->localeGetter = $localeGetter;
     }
@@ -43,7 +43,7 @@ class ServiceProvider extends \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Su
         $service = $this;
         $events = $this->app['events'];
         if ($this->isEventDispatcher($events)) {
-            $events->listen(\class_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\Illuminate\\Foundation\\Events\\LocaleUpdated') ? 'Illuminate\\Foundation\\Events\\LocaleUpdated' : 'locale.changed', function () use($service) {
+            $events->listen(class_exists('WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Foundation\Events\LocaleUpdated') ? 'Illuminate\Foundation\Events\LocaleUpdated' : 'locale.changed', function () use ($service) {
                 $service->updateLocale();
             });
         }
@@ -54,18 +54,18 @@ class ServiceProvider extends \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Su
         if ($locale === null) {
             return;
         }
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Carbon::setLocale($locale);
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonImmutable::setLocale($locale);
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonPeriod::setLocale($locale);
-        \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterval::setLocale($locale);
-        if (\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Support\Carbon::class)) {
-            \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Support\Carbon::setLocale($locale);
+        Carbon::setLocale($locale);
+        CarbonImmutable::setLocale($locale);
+        CarbonPeriod::setLocale($locale);
+        CarbonInterval::setLocale($locale);
+        if (class_exists(IlluminateCarbon::class)) {
+            IlluminateCarbon::setLocale($locale);
         }
-        if (\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Support\Facades\Date::class)) {
+        if (class_exists(Date::class)) {
             try {
-                $root = \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Support\Facades\Date::getFacadeRoot();
+                $root = Date::getFacadeRoot();
                 $root->setLocale($locale);
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 // Non Carbon class in use in Date facade
             }
         }
@@ -80,7 +80,7 @@ class ServiceProvider extends \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Su
             return ($this->localeGetter)();
         }
         $app = $this->getApp();
-        $app = $app && \method_exists($app, 'getLocale') ? $app : $this->getGlobalApp('translator');
+        $app = $app && method_exists($app, 'getLocale') ? $app : $this->getGlobalApp('translator');
         return $app ? $app->getLocale() : null;
     }
     protected function getApp()
@@ -92,10 +92,10 @@ class ServiceProvider extends \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Su
     }
     protected function getGlobalApp(...$args)
     {
-        return \function_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\app') ? \WPDesk\FlexibleSubscriptions\Vendor\app(...$args) : null;
+        return \function_exists('WPDesk\FlexibleSubscriptions\Vendor\app') ? \WPDesk\FlexibleSubscriptions\Vendor\app(...$args) : null;
     }
     protected function isEventDispatcher($instance)
     {
-        return $instance instanceof \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Events\EventDispatcher || $instance instanceof \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Events\Dispatcher || $instance instanceof \WPDesk\FlexibleSubscriptions\Vendor\Illuminate\Contracts\Events\Dispatcher;
+        return $instance instanceof EventDispatcher || $instance instanceof Dispatcher || $instance instanceof DispatcherContract;
     }
 }

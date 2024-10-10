@@ -16,7 +16,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Michel Salib <michelsalib@hotmail.com>
  */
-class ChainExtractor implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Extractor\ExtractorInterface
+class ChainExtractor implements ExtractorInterface
 {
     /**
      * The extractors.
@@ -27,7 +27,7 @@ class ChainExtractor implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Com
     /**
      * Adds a loader to the translation extractor.
      */
-    public function addExtractor(string $format, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Extractor\ExtractorInterface $extractor)
+    public function addExtractor(string $format, ExtractorInterface $extractor)
     {
         $this->extractors[$format] = $extractor;
     }
@@ -43,7 +43,7 @@ class ChainExtractor implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Com
     /**
      * {@inheritdoc}
      */
-    public function extract($directory, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $catalogue)
+    public function extract($directory, MessageCatalogue $catalogue)
     {
         foreach ($this->extractors as $extractor) {
             $extractor->extract($directory, $catalogue);

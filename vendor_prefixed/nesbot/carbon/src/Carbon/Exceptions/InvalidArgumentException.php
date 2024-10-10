@@ -10,7 +10,7 @@
  */
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
-interface InvalidArgumentException extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\Exception
+interface InvalidArgumentException extends Exception
 {
     //
 }

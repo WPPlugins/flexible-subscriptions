@@ -19,7 +19,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\HttpKernel\Controller\
 /**
  * @author Yonel Ceruto <yonelceruto@gmail.com>
  */
-class TranslatorPathsPass extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Compiler\AbstractRecursivePass
+class TranslatorPathsPass extends AbstractRecursivePass
 {
     private $translatorServiceId;
     private $debugCommandServiceId;
@@ -48,13 +48,13 @@ class TranslatorPathsPass extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
         $this->updateCommandServiceId = $updateCommandServiceId;
         $this->resolverServiceId = $resolverServiceId;
     }
-    public function process(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\ContainerBuilder $container)
+    public function process(ContainerBuilder $container)
     {
         if (!$container->hasDefinition($this->translatorServiceId)) {
             return;
         }
         foreach ($this->findControllerArguments($container) as $controller => $argument) {
-            $id = \substr($controller, 0, \strpos($controller, ':') ?: \strlen($controller));
+            $id = substr($controller, 0, strpos($controller, ':') ?: \strlen($controller));
             if ($container->hasDefinition($id)) {
                 [$locatorRef] = $argument->getValues();
                 $this->controllers[(string) $locatorRef][$container->getDefinition($id)->getClass()] = \true;
@@ -74,11 +74,11 @@ class TranslatorPathsPass extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
             if ($paths) {
                 if ($container->hasDefinition($this->debugCommandServiceId)) {
                     $definition = $container->getDefinition($this->debugCommandServiceId);
-                    $definition->replaceArgument(6, \array_merge($definition->getArgument(6), $paths));
+                    $definition->replaceArgument(6, array_merge($definition->getArgument(6), $paths));
                 }
                 if ($container->hasDefinition($this->updateCommandServiceId)) {
                     $definition = $container->getDefinition($this->updateCommandServiceId);
-                    $definition->replaceArgument(7, \array_merge($definition->getArgument(7), $paths));
+                    $definition->replaceArgument(7, array_merge($definition->getArgument(7), $paths));
                 }
             }
         } finally {
@@ -89,11 +89,11 @@ class TranslatorPathsPass extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
     }
     protected function processValue($value, bool $isRoot = \false)
     {
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Reference) {
+        if ($value instanceof Reference) {
             if ((string) $value === $this->translatorServiceId) {
                 for ($i = $this->level - 1; $i >= 0; --$i) {
                     $class = $this->definitions[$i]->getClass();
-                    if (\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\ServiceLocator::class === $class) {
+                    if (ServiceLocator::class === $class) {
                         if (!isset($this->controllers[$this->currentId])) {
                             continue;
                         }
@@ -108,7 +108,7 @@ class TranslatorPathsPass extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
             }
             return $value;
         }
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Definition) {
+        if ($value instanceof Definition) {
             $this->definitions[$this->level++] = $value;
             $value = parent::processValue($value, $isRoot);
             unset($this->definitions[--$this->level]);
@@ -116,17 +116,17 @@ class TranslatorPathsPass extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
         }
         return parent::processValue($value, $isRoot);
     }
-    private function findControllerArguments(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\ContainerBuilder $container) : array
+    private function findControllerArguments(ContainerBuilder $container): array
     {
         if (!$container->has($this->resolverServiceId)) {
             return [];
         }
         $resolverDef = $container->findDefinition($this->resolverServiceId);
-        if (\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\HttpKernel\Controller\ArgumentResolver\TraceableValueResolver::class === $resolverDef->getClass()) {
+        if (TraceableValueResolver::class === $resolverDef->getClass()) {
             $resolverDef = $container->getDefinition($resolverDef->getArgument(0));
         }
         $argument = $resolverDef->getArgument(0);
-        if ($argument instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Reference) {
+        if ($argument instanceof Reference) {
             $argument = $container->getDefinition($argument);
         }
         return $argument->getArgument(0);

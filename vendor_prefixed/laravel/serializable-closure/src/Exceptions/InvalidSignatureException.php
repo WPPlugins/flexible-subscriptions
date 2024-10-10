@@ -3,7 +3,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Exceptions;
 
 use Exception;
-class InvalidSignatureException extends \Exception
+class InvalidSignatureException extends Exception
 {
     /**
      * Create a new exception instance.

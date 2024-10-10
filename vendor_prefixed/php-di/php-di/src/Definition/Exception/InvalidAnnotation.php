@@ -8,6 +8,6 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class InvalidAnnotation extends \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition
+class InvalidAnnotation extends InvalidDefinition
 {
 }

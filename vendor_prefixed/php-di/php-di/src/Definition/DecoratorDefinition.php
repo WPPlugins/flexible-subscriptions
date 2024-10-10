@@ -9,13 +9,13 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\DI\Definition;
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class DecoratorDefinition extends \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\FactoryDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ExtendsPreviousDefinition
+class DecoratorDefinition extends FactoryDefinition implements Definition, ExtendsPreviousDefinition
 {
     /**
      * @var Definition|null
      */
     private $decorated;
-    public function setExtendedDefinition(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition)
+    public function setExtendedDefinition(Definition $definition)
     {
         $this->decorated = $definition;
     }

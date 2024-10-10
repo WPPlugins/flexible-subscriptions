@@ -17,7 +17,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Re
 /**
  * Adds tagged translation.extractor services to translation extractor.
  */
-class TranslationExtractorPass implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface
+class TranslationExtractorPass implements CompilerPassInterface
 {
     private $extractorServiceId;
     private $extractorTag;
@@ -29,7 +29,7 @@ class TranslationExtractorPass implements \WPDesk\FlexibleSubscriptions\Vendor\S
         $this->extractorServiceId = $extractorServiceId;
         $this->extractorTag = $extractorTag;
     }
-    public function process(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\ContainerBuilder $container)
+    public function process(ContainerBuilder $container)
     {
         if (!$container->hasDefinition($this->extractorServiceId)) {
             return;
@@ -37,9 +37,9 @@ class TranslationExtractorPass implements \WPDesk\FlexibleSubscriptions\Vendor\S
         $definition = $container->getDefinition($this->extractorServiceId);
         foreach ($container->findTaggedServiceIds($this->extractorTag, \true) as $id => $attributes) {
             if (!isset($attributes[0]['alias'])) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Exception\RuntimeException(\sprintf('The alias for the tag "translation.extractor" of service "%s" must be set.', $id));
+                throw new RuntimeException(sprintf('The alias for the tag "translation.extractor" of service "%s" must be set.', $id));
             }
-            $definition->addMethodCall('addExtractor', [$attributes[0]['alias'], new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\DependencyInjection\Reference($id)]);
+            $definition->addMethodCall('addExtractor', [$attributes[0]['alias'], new Reference($id)]);
         }
     }
 }

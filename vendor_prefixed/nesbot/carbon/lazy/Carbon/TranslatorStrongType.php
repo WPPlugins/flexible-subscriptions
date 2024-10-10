@@ -11,18 +11,18 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon;
 
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface;
-if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\LazyTranslator::class, \false)) {
-    class LazyTranslator extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\AbstractTranslator implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\TranslatorStrongTypeInterface
+if (!class_exists(LazyTranslator::class, \false)) {
+    class LazyTranslator extends AbstractTranslator implements TranslatorStrongTypeInterface
     {
-        public function trans(?string $id, array $parameters = [], ?string $domain = null, ?string $locale = null) : string
+        public function trans(?string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string
         {
             return $this->translate($id, $parameters, $domain, $locale);
         }
-        public function getFromCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface $catalogue, string $id, string $domain = 'messages')
+        public function getFromCatalogue(MessageCatalogueInterface $catalogue, string $id, string $domain = 'messages')
         {
             $messages = $this->getPrivateProperty($catalogue, 'messages');
-            if (isset($messages[$domain . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface::INTL_DOMAIN_SUFFIX][$id])) {
-                return $messages[$domain . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface::INTL_DOMAIN_SUFFIX][$id];
+            if (isset($messages[$domain . MessageCatalogueInterface::INTL_DOMAIN_SUFFIX][$id])) {
+                return $messages[$domain . MessageCatalogueInterface::INTL_DOMAIN_SUFFIX][$id];
             }
             if (isset($messages[$domain][$id])) {
                 return $messages[$domain][$id];

@@ -47,7 +47,7 @@ class SubscriptionOrderType implements HookProvider {
 				'map_meta_cap'                     => true,
 				'publicly_queryable'               => false,
 				'exclude_from_search'              => true,
-				'show_in_menu'                     => current_user_can( 'manage_woocommerce' ) ? 'flexible-subscriptions' : true,
+				'show_in_menu'                     => 'flexible-subscriptions',
 				'hierarchical'                     => false,
 				'show_in_nav_menus'                => false,
 				'rewrite'                          => false,
@@ -107,7 +107,6 @@ class SubscriptionOrderType implements HookProvider {
 			$types[] = 'fsb_subscription';
 		}
 
-		// TODO: This conflicts with HPOS, which after this override wants to put Subscriptions in WC menu
 		if ( $for === 'admin-menu' && ! in_array( 'fsb_subscription', $types, true ) ) {
 			$types[] = 'fsb_subscription';
 		}

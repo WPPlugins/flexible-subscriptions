@@ -14,14 +14,14 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Translator
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface;
 interface ProviderInterface
 {
-    public function __toString() : string;
+    public function __toString(): string;
     /**
      * Translations available in the TranslatorBag only must be created.
      * Translations available in both the TranslatorBag and on the provider
      * must be overwritten.
      * Translations available on the provider only must be kept.
      */
-    public function write(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface $translatorBag) : void;
-    public function read(array $domains, array $locales) : \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBag;
-    public function delete(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBagInterface $translatorBag) : void;
+    public function write(TranslatorBagInterface $translatorBag): void;
+    public function read(array $domains, array $locales): TranslatorBag;
+    public function delete(TranslatorBagInterface $translatorBag): void;
 }

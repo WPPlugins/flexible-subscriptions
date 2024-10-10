@@ -10,8 +10,8 @@
  */
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon;
 
-if (!\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\LazyTranslator::class, \false)) {
-    class LazyTranslator extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\AbstractTranslator
+if (!class_exists(LazyTranslator::class, \false)) {
+    class LazyTranslator extends AbstractTranslator
     {
         /**
          * Returns the translation.

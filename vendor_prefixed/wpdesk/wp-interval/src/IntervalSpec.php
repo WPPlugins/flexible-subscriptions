@@ -5,5 +5,5 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval;
 
 interface IntervalSpec
 {
-    public function __toString() : string;
+    public function __toString(): string;
 }

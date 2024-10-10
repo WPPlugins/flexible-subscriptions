@@ -14,16 +14,16 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\
 /**
  * @author Mathieu Santostefano <msantostefano@protonmail.com>
  */
-final class NullProviderFactory extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\AbstractProviderFactory
+final class NullProviderFactory extends AbstractProviderFactory
 {
-    public function create(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\Dsn $dsn) : \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\ProviderInterface
+    public function create(Dsn $dsn): ProviderInterface
     {
         if ('null' === $dsn->getScheme()) {
-            return new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\NullProvider();
+            return new NullProvider();
         }
-        throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\UnsupportedSchemeException($dsn, 'null', $this->getSupportedSchemes());
+        throw new UnsupportedSchemeException($dsn, 'null', $this->getSupportedSchemes());
     }
-    protected function getSupportedSchemes() : array
+    protected function getSupportedSchemes(): array
     {
         return ['null'];
     }

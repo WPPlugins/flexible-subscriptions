@@ -19,7 +19,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Michel Salib <michelsalib@hotmail.com>
  */
-class TranslationWriter implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Writer\TranslationWriterInterface
+class TranslationWriter implements TranslationWriterInterface
 {
     /**
      * @var array<string, DumperInterface>
@@ -28,7 +28,7 @@ class TranslationWriter implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\
     /**
      * Adds a dumper to the writer.
      */
-    public function addDumper(string $format, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Dumper\DumperInterface $dumper)
+    public function addDumper(string $format, DumperInterface $dumper)
     {
         $this->dumpers[$format] = $dumper;
     }
@@ -39,7 +39,7 @@ class TranslationWriter implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\
      */
     public function getFormats()
     {
-        return \array_keys($this->dumpers);
+        return array_keys($this->dumpers);
     }
     /**
      * Writes translation from the catalogue according to the selected format.
@@ -49,15 +49,15 @@ class TranslationWriter implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\
      *
      * @throws InvalidArgumentException
      */
-    public function write(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $catalogue, string $format, array $options = [])
+    public function write(MessageCatalogue $catalogue, string $format, array $options = [])
     {
         if (!isset($this->dumpers[$format])) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidArgumentException(\sprintf('There is no dumper associated with format "%s".', $format));
+            throw new InvalidArgumentException(sprintf('There is no dumper associated with format "%s".', $format));
         }
         // get the right dumper
         $dumper = $this->dumpers[$format];
-        if (isset($options['path']) && !\is_dir($options['path']) && !@\mkdir($options['path'], 0777, \true) && !\is_dir($options['path'])) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\RuntimeException(\sprintf('Translation Writer was not able to create directory "%s".', $options['path']));
+        if (isset($options['path']) && !is_dir($options['path']) && !@mkdir($options['path'], 0777, \true) && !is_dir($options['path'])) {
+            throw new RuntimeException(sprintf('Translation Writer was not able to create directory "%s".', $options['path']));
         }
         // save
         $dumper->dump($catalogue, $options);

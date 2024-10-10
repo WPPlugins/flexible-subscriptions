@@ -36,20 +36,21 @@ class SubscriptionDataMetaBox extends \WC_Meta_Box_Order_Data implements HookPro
 	}
 
 	public function add_meta_boxes(): void {
-		$subscriptions_screen_id = 'fsb_subscription'; // \wc_get_page_screen_id( 'fsb_subscription' );
+		$screen = wc_get_page_screen_id( 'fsb_subscription' );
+
 		\add_meta_box(
 			'flexible-subscription-data',
 			_x( 'Subscription data', 'meta box title', 'flexible-subscriptions' ),
 			[ $this, 'output_metabox' ],
-			$subscriptions_screen_id,
+			$screen,
 			'normal',
 			'high'
 		);
-		\remove_meta_box( 'woocommerce-order-data', $subscriptions_screen_id, 'normal' );
+		\remove_meta_box( 'woocommerce-order-data', $screen, 'normal' );
 	}
 
 	public function remove_meta_boxes(): void {
-		\remove_meta_box( 'woocommerce-order-data', 'fsb_subscription', 'normal' );
+		\remove_meta_box( 'woocommerce-order-data', wc_get_page_screen_id( 'fsb_subscription' ), 'normal' );
 	}
 
 	/**

@@ -3,15 +3,15 @@
  * Plugin Name: Flexible Subscriptions
  * Plugin URI: https://www.wpdesk.net/products/flexible-subscriptions/
  * Description: Flexible Subscriptions is a WooCommerce extension that allows you to create flexible subscription products.
- * Version: 1.1.3
+ * Version: 1.2.0
  * Author: WP Desk
  * Author URI: https://www.wpdesk.net/
  * Text Domain: flexible-subscriptions
  * Domain Path: /lang/
  * Requires at least: 6.3
  * Tested up to: 6.6
- * WC requires at least: 9.0
- * WC tested up to: 9.2
+ * WC requires at least: 9.1
+ * WC tested up to: 9.3
  * License: GPL v2 or later
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -33,35 +33,25 @@
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/vendor/autoload.php';
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Init;
 
-$plugin_version = '1.1.3';
+require __DIR__ . '/vendor/autoload.php';
 
-$plugin_name        = 'Flexible Subscriptions';
-$plugin_class_name  = \WPDesk\FlexibleSubscriptions\Plugin::class;
-$plugin_text_domain = 'flexible-subscriptions';
-$product_id         = 'Flexible Subscriptions';
-$plugin_file        = __FILE__;
-$plugin_dir         = __DIR__;
+Init::setup(
+	[
+		'hook_resources_path' => 'config/hook_providers',
+		'services'            => 'config/services.inc.php',
 
-$requirements = [
-	'php'          => '7.4',
-	'wp'           => '6.2',
-	'repo_plugins' => [
-		[
-			'name'      => 'woocommerce/woocommerce.php',
-			'nice_name' => 'WooCommerce',
-			'version'   => '8.9',
+		'requirements'        => [
+			'php'          => '7.4',
+			'wp'           => '6.3',
+			'repo_plugins' => [
+				[
+					'name'      => 'woocommerce/woocommerce.php',
+					'nice_name' => 'WooCommerce',
+					'version'   => '8.9',
+				],
+			],
 		],
-	],
-// 	'modules'      => [
-// 		[
-// 			'name'      => 'intl',
-// 			'nice_name' => 'intl',
-// 		],
-// 	],
-];
-
-
-require __DIR__ . '/vendor_prefixed/php-di/php-di/src/functions.php';
-require __DIR__ . '/vendor_prefixed/wpdesk/wp-plugin-flow-common/src/plugin-init-php52-free.php';
+	]
+)->boot();

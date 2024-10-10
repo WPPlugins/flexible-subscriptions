@@ -9,9 +9,9 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\AutowireDefinition;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class AutowireDefinitionHelper extends \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Helper\CreateDefinitionHelper
+class AutowireDefinitionHelper extends CreateDefinitionHelper
 {
-    const DEFINITION_CLASS = \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\AutowireDefinition::class;
+    const DEFINITION_CLASS = AutowireDefinition::class;
     /**
      * Defines a value for a specific argument of the constructor.
      *

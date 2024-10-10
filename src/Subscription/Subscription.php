@@ -327,6 +327,12 @@ class Subscription extends \WC_Order {
 	#[\Override]
 	final protected function set_date_prop( $prop, $value ): void {
 		if ( $value instanceof \DateTimeInterface ) {
+			// Make sure, WC_DateTime is respected, as used internally by WC
+			if ( $value instanceof \WC_DateTime ) {
+				$this->set_prop( $prop, $value );
+				return;
+			}
+
 			if ( $value instanceof \DateTime ) {
 				$value = \DateTimeImmutable::createFromMutable( $value );
 			}

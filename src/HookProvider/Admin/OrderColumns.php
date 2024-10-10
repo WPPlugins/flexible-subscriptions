@@ -24,7 +24,11 @@ final class OrderColumns implements HookProvider {
 		add_filter( 'manage_edit-shop_order_columns', [ $this, 'add_contains_subscription_column' ] );
 		add_action( 'manage_shop_order_posts_custom_column', [ $this, 'add_contains_subscription_column_content' ], 10, 2 );
 
+		add_filter( 'woocommerce_shop_order_list_table_columns', [$this, 'add_contains_subscription_column'] );
+		add_action( 'woocommerce_shop_order_list_table_custom_column', [$this, 'add_contains_subscription_column_content'], 10, 2 );
+
 		add_action( 'restrict_manage_posts', [ $this, 'add_contains_subscription_filter' ] );
+		add_action( 'woocommerce_order_list_table_restrict_manage_orders', [ $this, 'add_contains_subscription_filter' ] );
 	}
 
 	public function add_contains_subscription_filter( $post_type ) {

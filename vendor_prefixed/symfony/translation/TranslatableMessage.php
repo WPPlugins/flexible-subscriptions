@@ -15,7 +15,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\Translator
 /**
  * @author Nate Wiebe <nate@northern.co>
  */
-class TranslatableMessage implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatableInterface
+class TranslatableMessage implements TranslatableInterface
 {
     private $message;
     private $parameters;
@@ -26,26 +26,26 @@ class TranslatableMessage implements \WPDesk\FlexibleSubscriptions\Vendor\Symfon
         $this->parameters = $parameters;
         $this->domain = $domain;
     }
-    public function __toString() : string
+    public function __toString(): string
     {
         return $this->getMessage();
     }
-    public function getMessage() : string
+    public function getMessage(): string
     {
         return $this->message;
     }
-    public function getParameters() : array
+    public function getParameters(): array
     {
         return $this->parameters;
     }
-    public function getDomain() : ?string
+    public function getDomain(): ?string
     {
         return $this->domain;
     }
-    public function trans(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatorInterface $translator, ?string $locale = null) : string
+    public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
-        return $translator->trans($this->getMessage(), \array_map(static function ($parameter) use($translator, $locale) {
-            return $parameter instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Contracts\Translation\TranslatableInterface ? $parameter->trans($translator, $locale) : $parameter;
+        return $translator->trans($this->getMessage(), array_map(static function ($parameter) use ($translator, $locale) {
+            return $parameter instanceof TranslatableInterface ? $parameter->trans($translator, $locale) : $parameter;
         }, $this->getParameters()), $this->getDomain(), $locale);
     }
 }

@@ -13,7 +13,7 @@ use ReflectionClass;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition
+class ObjectDefinition implements Definition
 {
     /**
      * Entry name (most of the time, same as $classname).
@@ -64,7 +64,7 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
         $this->name = $name;
         $this->setClassName($className);
     }
-    public function getName() : string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -77,7 +77,7 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
         $this->className = $className;
         $this->updateCache();
     }
-    public function getClassName() : string
+    public function getClassName(): string
     {
         if ($this->className !== null) {
             return $this->className;
@@ -91,11 +91,11 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
     {
         return $this->constructorInjection;
     }
-    public function setConstructorInjection(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection $constructorInjection)
+    public function setConstructorInjection(MethodInjection $constructorInjection)
     {
         $this->constructorInjection = $constructorInjection;
     }
-    public function completeConstructorInjection(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection $injection)
+    public function completeConstructorInjection(MethodInjection $injection)
     {
         if ($this->constructorInjection !== null) {
             // Merge
@@ -108,11 +108,11 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
     /**
      * @return PropertyInjection[] Property injections
      */
-    public function getPropertyInjections() : array
+    public function getPropertyInjections(): array
     {
         return $this->propertyInjections;
     }
-    public function addPropertyInjection(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\PropertyInjection $propertyInjection)
+    public function addPropertyInjection(PropertyInjection $propertyInjection)
     {
         $className = $propertyInjection->getClassName();
         if ($className) {
@@ -127,16 +127,16 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
     /**
      * @return MethodInjection[] Method injections
      */
-    public function getMethodInjections() : array
+    public function getMethodInjections(): array
     {
         // Return array leafs
         $injections = [];
-        \array_walk_recursive($this->methodInjections, function ($injection) use(&$injections) {
+        array_walk_recursive($this->methodInjections, function ($injection) use (&$injections) {
             $injections[] = $injection;
         });
         return $injections;
     }
-    public function addMethodInjection(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection $methodInjection)
+    public function addMethodInjection(MethodInjection $methodInjection)
     {
         $method = $methodInjection->getMethodName();
         if (!isset($this->methodInjections[$method])) {
@@ -144,7 +144,7 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
         }
         $this->methodInjections[$method][] = $methodInjection;
     }
-    public function completeFirstMethodInjection(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection $injection)
+    public function completeFirstMethodInjection(MethodInjection $injection)
     {
         $method = $injection->getMethodName();
         if (isset($this->methodInjections[$method][0])) {
@@ -159,7 +159,7 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
     {
         $this->lazy = $lazy;
     }
-    public function isLazy() : bool
+    public function isLazy(): bool
     {
         if ($this->lazy !== null) {
             return $this->lazy;
@@ -167,24 +167,24 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
         // Default value
         return \false;
     }
-    public function classExists() : bool
+    public function classExists(): bool
     {
         return $this->classExists;
     }
-    public function isInstantiable() : bool
+    public function isInstantiable(): bool
     {
         return $this->isInstantiable;
     }
     public function replaceNestedDefinitions(callable $replacer)
     {
-        \array_walk($this->propertyInjections, function (\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\PropertyInjection $propertyInjection) use($replacer) {
+        array_walk($this->propertyInjections, function (PropertyInjection $propertyInjection) use ($replacer) {
             $propertyInjection->replaceNestedDefinition($replacer);
         });
         if ($this->constructorInjection) {
             $this->constructorInjection->replaceNestedDefinitions($replacer);
         }
-        \array_walk($this->methodInjections, function ($injectionArray) use($replacer) {
-            \array_walk($injectionArray, function (\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition\MethodInjection $methodInjection) use($replacer) {
+        array_walk($this->methodInjections, function ($injectionArray) use ($replacer) {
+            array_walk($injectionArray, function (MethodInjection $methodInjection) use ($replacer) {
                 $methodInjection->replaceNestedDefinitions($replacer);
             });
         });
@@ -198,26 +198,26 @@ class ObjectDefinition implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Defini
     {
         $className = $this->getClassName();
         foreach ($replacements as $replacement) {
-            $pos = \strpos($className, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionArray::WILDCARD);
+            $pos = strpos($className, DefinitionArray::WILDCARD);
             if ($pos !== \false) {
-                $className = \substr_replace($className, $replacement, $pos, 1);
+                $className = substr_replace($className, $replacement, $pos, 1);
             }
         }
         $this->setClassName($className);
     }
     public function __toString()
     {
-        return (new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Dumper\ObjectDefinitionDumper())->dump($this);
+        return (new ObjectDefinitionDumper())->dump($this);
     }
     private function updateCache()
     {
         $className = $this->getClassName();
-        $this->classExists = \class_exists($className) || \interface_exists($className);
+        $this->classExists = class_exists($className) || interface_exists($className);
         if (!$this->classExists) {
             $this->isInstantiable = \false;
             return;
         }
-        $class = new \ReflectionClass($className);
+        $class = new ReflectionClass($className);
         $this->isInstantiable = $class->isInstantiable();
     }
 }

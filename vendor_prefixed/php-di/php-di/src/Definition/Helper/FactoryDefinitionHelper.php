@@ -11,7 +11,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\FactoryDefinition;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class FactoryDefinitionHelper implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Helper\DefinitionHelper
+class FactoryDefinitionHelper implements DefinitionHelper
 {
     /**
      * @var callable
@@ -38,12 +38,12 @@ class FactoryDefinitionHelper implements \WPDesk\FlexibleSubscriptions\Vendor\DI
      * @param string $entryName Container entry name
      * @return FactoryDefinition
      */
-    public function getDefinition(string $entryName) : \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition
+    public function getDefinition(string $entryName): Definition
     {
         if ($this->decorate) {
-            return new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\DecoratorDefinition($entryName, $this->factory, $this->parameters);
+            return new DecoratorDefinition($entryName, $this->factory, $this->parameters);
         }
-        return new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\FactoryDefinition($entryName, $this->factory, $this->parameters);
+        return new FactoryDefinition($entryName, $this->factory, $this->parameters);
     }
     /**
      * Defines arguments to pass to the factory.

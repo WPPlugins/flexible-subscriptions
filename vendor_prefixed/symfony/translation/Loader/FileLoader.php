@@ -16,18 +16,18 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\
 /**
  * @author Abdellatif Ait boudad <a.aitboudad@gmail.com>
  */
-abstract class FileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\ArrayLoader
+abstract class FileLoader extends ArrayLoader
 {
     /**
      * {@inheritdoc}
      */
     public function load($resource, string $locale, string $domain = 'messages')
     {
-        if (!\stream_is_local($resource)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('This is not a local file "%s".', $resource));
+        if (!stream_is_local($resource)) {
+            throw new InvalidResourceException(sprintf('This is not a local file "%s".', $resource));
         }
-        if (!\file_exists($resource)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\NotFoundResourceException(\sprintf('File "%s" not found.', $resource));
+        if (!file_exists($resource)) {
+            throw new NotFoundResourceException(sprintf('File "%s" not found.', $resource));
         }
         $messages = $this->loadResource($resource);
         // empty resource
@@ -36,11 +36,11 @@ abstract class FileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
         }
         // not an array
         if (!\is_array($messages)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException(\sprintf('Unable to load file "%s".', $resource));
+            throw new InvalidResourceException(sprintf('Unable to load file "%s".', $resource));
         }
         $catalogue = parent::load($messages, $locale, $domain);
-        if (\class_exists(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\FileResource::class)) {
-            $catalogue->addResource(new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\FileResource($resource));
+        if (class_exists(FileResource::class)) {
+            $catalogue->addResource(new FileResource($resource));
         }
         return $catalogue;
     }
@@ -49,5 +49,5 @@ abstract class FileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
      *
      * @throws InvalidResourceException if stream content has an invalid format
      */
-    protected abstract function loadResource(string $resource);
+    abstract protected function loadResource(string $resource);
 }

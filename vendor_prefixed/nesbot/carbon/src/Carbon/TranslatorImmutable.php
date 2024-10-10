@@ -13,11 +13,11 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon;
 use WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\ImmutableException;
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\ConfigCacheFactoryInterface;
 use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatterInterface;
-class TranslatorImmutable extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Translator
+class TranslatorImmutable extends Translator
 {
     /** @var bool */
     private $constructed = \false;
-    public function __construct($locale, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Formatter\MessageFormatterInterface $formatter = null, $cacheDir = null, $debug = \false)
+    public function __construct($locale, MessageFormatterInterface $formatter = null, $cacheDir = null, $debug = \false)
     {
         parent::__construct($locale, $formatter, $cacheDir, $debug);
         $this->constructed = \true;
@@ -54,7 +54,7 @@ class TranslatorImmutable extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Tr
     /**
      * @codeCoverageIgnore
      */
-    public function setConfigCacheFactory(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\ConfigCacheFactoryInterface $configCacheFactory) : void
+    public function setConfigCacheFactory(ConfigCacheFactoryInterface $configCacheFactory): void
     {
         $this->disallowMutation(__METHOD__);
         parent::setConfigCacheFactory($configCacheFactory);
@@ -75,7 +75,7 @@ class TranslatorImmutable extends \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Tr
     private function disallowMutation($method)
     {
         if ($this->constructed) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\ImmutableException($method . ' not allowed on ' . static::class);
+            throw new ImmutableException($method . ' not allowed on ' . static::class);
         }
     }
 }

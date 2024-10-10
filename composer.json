@@ -17,7 +17,7 @@
 		"autoloader-suffix": "FlexibleSubscriptions",
 		"sort-packages": true,
 		"platform": {
-			"php": "7.4"
+			"php": "7.4.33"
 		},
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true,
@@ -43,17 +43,19 @@
 		"woocommerce/action-scheduler": "*",
 		"wpdesk/order-data-transfer": "^1.0",
 		"wpdesk/phpstan-rules": "^1.1",
-		"wpdesk/wp-builder": "^2.0",
+		"wpdesk/wp-basic-requirements": "^3.6",
 		"wpdesk/wp-clock": "^1.0",
 		"wpdesk/wp-code-sniffer": "^1",
 		"wpdesk/wp-codeception": "^2.11",
 		"wpdesk/wp-format": "^1.0",
 		"wpdesk/wp-forms": "^3",
+		"wpdesk/wp-init": "0.10.*",
 		"wpdesk/wp-interval": "^1.0",
-		"wpdesk/wp-logs": "^1.11",
-		"wpdesk/wp-plugin-flow-free": "^1.0",
-		"wpdesk/wp-wpdesk-composer": "^2.24",
-		"wpdesk/wp-wpdesk-marketing": "^1.1"
+		"wpdesk/wp-logs": "^1",
+		"wpdesk/wp-notice": "^3",
+		"wpdesk/wp-wpdesk-composer": "^3",
+		"wpdesk/wp-wpdesk-marketing": "^1.1",
+		"wpdesk/wp-wpdesk-tracker": "^3.7"
 	},
 	"extra": {
 		"text-domain": "flexible-subscriptions",
@@ -65,9 +67,7 @@
 		},
 		"po-files": {
 			"pl_PL": "pl_PL.po"
-		},
-		"php-requires": "7.4",
-		"prefix_psr": true
+		}
 	},
 	"scripts": {
 		"phpcs": "phpcs",

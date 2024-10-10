@@ -12,7 +12,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use InvalidArgumentException as BaseInvalidArgumentException;
 use Throwable;
-class UnknownGetterException extends \InvalidArgumentException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\InvalidArgumentException
+class UnknownGetterException extends BaseInvalidArgumentException implements InvalidArgumentException
 {
     /**
      * The getter.
@@ -27,7 +27,7 @@ class UnknownGetterException extends \InvalidArgumentException implements \WPDes
      * @param int            $code
      * @param Throwable|null $previous
      */
-    public function __construct($getter, $code = 0, \Throwable $previous = null)
+    public function __construct($getter, $code = 0, Throwable $previous = null)
     {
         $this->getter = $getter;
         parent::__construct("Unknown getter '{$getter}'", $code, $previous);
@@ -37,7 +37,7 @@ class UnknownGetterException extends \InvalidArgumentException implements \WPDes
      *
      * @return string
      */
-    public function getGetter() : string
+    public function getGetter(): string
     {
         return $this->getter;
     }

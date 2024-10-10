@@ -34,7 +34,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface, \WPDesk\FlexibleSubscriptions\Vendor\DI\FactoryInterface, \WPDesk\FlexibleSubscriptions\Vendor\Invoker\InvokerInterface
+class Container implements ContainerInterface, FactoryInterface, InvokerInterface
 {
     /**
      * Map of entries that are already resolved.
@@ -84,14 +84,14 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
      *
      * @param ContainerInterface $wrapperContainer If the container is wrapped by another container.
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\MutableDefinitionSource $definitionSource = null, \WPDesk\FlexibleSubscriptions\Vendor\DI\Proxy\ProxyFactory $proxyFactory = null, \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $wrapperContainer = null)
+    public function __construct(MutableDefinitionSource $definitionSource = null, ProxyFactory $proxyFactory = null, ContainerInterface $wrapperContainer = null)
     {
         $this->delegateContainer = $wrapperContainer ?: $this;
         $this->definitionSource = $definitionSource ?: $this->createDefaultDefinitionSource();
-        $this->proxyFactory = $proxyFactory ?: new \WPDesk\FlexibleSubscriptions\Vendor\DI\Proxy\ProxyFactory(\false);
-        $this->definitionResolver = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Resolver\ResolverDispatcher($this->delegateContainer, $this->proxyFactory);
+        $this->proxyFactory = $proxyFactory ?: new ProxyFactory(\false);
+        $this->definitionResolver = new ResolverDispatcher($this->delegateContainer, $this->proxyFactory);
         // Auto-register the container
-        $this->resolvedEntries = [self::class => $this, \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface::class => $this->delegateContainer, \WPDesk\FlexibleSubscriptions\Vendor\DI\FactoryInterface::class => $this, \WPDesk\FlexibleSubscriptions\Vendor\Invoker\InvokerInterface::class => $this];
+        $this->resolvedEntries = [self::class => $this, ContainerInterface::class => $this->delegateContainer, FactoryInterface::class => $this, InvokerInterface::class => $this];
     }
     /**
      * Returns an entry of the container by its name.
@@ -106,12 +106,12 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
     public function get($name)
     {
         // If the entry is already resolved we return it
-        if (isset($this->resolvedEntries[$name]) || \array_key_exists($name, $this->resolvedEntries)) {
+        if (isset($this->resolvedEntries[$name]) || array_key_exists($name, $this->resolvedEntries)) {
             return $this->resolvedEntries[$name];
         }
         $definition = $this->getDefinition($name);
         if (!$definition) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\NotFoundException("No entry or class found for '{$name}'");
+            throw new NotFoundException("No entry or class found for '{$name}'");
         }
         $value = $this->resolveDefinition($definition);
         $this->resolvedEntries[$name] = $value;
@@ -125,7 +125,7 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
     private function getDefinition($name)
     {
         // Local cache that avoids fetching the same definition twice
-        if (!\array_key_exists($name, $this->fetchedDefinitions)) {
+        if (!array_key_exists($name, $this->fetchedDefinitions)) {
             $this->fetchedDefinitions[$name] = $this->definitionSource->getDefinition($name);
         }
         return $this->fetchedDefinitions[$name];
@@ -151,16 +151,16 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
      */
     public function make($name, array $parameters = [])
     {
-        if (!\is_string($name)) {
-            throw new \InvalidArgumentException(\sprintf('The name parameter must be of type string, %s given', \is_object($name) ? \get_class($name) : \gettype($name)));
+        if (!is_string($name)) {
+            throw new InvalidArgumentException(sprintf('The name parameter must be of type string, %s given', is_object($name) ? get_class($name) : gettype($name)));
         }
         $definition = $this->getDefinition($name);
         if (!$definition) {
             // If the entry is already resolved we return it
-            if (\array_key_exists($name, $this->resolvedEntries)) {
+            if (array_key_exists($name, $this->resolvedEntries)) {
                 return $this->resolvedEntries[$name];
             }
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\NotFoundException("No entry or class found for '{$name}'");
+            throw new NotFoundException("No entry or class found for '{$name}'");
         }
         return $this->resolveDefinition($definition, $parameters);
     }
@@ -174,10 +174,10 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
      */
     public function has($name)
     {
-        if (!\is_string($name)) {
-            throw new \InvalidArgumentException(\sprintf('The name parameter must be of type string, %s given', \is_object($name) ? \get_class($name) : \gettype($name)));
+        if (!is_string($name)) {
+            throw new InvalidArgumentException(sprintf('The name parameter must be of type string, %s given', is_object($name) ? get_class($name) : gettype($name)));
         }
-        if (\array_key_exists($name, $this->resolvedEntries)) {
+        if (array_key_exists($name, $this->resolvedEntries)) {
             return \true;
         }
         $definition = $this->getDefinition($name);
@@ -200,14 +200,14 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
         if (!$instance) {
             return $instance;
         }
-        $className = \get_class($instance);
+        $className = get_class($instance);
         // If the class is anonymous, don't cache its definition
         // Checking for anonymous classes is cleaner via Reflection, but also slower
-        $objectDefinition = \false !== \strpos($className, '@anonymous') ? $this->definitionSource->getDefinition($className) : $this->getDefinition($className);
-        if (!$objectDefinition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition) {
+        $objectDefinition = \false !== strpos($className, '@anonymous') ? $this->definitionSource->getDefinition($className) : $this->getDefinition($className);
+        if (!$objectDefinition instanceof ObjectDefinition) {
             return $instance;
         }
-        $definition = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\InstanceDefinition($instance, $objectDefinition);
+        $definition = new InstanceDefinition($instance, $objectDefinition);
         $this->definitionResolver->resolve($definition);
         return $instance;
     }
@@ -235,14 +235,14 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
      */
     public function set(string $name, $value)
     {
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Helper\DefinitionHelper) {
+        if ($value instanceof DefinitionHelper) {
             $value = $value->getDefinition($name);
         } elseif ($value instanceof \Closure) {
-            $value = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\FactoryDefinition($name, $value);
+            $value = new FactoryDefinition($name, $value);
         }
-        if ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ValueDefinition) {
+        if ($value instanceof ValueDefinition) {
             $this->resolvedEntries[$name] = $value->getValue();
-        } elseif ($value instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        } elseif ($value instanceof Definition) {
             $value->setName($name);
             $this->setDefinition($name, $value);
         } else {
@@ -254,10 +254,10 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
      *
      * @return string[]
      */
-    public function getKnownEntryNames() : array
+    public function getKnownEntryNames(): array
     {
-        $entries = \array_unique(\array_merge(\array_keys($this->definitionSource->getDefinitions()), \array_keys($this->resolvedEntries)));
-        \sort($entries);
+        $entries = array_unique(array_merge(array_keys($this->definitionSource->getDefinitions()), array_keys($this->resolvedEntries)));
+        sort($entries);
         return $entries;
     }
     /**
@@ -268,37 +268,37 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
      * @throws InvalidDefinition
      * @throws NotFoundException
      */
-    public function debugEntry(string $name) : string
+    public function debugEntry(string $name): string
     {
         $definition = $this->definitionSource->getDefinition($name);
-        if ($definition instanceof \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition) {
+        if ($definition instanceof Definition) {
             return (string) $definition;
         }
-        if (\array_key_exists($name, $this->resolvedEntries)) {
+        if (array_key_exists($name, $this->resolvedEntries)) {
             return $this->getEntryType($this->resolvedEntries[$name]);
         }
-        throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\NotFoundException("No entry or class found for '{$name}'");
+        throw new NotFoundException("No entry or class found for '{$name}'");
     }
     /**
      * Get formatted entry type.
      *
      * @param mixed $entry
      */
-    private function getEntryType($entry) : string
+    private function getEntryType($entry): string
     {
-        if (\is_object($entry)) {
-            return \sprintf("Object (\n    class = %s\n)", \get_class($entry));
+        if (is_object($entry)) {
+            return sprintf("Object (\n    class = %s\n)", get_class($entry));
         }
-        if (\is_array($entry)) {
-            return \preg_replace(['/^array \\(/', '/\\)$/'], ['[', ']'], \var_export($entry, \true));
+        if (is_array($entry)) {
+            return preg_replace(['/^array \(/', '/\)$/'], ['[', ']'], var_export($entry, \true));
         }
-        if (\is_string($entry)) {
-            return \sprintf('Value (\'%s\')', $entry);
+        if (is_string($entry)) {
+            return sprintf('Value (\'%s\')', $entry);
         }
-        if (\is_bool($entry)) {
-            return \sprintf('Value (%s)', $entry === \true ? 'true' : 'false');
+        if (is_bool($entry)) {
+            return sprintf('Value (%s)', $entry === \true ? 'true' : 'false');
         }
-        return \sprintf('Value (%s)', \is_scalar($entry) ? $entry : \ucfirst(\gettype($entry)));
+        return sprintf('Value (%s)', is_scalar($entry) ? $entry : ucfirst(gettype($entry)));
     }
     /**
      * Resolves a definition.
@@ -308,12 +308,12 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
      * @throws DependencyException Error while resolving the entry.
      * @return mixed
      */
-    private function resolveDefinition(\WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition, array $parameters = [])
+    private function resolveDefinition(Definition $definition, array $parameters = [])
     {
         $entryName = $definition->getName();
         // Check if we are already getting this entry -> circular dependency
         if (isset($this->entriesBeingResolved[$entryName])) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\DependencyException("Circular dependency detected while trying to resolve entry '{$entryName}'");
+            throw new DependencyException("Circular dependency detected while trying to resolve entry '{$entryName}'");
         }
         $this->entriesBeingResolved[$entryName] = \true;
         // Resolve the definition
@@ -324,28 +324,28 @@ class Container implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\Co
         }
         return $value;
     }
-    protected function setDefinition(string $name, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Definition $definition)
+    protected function setDefinition(string $name, Definition $definition)
     {
         // Clear existing entry if it exists
-        if (\array_key_exists($name, $this->resolvedEntries)) {
+        if (array_key_exists($name, $this->resolvedEntries)) {
             unset($this->resolvedEntries[$name]);
         }
         $this->fetchedDefinitions = [];
         // Completely clear this local cache
         $this->definitionSource->addDefinition($definition);
     }
-    private function getInvoker() : \WPDesk\FlexibleSubscriptions\Vendor\Invoker\InvokerInterface
+    private function getInvoker(): InvokerInterface
     {
         if (!$this->invoker) {
-            $parameterResolver = new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\ResolverChain([new \WPDesk\FlexibleSubscriptions\Vendor\DI\Invoker\DefinitionParameterResolver($this->definitionResolver), new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\NumericArrayResolver(), new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\AssociativeArrayResolver(), new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\DefaultValueResolver(), new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\Container\TypeHintContainerResolver($this->delegateContainer)]);
-            $this->invoker = new \WPDesk\FlexibleSubscriptions\Vendor\Invoker\Invoker($parameterResolver, $this);
+            $parameterResolver = new ResolverChain([new DefinitionParameterResolver($this->definitionResolver), new NumericArrayResolver(), new AssociativeArrayResolver(), new DefaultValueResolver(), new TypeHintContainerResolver($this->delegateContainer)]);
+            $this->invoker = new Invoker($parameterResolver, $this);
         }
         return $this->invoker;
     }
-    private function createDefaultDefinitionSource() : \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\SourceChain
+    private function createDefaultDefinitionSource(): SourceChain
     {
-        $source = new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\SourceChain([new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\ReflectionBasedAutowiring()]);
-        $source->setMutableDefinitionSource(new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\DefinitionArray([], new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\ReflectionBasedAutowiring()));
+        $source = new SourceChain([new ReflectionBasedAutowiring()]);
+        $source->setMutableDefinitionSource(new DefinitionArray([], new ReflectionBasedAutowiring()));
         return $source;
     }
 }

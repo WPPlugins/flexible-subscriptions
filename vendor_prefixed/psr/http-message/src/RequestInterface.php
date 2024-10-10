@@ -21,7 +21,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor\Psr\Http\Message;
  * be implemented such that they retain the internal state of the current
  * message and return an instance that contains the changed state.
  */
-interface RequestInterface extends \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http\Message\MessageInterface
+interface RequestInterface extends MessageInterface
 {
     /**
      * Retrieves the message's request target.
@@ -39,7 +39,7 @@ interface RequestInterface extends \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http
      *
      * @return string
      */
-    public function getRequestTarget() : string;
+    public function getRequestTarget(): string;
     /**
      * Return an instance with the specific request-target.
      *
@@ -57,13 +57,13 @@ interface RequestInterface extends \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http
      * @param string $requestTarget
      * @return static
      */
-    public function withRequestTarget(string $requestTarget) : \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http\Message\RequestInterface;
+    public function withRequestTarget(string $requestTarget): RequestInterface;
     /**
      * Retrieves the HTTP method of the request.
      *
      * @return string Returns the request method.
      */
-    public function getMethod() : string;
+    public function getMethod(): string;
     /**
      * Return an instance with the provided HTTP method.
      *
@@ -79,7 +79,7 @@ interface RequestInterface extends \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http
      * @return static
      * @throws \InvalidArgumentException for invalid HTTP methods.
      */
-    public function withMethod(string $method) : \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http\Message\RequestInterface;
+    public function withMethod(string $method): RequestInterface;
     /**
      * Retrieves the URI instance.
      *
@@ -89,7 +89,7 @@ interface RequestInterface extends \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http
      * @return UriInterface Returns a UriInterface instance
      *     representing the URI of the request.
      */
-    public function getUri() : \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http\Message\UriInterface;
+    public function getUri(): UriInterface;
     /**
      * Returns an instance with the provided URI.
      *
@@ -120,5 +120,5 @@ interface RequestInterface extends \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http
      * @param bool $preserveHost Preserve the original state of the Host header.
      * @return static
      */
-    public function withUri(\WPDesk\FlexibleSubscriptions\Vendor\Psr\Http\Message\UriInterface $uri, bool $preserveHost = \false) : \WPDesk\FlexibleSubscriptions\Vendor\Psr\Http\Message\RequestInterface;
+    public function withUri(UriInterface $uri, bool $preserveHost = \false): RequestInterface;
 }

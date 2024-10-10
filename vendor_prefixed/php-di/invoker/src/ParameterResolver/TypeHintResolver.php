@@ -10,14 +10,14 @@ use ReflectionNamedType;
  *
  * Tries to match type-hints with the parameters provided.
  */
-class TypeHintResolver implements \WPDesk\FlexibleSubscriptions\Vendor\Invoker\ParameterResolver\ParameterResolver
+class TypeHintResolver implements ParameterResolver
 {
-    public function getParameters(\ReflectionFunctionAbstract $reflection, array $providedParameters, array $resolvedParameters) : array
+    public function getParameters(ReflectionFunctionAbstract $reflection, array $providedParameters, array $resolvedParameters): array
     {
         $parameters = $reflection->getParameters();
         // Skip parameters already resolved
         if (!empty($resolvedParameters)) {
-            $parameters = \array_diff_key($parameters, $resolvedParameters);
+            $parameters = array_diff_key($parameters, $resolvedParameters);
         }
         foreach ($parameters as $index => $parameter) {
             $parameterType = $parameter->getType();
@@ -25,7 +25,7 @@ class TypeHintResolver implements \WPDesk\FlexibleSubscriptions\Vendor\Invoker\P
                 // No type
                 continue;
             }
-            if (!$parameterType instanceof \ReflectionNamedType) {
+            if (!$parameterType instanceof ReflectionNamedType) {
                 // Union types are not supported
                 continue;
             }
@@ -37,7 +37,7 @@ class TypeHintResolver implements \WPDesk\FlexibleSubscriptions\Vendor\Invoker\P
             if ($parameterClass === 'self') {
                 $parameterClass = $parameter->getDeclaringClass()->getName();
             }
-            if (\array_key_exists($parameterClass, $providedParameters)) {
+            if (array_key_exists($parameterClass, $providedParameters)) {
                 $resolvedParameters[$index] = $providedParameters[$parameterClass];
             }
         }

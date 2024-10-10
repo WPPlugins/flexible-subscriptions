@@ -3,7 +3,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Laravel\SerializableClosure\Support;
 
 use SplObjectStorage;
-class ClosureScope extends \SplObjectStorage
+class ClosureScope extends SplObjectStorage
 {
     /**
      * The number of serializations in current scope.

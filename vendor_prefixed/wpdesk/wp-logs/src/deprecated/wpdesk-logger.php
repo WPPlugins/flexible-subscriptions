@@ -5,7 +5,7 @@ namespace WPDesk\FlexibleSubscriptions\Vendor;
 if (!\defined('ABSPATH')) {
     exit;
 }
-if (!\class_exists('WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk_Logger')) {
+if (!\class_exists('WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Logger')) {
     /**
      * @deprecated Only for backward compatibility. Please use injected Logger compatible with PSR
      */

@@ -15,7 +15,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\
 /**
  * @author Fabien Potencier <fabien@symfony.com>
  */
-class MessageCatalogue implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface, \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MetadataAwareInterface
+class MessageCatalogue implements MessageCatalogueInterface, MetadataAwareInterface
 {
     private $messages = [];
     private $metadata = [];
@@ -45,12 +45,12 @@ class MessageCatalogue implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
     {
         $domains = [];
         foreach ($this->messages as $domain => $messages) {
-            if (\str_ends_with($domain, self::INTL_DOMAIN_SUFFIX)) {
-                $domain = \substr($domain, 0, -\strlen(self::INTL_DOMAIN_SUFFIX));
+            if (str_ends_with($domain, self::INTL_DOMAIN_SUFFIX)) {
+                $domain = substr($domain, 0, -\strlen(self::INTL_DOMAIN_SUFFIX));
             }
             $domains[$domain] = $domain;
         }
-        return \array_values($domains);
+        return array_values($domains);
     }
     /**
      * {@inheritdoc}
@@ -59,15 +59,15 @@ class MessageCatalogue implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
     {
         if (null !== $domain) {
             // skip messages merge if intl-icu requested explicitly
-            if (\str_ends_with($domain, self::INTL_DOMAIN_SUFFIX)) {
+            if (str_ends_with($domain, self::INTL_DOMAIN_SUFFIX)) {
                 return $this->messages[$domain] ?? [];
             }
             return ($this->messages[$domain . self::INTL_DOMAIN_SUFFIX] ?? []) + ($this->messages[$domain] ?? []);
         }
         $allMessages = [];
         foreach ($this->messages as $domain => $messages) {
-            if (\str_ends_with($domain, self::INTL_DOMAIN_SUFFIX)) {
-                $domain = \substr($domain, 0, -\strlen(self::INTL_DOMAIN_SUFFIX));
+            if (str_ends_with($domain, self::INTL_DOMAIN_SUFFIX)) {
+                $domain = substr($domain, 0, -\strlen(self::INTL_DOMAIN_SUFFIX));
                 $allMessages[$domain] = $messages + ($allMessages[$domain] ?? []);
             } else {
                 $allMessages[$domain] = ($allMessages[$domain] ?? []) + $messages;
@@ -131,7 +131,7 @@ class MessageCatalogue implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
      */
     public function add(array $messages, string $domain = 'messages')
     {
-        $altDomain = \str_ends_with($domain, self::INTL_DOMAIN_SUFFIX) ? \substr($domain, 0, -\strlen(self::INTL_DOMAIN_SUFFIX)) : $domain . self::INTL_DOMAIN_SUFFIX;
+        $altDomain = str_ends_with($domain, self::INTL_DOMAIN_SUFFIX) ? substr($domain, 0, -\strlen(self::INTL_DOMAIN_SUFFIX)) : $domain . self::INTL_DOMAIN_SUFFIX;
         foreach ($messages as $id => $message) {
             unset($this->messages[$altDomain][$id]);
             $this->messages[$domain][$id] = $message;
@@ -143,22 +143,22 @@ class MessageCatalogue implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
     /**
      * {@inheritdoc}
      */
-    public function addCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface $catalogue)
+    public function addCatalogue(MessageCatalogueInterface $catalogue)
     {
         if ($catalogue->getLocale() !== $this->locale) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\LogicException(\sprintf('Cannot add a catalogue for locale "%s" as the current locale for this catalogue is "%s".', $catalogue->getLocale(), $this->locale));
+            throw new LogicException(sprintf('Cannot add a catalogue for locale "%s" as the current locale for this catalogue is "%s".', $catalogue->getLocale(), $this->locale));
         }
         foreach ($catalogue->all() as $domain => $messages) {
             if ($intlMessages = $catalogue->all($domain . self::INTL_DOMAIN_SUFFIX)) {
                 $this->add($intlMessages, $domain . self::INTL_DOMAIN_SUFFIX);
-                $messages = \array_diff_key($messages, $intlMessages);
+                $messages = array_diff_key($messages, $intlMessages);
             }
             $this->add($messages, $domain);
         }
         foreach ($catalogue->getResources() as $resource) {
             $this->addResource($resource);
         }
-        if ($catalogue instanceof \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MetadataAwareInterface) {
+        if ($catalogue instanceof MetadataAwareInterface) {
             $metadata = $catalogue->getMetadata('', '');
             $this->addMetadata($metadata);
         }
@@ -166,19 +166,19 @@ class MessageCatalogue implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
     /**
      * {@inheritdoc}
      */
-    public function addFallbackCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface $catalogue)
+    public function addFallbackCatalogue(MessageCatalogueInterface $catalogue)
     {
         // detect circular references
         $c = $catalogue;
         while ($c = $c->getFallbackCatalogue()) {
             if ($c->getLocale() === $this->getLocale()) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\LogicException(\sprintf('Circular reference detected when adding a fallback catalogue for locale "%s".', $catalogue->getLocale()));
+                throw new LogicException(sprintf('Circular reference detected when adding a fallback catalogue for locale "%s".', $catalogue->getLocale()));
             }
         }
         $c = $this;
         do {
             if ($c->getLocale() === $catalogue->getLocale()) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\LogicException(\sprintf('Circular reference detected when adding a fallback catalogue for locale "%s".', $catalogue->getLocale()));
+                throw new LogicException(sprintf('Circular reference detected when adding a fallback catalogue for locale "%s".', $catalogue->getLocale()));
             }
             foreach ($catalogue->getResources() as $resource) {
                 $c->addResource($resource);
@@ -202,12 +202,12 @@ class MessageCatalogue implements \WPDesk\FlexibleSubscriptions\Vendor\Symfony\C
      */
     public function getResources()
     {
-        return \array_values($this->resources);
+        return array_values($this->resources);
     }
     /**
      * {@inheritdoc}
      */
-    public function addResource(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Config\Resource\ResourceInterface $resource)
+    public function addResource(ResourceInterface $resource)
     {
         $this->resources[$resource->__toString()] = $resource;
     }

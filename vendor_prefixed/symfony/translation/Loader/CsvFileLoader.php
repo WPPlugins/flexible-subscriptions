@@ -16,7 +16,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\
  *
  * @author Saša Stamenković <umpirsky@gmail.com>
  */
-class CsvFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\FileLoader
+class CsvFileLoader extends FileLoader
 {
     private $delimiter = ';';
     private $enclosure = '"';
@@ -30,7 +30,7 @@ class CsvFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compone
         try {
             $file = new \SplFileObject($resource, 'rb');
         } catch (\RuntimeException $e) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\NotFoundResourceException(\sprintf('Error opening file "%s".', $resource), 0, $e);
+            throw new NotFoundResourceException(sprintf('Error opening file "%s".', $resource), 0, $e);
         }
         $file->setFlags(\SplFileObject::READ_CSV | \SplFileObject::SKIP_EMPTY);
         $file->setCsvControl($this->delimiter, $this->enclosure, '' === $this->escape && \PHP_VERSION_ID < 70400 ? '\\' : $this->escape);
@@ -38,7 +38,7 @@ class CsvFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compone
             if (\false === $data) {
                 continue;
             }
-            if ('#' !== \substr($data[0], 0, 1) && isset($data[1]) && 2 === \count($data)) {
+            if ('#' !== substr($data[0], 0, 1) && isset($data[1]) && 2 === \count($data)) {
                 $messages[$data[0]] = $data[1];
             }
         }

@@ -10,10 +10,10 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition;
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  */
-class NoAutowiring implements \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Source\Autowiring
+class NoAutowiring implements Autowiring
 {
-    public function autowire(string $name, \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\ObjectDefinition $definition = null)
+    public function autowire(string $name, ObjectDefinition $definition = null)
     {
-        throw new \WPDesk\FlexibleSubscriptions\Vendor\DI\Definition\Exception\InvalidDefinition(\sprintf('Cannot autowire entry "%s" because autowiring is disabled', $name));
+        throw new InvalidDefinition(sprintf('Cannot autowire entry "%s" because autowiring is disabled', $name));
     }
 }

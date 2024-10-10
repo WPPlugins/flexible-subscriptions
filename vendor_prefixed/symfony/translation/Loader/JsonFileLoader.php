@@ -16,7 +16,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\
  *
  * @author singles
  */
-class JsonFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Loader\FileLoader
+class JsonFileLoader extends FileLoader
 {
     /**
      * {@inheritdoc}
@@ -24,10 +24,10 @@ class JsonFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compon
     protected function loadResource(string $resource)
     {
         $messages = [];
-        if ($data = \file_get_contents($resource)) {
-            $messages = \json_decode($data, \true);
-            if (0 < ($errorCode = \json_last_error())) {
-                throw new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Exception\InvalidResourceException('Error parsing JSON: ' . $this->getJSONErrorMessage($errorCode));
+        if ($data = file_get_contents($resource)) {
+            $messages = json_decode($data, \true);
+            if (0 < $errorCode = json_last_error()) {
+                throw new InvalidResourceException('Error parsing JSON: ' . $this->getJSONErrorMessage($errorCode));
             }
         }
         return $messages;
@@ -35,7 +35,7 @@ class JsonFileLoader extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Compon
     /**
      * Translates JSON_ERROR_* constant into meaningful message.
      */
-    private function getJSONErrorMessage(int $errorCode) : string
+    private function getJSONErrorMessage(int $errorCode): string
     {
         switch ($errorCode) {
             case \JSON_ERROR_DEPTH:

@@ -18,6 +18,6 @@ interface ProviderFactoryInterface
      * @throws UnsupportedSchemeException
      * @throws IncompleteDsnException
      */
-    public function create(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\Dsn $dsn) : \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\ProviderInterface;
-    public function supports(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Provider\Dsn $dsn) : bool;
+    public function create(Dsn $dsn): ProviderInterface;
+    public function supports(Dsn $dsn): bool;
 }

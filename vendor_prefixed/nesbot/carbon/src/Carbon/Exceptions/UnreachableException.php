@@ -11,7 +11,7 @@
 namespace WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions;
 
 use RuntimeException as BaseRuntimeException;
-class UnreachableException extends \RuntimeException implements \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\RuntimeException
+class UnreachableException extends BaseRuntimeException implements RuntimeException
 {
     //
 }

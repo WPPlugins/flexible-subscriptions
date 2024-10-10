@@ -375,10 +375,10 @@ trait Boundaries
      */
     public function startOf($unit, ...$params)
     {
-        $ucfUnit = \ucfirst(static::singularUnit($unit));
+        $ucfUnit = ucfirst(static::singularUnit($unit));
         $method = "startOf{$ucfUnit}";
-        if (!\method_exists($this, $method)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownUnitException($unit);
+        if (!method_exists($this, $method)) {
+            throw new UnknownUnitException($unit);
         }
         return $this->{$method}(...$params);
     }
@@ -399,10 +399,10 @@ trait Boundaries
      */
     public function endOf($unit, ...$params)
     {
-        $ucfUnit = \ucfirst(static::singularUnit($unit));
+        $ucfUnit = ucfirst(static::singularUnit($unit));
         $method = "endOf{$ucfUnit}";
-        if (!\method_exists($this, $method)) {
-            throw new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\Exceptions\UnknownUnitException($unit);
+        if (!method_exists($this, $method)) {
+            throw new UnknownUnitException($unit);
         }
         return $this->{$method}(...$params);
     }

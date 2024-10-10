@@ -15,5 +15,5 @@ abstract class SlimPlugin implements \WPDesk\FlexibleSubscriptions\Vendor\WPDesk
      *
      * @return void
      */
-    public abstract function init();
+    abstract public function init();
 }

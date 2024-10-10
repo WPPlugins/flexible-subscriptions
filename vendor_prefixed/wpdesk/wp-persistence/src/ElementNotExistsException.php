@@ -6,6 +6,6 @@ use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\NotFoundExceptionInterface
 /**
  * @package WPDesk\Persistence
  */
-class ElementNotExistsException extends \RuntimeException implements \WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\NotFoundExceptionInterface
+class ElementNotExistsException extends \RuntimeException implements NotFoundExceptionInterface
 {
 }

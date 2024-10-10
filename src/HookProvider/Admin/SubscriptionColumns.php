@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin;
 
+use Automattic\WooCommerce\Utilities\OrderUtil;
 use WPDesk\FlexibleSubscriptions\Formatting\Price\PriceFormat;
 use WPDesk\FlexibleSubscriptions\Subscription\Payment\PaymentRequestFinder;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
@@ -43,7 +44,7 @@ class SubscriptionColumns implements HookProvider {
 
 		add_filter( 'woocommerce_fsb_subscription_list_table_columns', [ $this, 'shop_subscription_columns' ] );
 		add_filter( 'woocommerce_fsb_subscription_list_table_sortable_columns', [ $this, 'shop_subscription_sortable_columns' ] );
-		add_action( 'woocommerce_fsb_subscription_list_table_custom_column', [ $this, 'render_shop_subscription_columns' ], 2 );
+		add_action( 'woocommerce_fsb_subscription_list_table_custom_column', [ $this, 'render_shop_subscription_columns' ], 2, 2 );
 	}
 
 	/**
@@ -94,16 +95,22 @@ class SubscriptionColumns implements HookProvider {
 	/**
 	 * @param string $column
 	 */
-	public function render_shop_subscription_columns( $column ): void {
+	public function render_shop_subscription_columns( $column, $order = null ): void {
 		global $post;
 
-		$the_subscription = $this->subscription_finder->find( $post->ID );
+		if ( $order instanceof \WC_Order ) {
+			$id = $order->get_id();
+		} else {
+			$id = $post->ID;
+		}
+
+		$the_subscription = $this->subscription_finder->find($id);
 
 		if ( ! $the_subscription instanceof Subscription ) {
 			if ( 'order_title' === $column ) {
 				$this->renderer->output_render(
 					'subscription/table/not-found',
-					[ 'subscription_id' => $post->ID ]
+					[ 'subscription_id' => $id ]
 				);
 			} else {
 				echo '&mdash;';
@@ -172,7 +179,7 @@ class SubscriptionColumns implements HookProvider {
 	}
 
 	private function column_orders( Subscription $the_subscription ): string {
-		$orders_table_url = 'edit.php?post_type=shop_order&post_status=all';
+		$orders_table_url = OrderUtil::custom_orders_table_usage_is_enabled() ? 'admin.php?page=wc-orders&status=all' : 'edit.php?post_type=shop_order&post_status=all';
 
 		return sprintf(
 			'<a href="%s">%s</a>',
@@ -251,8 +258,16 @@ class SubscriptionColumns implements HookProvider {
 			unset( $actions['trash'] );
 		}
 
-		$column_content .= $wp_list_table->row_actions( $actions );
+		// in HPOS this has to be built manually
+		// $column_content .= $wp_list_table->row_actions( $actions );
 		return $column_content;
+	}
+
+	private function get_delete_url( Subscription $subscription, bool $force_delete ): string {
+		if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
+			return add_query_arg();
+		}
+		return get_delete_post_link( $subscription->get_id(), '', $force_delete );
 	}
 
 	private function column_order_title( Subscription $the_subscription ): string {

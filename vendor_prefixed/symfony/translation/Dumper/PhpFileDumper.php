@@ -16,14 +16,14 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCat
  *
  * @author Michel Salib <michelsalib@hotmail.com>
  */
-class PhpFileDumper extends \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Dumper\FileDumper
+class PhpFileDumper extends FileDumper
 {
     /**
      * {@inheritdoc}
      */
-    public function formatCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $messages, string $domain, array $options = [])
+    public function formatCatalogue(MessageCatalogue $messages, string $domain, array $options = [])
     {
-        return "<?php\n\nreturn " . \var_export($messages->all($domain), \true) . ";\n";
+        return "<?php\n\nreturn " . var_export($messages->all($domain), \true) . ";\n";
     }
     /**
      * {@inheritdoc}

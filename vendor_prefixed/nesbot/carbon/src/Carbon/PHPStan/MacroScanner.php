@@ -25,7 +25,7 @@ final class MacroScanner
      *
      * @param \PHPStan\Reflection\ReflectionProvider $reflectionProvider
      */
-    public function __construct(\WPDesk\FlexibleSubscriptions\Vendor\PHPStan\Reflection\ReflectionProvider $reflectionProvider)
+    public function __construct(ReflectionProvider $reflectionProvider)
     {
         $this->reflectionProvider = $reflectionProvider;
     }
@@ -37,10 +37,10 @@ final class MacroScanner
      *
      * @return bool
      */
-    public function hasMethod(string $className, string $methodName) : bool
+    public function hasMethod(string $className, string $methodName): bool
     {
         $classReflection = $this->reflectionProvider->getClass($className);
-        if ($classReflection->getName() !== \WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::class && !$classReflection->isSubclassOf(\WPDesk\FlexibleSubscriptions\Vendor\Carbon\CarbonInterface::class)) {
+        if ($classReflection->getName() !== CarbonInterface::class && !$classReflection->isSubclassOf(CarbonInterface::class)) {
             return \false;
         }
         return \is_callable([$className, 'hasMacro']) && $className::hasMacro($methodName);
@@ -55,12 +55,12 @@ final class MacroScanner
      *
      * @return Macro
      */
-    public function getMethod(string $className, string $methodName) : \WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan\Macro
+    public function getMethod(string $className, string $methodName): Macro
     {
-        $reflectionClass = new \ReflectionClass($className);
+        $reflectionClass = new ReflectionClass($className);
         $property = $reflectionClass->getProperty('globalMacros');
         $property->setAccessible(\true);
         $macro = $property->getValue()[$methodName];
-        return new \WPDesk\FlexibleSubscriptions\Vendor\Carbon\PHPStan\Macro($className, $methodName, $macro);
+        return new Macro($className, $methodName, $macro);
     }
 }

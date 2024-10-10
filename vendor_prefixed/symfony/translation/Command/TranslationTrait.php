@@ -18,11 +18,11 @@ use WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\Translator
  */
 trait TranslationTrait
 {
-    private function readLocalTranslations(array $locales, array $domains, array $transPaths) : \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBag
+    private function readLocalTranslations(array $locales, array $domains, array $transPaths): TranslatorBag
     {
-        $bag = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\TranslatorBag();
+        $bag = new TranslatorBag();
         foreach ($locales as $locale) {
-            $catalogue = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue($locale);
+            $catalogue = new MessageCatalogue($locale);
             foreach ($transPaths as $path) {
                 $this->reader->read($path, $catalogue);
             }
@@ -36,16 +36,16 @@ trait TranslationTrait
         }
         return $bag;
     }
-    private function filterCatalogue(\WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue $catalogue, string $domain) : \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue
+    private function filterCatalogue(MessageCatalogue $catalogue, string $domain): MessageCatalogue
     {
-        $filteredCatalogue = new \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogue($catalogue->getLocale());
+        $filteredCatalogue = new MessageCatalogue($catalogue->getLocale());
         // extract intl-icu messages only
-        $intlDomain = $domain . \WPDesk\FlexibleSubscriptions\Vendor\Symfony\Component\Translation\MessageCatalogueInterface::INTL_DOMAIN_SUFFIX;
+        $intlDomain = $domain . MessageCatalogueInterface::INTL_DOMAIN_SUFFIX;
         if ($intlMessages = $catalogue->all($intlDomain)) {
             $filteredCatalogue->add($intlMessages, $intlDomain);
         }
         // extract all messages and subtract intl-icu messages
-        if ($messages = \array_diff($catalogue->all($domain), $intlMessages)) {
+        if ($messages = array_diff($catalogue->all($domain), $intlMessages)) {
             $filteredCatalogue->add($messages, $domain);
         }
         foreach ($catalogue->getResources() as $resource) {
