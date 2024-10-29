@@ -4,15 +4,9 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin;
 
 use WPDesk\FlexibleSubscriptions\Admin\SettingsForm;
-use WPDesk\FlexibleSubscriptions\Admin\Settings\AccountTab;
 use WPDesk\FlexibleSubscriptions\Settings\Settings;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field\InputTextField;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Form\FormWithFields;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Resolver\DefaultFormFieldResolver;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Notice\Notice;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\SimplePhpRenderer;
 
 class SettingsPage implements HookProvider {
 
@@ -30,7 +24,7 @@ class SettingsPage implements HookProvider {
 		add_action( 'admin_post_fsb_save_settings', [ $this, 'save_settings' ] );
 	}
 
-	public function add_menu_page() {
+	public function add_menu_page(): void {
 		add_submenu_page(
 			'flexible-subscriptions',
 			esc_html__( 'Flexible Subscriptions settings', 'flexible-subscriptions' ),
@@ -62,7 +56,7 @@ class SettingsPage implements HookProvider {
 			exit;
 		}
 
-		if ( empty( $_POST[ $form_id ]['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $form_id ]['_wpnonce'] ) ) ) ) {
+		if ( empty( $_POST[ $form_id ]['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $form_id ]['_wpnonce'] ) ), 'fsb_save_settings' ) ) {
 			return;
 		}
 

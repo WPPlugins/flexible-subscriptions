@@ -20,7 +20,7 @@ class OverrideDataStores implements Utils\HookProvider {
 	 * @return array<string, class-string>
 	 */
 	public function __invoke( array $data_stores ): array {
-		if (OrderUtil::custom_orders_table_usage_is_enabled()) {
+		if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
 			$data_stores['fsb_subscription'] = new CustomOrdersTableStore();
 			$data_stores['fsb_subscription']->init(
 				wc_get_container()->get( \Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStoreMeta::class ),

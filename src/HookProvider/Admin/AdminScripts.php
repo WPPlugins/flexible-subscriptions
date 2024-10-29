@@ -26,14 +26,14 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
 		wp_register_style(
 			'fsb-admin-styles',
-			$this->plugin_info->get_url('/assets/admin/css/admin.css'),
+			$this->plugin_info->get_url( '/assets/admin/css/admin.css' ),
 			[],
 			$this->plugin_info->get_version()
 		);
 
 		wp_register_script(
 			'fsb-product-edit',
-			$this->plugin_info->get_url('/assets/admin/js/product.js'),
+			$this->plugin_info->get_url( '/assets/admin/js/product.js' ),
 			[ 'jquery', 'wp-i18n' ],
 			$this->plugin_info->get_version(),
 			true
@@ -46,7 +46,7 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
 		wp_register_script(
 			'subscription-meta-boxes',
-			$this->plugin_info->get_url('/assets/admin/js/subscription.js'),
+			$this->plugin_info->get_url( '/assets/admin/js/subscription.js' ),
 			[ 'wc-admin-meta-boxes' ],
 			$this->plugin_info->get_version(),
 			false
@@ -61,7 +61,7 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
 		if (
 			$screen->id === 'product' ||
-			$screen->id === wc_get_page_screen_id('fsb_subscription') ||
+			$screen->id === wc_get_page_screen_id( 'fsb_subscription' ) ||
 			$screen->id === 'edit-fsb_subscription'
 		) {
 			wp_enqueue_style( 'fsb-admin-styles' );
@@ -69,7 +69,7 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 
 		if ( $screen->id === 'product' ) {
 			wp_enqueue_script( 'fsb-product-edit' );
-		} elseif ( $screen->id === wc_get_page_screen_id('fsb_subscription') ) {
+		} elseif ( $screen->id === wc_get_page_screen_id( 'fsb_subscription' ) ) {
 			wp_enqueue_script( 'subscription-meta-boxes' );
 		}
 	}

@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,12 @@ First, you may check out the [**documentation**](https://wpdesk.net/docs/flexibl
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.2.1 - 2024-10-29 =
+* Fixed saving plugin settings in admin view.
+* Fixed rare error related to adding a discount coupon for product.
+* Improved compatibility with various payment gateways, e.g. Stripe.
+* Ensured, no excessive subscriptions are created on failing checkout orders.
 
 = 1.2.0 - 2024-10-10 =
 * Added support for High Performance Order Storage.

@@ -114,7 +114,7 @@ final class SubscriptionCouponTypes implements HookProvider {
 		} else {
 			$discounting_item = new DiscountingItem(
 				$item['data'],
-				$item['quantity'],
+				(int) $item['quantity'],
 				$single
 			);
 		}

@@ -104,7 +104,7 @@ class SubscriptionColumns implements HookProvider {
 			$id = $post->ID;
 		}
 
-		$the_subscription = $this->subscription_finder->find($id);
+		$the_subscription = $this->subscription_finder->find( $id );
 
 		if ( ! $the_subscription instanceof Subscription ) {
 			if ( 'order_title' === $column ) {

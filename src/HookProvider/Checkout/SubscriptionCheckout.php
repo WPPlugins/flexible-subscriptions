@@ -6,6 +6,7 @@ namespace WPDesk\FlexibleSubscriptions\HookProvider\Checkout;
 
 use WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidatesList;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionCreator;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LoggerInterface;
 
@@ -18,16 +19,20 @@ class SubscriptionCheckout implements HookProvider {
 
 	private SubscriptionCreator $creator;
 
+	private SubscriptionFinder $finder;
+
 	private LoggerInterface $logger;
 
 	public function __construct(
 		SubscriptionCandidatesList $candidates,
 		SubscriptionCreator $creator,
+		SubscriptionFinder $finder,
 		LoggerInterface $logger
 	) {
 		$this->candidates = $candidates;
 		$this->creator    = $creator;
 		$this->logger     = $logger;
+		$this->finder     = $finder;
 	}
 
 	public function hooks(): void {
@@ -43,6 +48,12 @@ class SubscriptionCheckout implements HookProvider {
 		$order = wc_get_order( $order_id );
 		if ( ! $order instanceof \WC_Order ) {
 			return;
+		}
+
+		// Make sure, any previous subscriptions (which are likely failed) are deleted before processing.
+		$subscriptions = $this->finder->find_all_by_order( $order );
+		foreach ( $subscriptions as $subscription ) {
+			$subscription->delete( true );
 		}
 
 		$this->logger->debug(

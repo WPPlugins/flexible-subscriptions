@@ -13,9 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require __DIR__ . '/class-wc-subscription.php';
 require __DIR__ . '/class-wc-subscriptions.php';
+require __DIR__ . '/class-wc-subscriptions-admin.php';
 require __DIR__ . '/class-wc-subscriptions-cart.php';
 require __DIR__ . '/class-wc-subscriptions-product.php';
-require __DIR__ . '/class-wc-subscriptions-admin.php';
+require __DIR__ . '/class-wc-subscriptions-switcher.php';
 require __DIR__ . '/wcs-functions.php';
 require __DIR__ . '/wcs-user-functions.php';
 require __DIR__ . '/wcs-order-functions.php';
@@ -52,11 +53,12 @@ require __DIR__ . '/wcs-renewal-functions.php';
  * - WCS_Retry_Store::get_last_retry_for_order (payu)
  * - WC_Subscriptions_Admin::$option_prefix (mollie, paypal)
  * - WC_Subscriptions_Manager::activate_subscriptions_for_order (mollie)
- * - WC_Subscriptions_Synchroniser::is_product_synced (paypal)
+ * - WC_Subscriptions_Switcher::cart_contains_switches (stripe)
+ * - WC_Subscriptions_Synchroniser::calculate_first_payment_date (paypal)
+ * - WC_Subscriptions_Synchroniser::calculate_first_payment_date (paypal)
  * - WC_Subscriptions_Synchroniser::is_payment_upfront (paypal)
- * - WC_Subscriptions_Synchroniser::calculate_first_payment_date (paypal)
+ * - WC_Subscriptions_Synchroniser::is_product_synced (paypal)
  * - WC_Subscriptions_Synchroniser::is_today (paypal)
- * - WC_Subscriptions_Synchroniser::calculate_first_payment_date (paypal)
  *
  * Commonly used filters and actions:
  * - wcs_default_retry_rules (payu, p24)

@@ -57,11 +57,10 @@ final class WcQueryFix implements HookProvider {
 			}
 
 			if ( [ 'any' ] === (array) $query_vars['status'] || [ '' ] === (array) $query_vars['status'] ) {
-				$query_vars['status'] = array_keys(Status::get_statuses());
+				$query_vars['status'] = array_keys( Status::get_statuses() );
 			}
 		}
 
 		return $query_vars;
-
 	}
 }

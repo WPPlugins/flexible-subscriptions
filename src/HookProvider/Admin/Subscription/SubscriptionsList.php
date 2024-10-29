@@ -12,7 +12,7 @@ class SubscriptionsList implements HookProvider {
 	public function hooks(): void {
 		add_filter( 'request', [ $this, 'request_query' ] );
 
-		add_filter( 'woocommerce_fsb_subscription_list_table_request', array( $this, 'add_subscription_list_table_query_default_args' ) );
+		add_filter( 'woocommerce_fsb_subscription_list_table_request', [ $this, 'add_subscription_list_table_query_default_args' ] );
 		// add_filter( 'woocommerce_fsb_subscription_list_table_prepare_items_query_args', array( $this, 'filter_subscription_list_table_request_query' ) );
 	}
 

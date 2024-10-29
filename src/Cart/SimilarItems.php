@@ -24,7 +24,7 @@ use WPDesk\FlexibleSubscriptions\Product\SubscriptionProductWrapper;
  *    line_tax_data: array{subtotal: array, total: array},
  *    line_total: int,
  *    product_id: int,
- *    quantity: int,
+ *    quantity: numeric,
  *    variation: array,
  *    variation_id: int
  * }
