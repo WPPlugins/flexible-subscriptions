@@ -19,7 +19,9 @@ final class Init
     /** @var Configuration */
     private $config;
     /**
-     * @param string|array|Configuration $config
+     * @param string|array<string,mixed>|Configuration $config
+     *
+     * @return self
      */
     public static function setup($config)
     {
@@ -30,7 +32,7 @@ final class Init
         return new self($config);
     }
     /**
-     * @param string|array|Configuration $config
+     * @param string|array<string, mixed>|Configuration $config
      */
     public function __construct($config)
     {
@@ -47,8 +49,10 @@ final class Init
     }
     /**
      * @param string|null $filename Filename of the booted plugin. May be null, if called from plugin's main file.
+     *
+     * @return void
      */
-    public function boot(?string $filename = null)
+    public function boot($filename = null)
     {
         if (self::$bootable === \false) {
             return;

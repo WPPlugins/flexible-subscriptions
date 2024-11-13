@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,10 @@ First, you may check out the [**documentation**](https://wpdesk.net/docs/flexibl
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.2.2 - 2024-11-13 =
+* Fixed the lowest subscription variation price is used for renewal.
+* Fixed issues with running cron jobs.
 
 = 1.2.1 - 2024-10-29 =
 * Fixed saving plugin settings in admin view.

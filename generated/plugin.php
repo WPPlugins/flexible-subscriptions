@@ -5,7 +5,7 @@ declare(strict_types=1);
 return array (
   'Name' => 'Flexible Subscriptions',
   'PluginURI' => 'https://www.wpdesk.net/products/flexible-subscriptions/',
-  'Version' => '1.2.1',
+  'Version' => '1.2.2',
   'Author' => 'WP Desk',
   'AuthorURI' => 'https://www.wpdesk.net/',
   'TextDomain' => 'flexible-subscriptions',

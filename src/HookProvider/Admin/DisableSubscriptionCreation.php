@@ -11,10 +11,10 @@ class DisableSubscriptionCreation implements HookProvider {
 		add_action( 'current_screen', $this );
 	}
 
-	public function __invoke() {
+	public function __invoke(): void {
 		if ( $this->is_cpt_add_subscription() || $this->is_hpos_add_subscription() ) {
 			wp_die(
-				__( 'Sorry, at this stage it is impossible to create a subscription manually. Try to create a new subscription at checkout and modify it instead.', 'flexible-subscriptions' ),
+				esc_html__( 'Sorry, at this stage it is impossible to create a subscription manually. Try to create a new subscription at checkout and modify it instead.', 'flexible-subscriptions' ),
 				'',
 				[
 					'back_link' => true,
@@ -25,6 +25,10 @@ class DisableSubscriptionCreation implements HookProvider {
 	}
 
 	private function is_hpos_add_subscription(): bool {
+		if ( ! function_exists( 'wc_get_page_screen_id' ) ) {
+			return false;
+		}
+
 		$screen         = get_current_screen();
 		$hpos_screen_id = wc_get_page_screen_id( 'fsb_subscription' );
 		return $screen instanceof \WP_Screen && $screen->id === $hpos_screen_id && isset( $_GET['action'] ) && $_GET['action'] === 'new';

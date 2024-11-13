@@ -108,7 +108,7 @@ class SingularCartItem {
 			'line_subtotal_tax' => $this->line_subtotal_tax,
 			'line_total'        => $this->line_total,
 			'line_tax'          => $this->line_tax,
-			'data'              => wc_get_product( $this->product_id ),
+			'data'              => $this->get_product()->get_original_product()
 		];
 	}
 

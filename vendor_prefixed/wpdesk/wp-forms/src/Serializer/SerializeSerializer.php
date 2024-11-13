@@ -1,5 +1,6 @@
 <?php
 
+// phpcs:disable WordPress.PHP.DiscouragedPHPFunctions
 namespace WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Serializer;
 
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Serializer;
