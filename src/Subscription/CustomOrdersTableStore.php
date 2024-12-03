@@ -6,6 +6,7 @@ namespace WPDesk\FlexibleSubscriptions\Subscription;
 use Automattic\WooCommerce\Internal\DataStores\Orders\DataSynchronizer;
 use Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
 use WC_Order;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 class CustomOrdersTableStore extends OrdersTableDataStore {
 	/**
@@ -349,6 +350,14 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 
 		foreach ( $props_to_save as $meta_key => $prop ) {
 			$meta_value = $subscription->{"get_$prop"}( 'edit' );
+
+			if ( $meta_value instanceof \DateTimeInterface ) {
+				$meta_value = $meta_value->format( 'Y-m-d H:i:s' );
+			}
+
+			if ( $meta_value instanceof WPInterval ) {
+				$meta_value = (string) $meta_value;
+			}
 
 			$existing_meta_data = $subscription_meta_data[ $meta_key ] ?? null;
 			$new_meta_data      = [

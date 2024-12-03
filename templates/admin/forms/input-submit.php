@@ -10,20 +10,16 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 
-<tr>
-	<td style="padding-left:0;">
-		<p class="submit">
-			<input
-				<?php if ( $field->has_classes() ) : ?>
-					class="<?php echo \esc_attr( $field->get_classes() ); ?>"
-				<?php endif; ?>
-				<?php foreach ( $field->get_attributes() as $key => $value ) : ?>
-					<?php echo \esc_attr( $key ); ?>="<?php echo \esc_attr( $value ); ?>"
-				<?php endforeach; ?>
-				type="<?php echo \esc_attr( $field->get_type() ); ?>"
-				name="<?php echo \esc_attr( $field->get_name() ); ?>"
-				value="<?php echo \esc_html( $field->get_label() ); ?>"
-			/>
-		</p>
-	</td>
-</tr>
+<p class="submit">
+	<input
+		<?php if ( $field->has_classes() ) : ?>
+			class="<?php echo \esc_attr( $field->get_classes() ); ?>"
+		<?php endif; ?>
+		<?php foreach ( $field->get_attributes() as $key => $value ) : ?>
+			<?php echo \esc_attr( $key ); ?>="<?php echo \esc_attr( $value ); ?>"
+		<?php endforeach; ?>
+		type="<?php echo \esc_attr( $field->get_type() ); ?>"
+		name="<?php echo \esc_attr( $field->get_name() ); ?>"
+		value="<?php echo \esc_html( $field->get_label() ); ?>"
+	/>
+</p>

@@ -149,6 +149,11 @@ First, you may check out the [**documentation**](https://wpdesk.net/docs/flexibl
 
 == Changelog ==
 
+= Unreleased =
+* Improved compatibility with various payment gateways.
+* Fixed bizarre values in subscription totals.
+* Fixed error when saving subscription with HPOS enabled.
+
 = 1.2.2 - 2024-11-13 =
 * Fixed the lowest subscription variation price is used for renewal.
 * Fixed issues with running cron jobs.

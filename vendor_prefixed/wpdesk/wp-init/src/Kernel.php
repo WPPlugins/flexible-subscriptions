@@ -7,7 +7,6 @@ use WPDesk\FlexibleSubscriptions\Vendor\DI\Container;
 use WPDesk\FlexibleSubscriptions\Vendor\DI\ContainerBuilder as DiBuilder;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Binder\CallableBinder;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Binder\CollectionBinder;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Binder\CompositeBinder;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Binder\HookableBinder;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Binder\StoppableBinder;
@@ -74,10 +73,10 @@ final class Kernel
     {
         return preg_replace('/[^\w_]/', '_', implode("_", [$plugin->get_slug(), $plugin->get_version(), 'container']));
     }
-    private function initialize_container(Plugin $plugin): Container
+    private function initialize_container(Plugin $plugin, bool $useCache = \true): Container
     {
         $original_builder = new DiBuilder();
-        if ($this->config->get('debug', \false) === \false) {
+        if ($this->is_prod() && $useCache) {
             $original_builder->enableCompilation($this->get_cache_path(), $this->get_container_name($plugin));
         }
         $builder = new ContainerBuilder($original_builder);
@@ -87,7 +86,11 @@ final class Kernel
         foreach ($this->extensions as $extension) {
             $extension->build($builder, $plugin, $this->config);
         }
-        return $builder->build();
+        try {
+            return $builder->build();
+        } catch (\Exception $e) {
+            return $this->initialize_container($plugin, \false);
+        }
     }
     private function prepare_driver(ContainerInterface $container): HookDriver
     {
@@ -96,13 +99,21 @@ final class Kernel
             $loader->add($extension->bindings($container));
         }
         $loader = new OrderedBindingLoader(new ClusteredLoader($loader));
-        if ($this->config->get('debug', \false)) {
+        if ($this->is_dev()) {
             $loader = new DebugBindingLoader($loader);
         }
-        $driver = new GenericDriver($loader, new StoppableBinder(new CompositeBinder(new HookableBinder($container), new CallableBinder($container)), $container));
+        $driver = new GenericDriver($loader, new CompositeBinder(new StoppableBinder(new HookableBinder($container), $container), new CallableBinder($container)));
         if ($this->config->get('legacy', \false)) {
             $driver = new CompositeDriver($driver, new LegacyDriver($container));
         }
         return $driver;
+    }
+    private function is_dev(): bool
+    {
+        return $this->config->get('debug', \false) || wp_get_environment_type() !== 'development';
+    }
+    private function is_prod(): bool
+    {
+        return $this->is_dev() === \false;
     }
 }

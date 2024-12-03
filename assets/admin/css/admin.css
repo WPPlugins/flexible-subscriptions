@@ -114,3 +114,11 @@ body.post-type-fsb_subscription .add-items .button.refund-items {
 .variable-frequency-fields .form-field {
 	width: 100%;
 }
+
+/*****************************************
+* FSB SETTINGS
+*****************************************/
+
+article[id^="fsb-settings_"] {
+	max-width: 700px;
+}

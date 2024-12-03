@@ -54,7 +54,7 @@ foreach ( $candidates as $candidate ) {
 		<td colspan="2">
 			<div class="recurring-total-header">
 				<span><?php printf( esc_html__( 'Recurring total every %s', 'flexible-subscriptions' ), esc_html( $candidate->get_billing_frequency()->forHumans() ) ); ?></span>
-				<span><?php echo wp_kses_post( $candidate->get_total() ); ?></span>
+				<span><?php echo wp_kses_post( wc_price( $candidate->get_total() ) ); ?></span>
 			</div>
 			<div class="recurring-total-schedule">
 				<small><?php printf( esc_html__( 'Starting: %s', 'flexible-subscriptions' ), esc_html( new DefaultDateFormat( $candidate->get_first_payment_date() ) ) ); ?></small>

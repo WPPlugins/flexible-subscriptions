@@ -21,6 +21,8 @@ use WPDesk\FlexibleSubscriptions\Subscription\Renewal\CompositePaymentRequest;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\ManualRenewal;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\RequestPaymentStrategy;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\ZeroTotalRequest;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinderInterface;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Clock\ClockInterface;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Clock\RequestTimeClock;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Resolver\DefaultFormFieldResolver;
@@ -29,7 +31,6 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\SimplePhpRenderer;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\ChainResolver;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\DirResolver;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\WooTemplateResolver;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk_Plugin_Info;
 use function WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\DI\autowire;
 use function WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\DI\get;
 
@@ -141,4 +142,6 @@ return [
 				get( FilterableSubtype::class ),
 			]
 		),
+
+	SubscriptionFinderInterface::class      => autowire( SubscriptionFinder::class ),
 ];

@@ -20,7 +20,7 @@ class MatchingParentOrder implements Constraint {
 		if ( $parent_order instanceof \WC_Order ) {
 			$parent_user = $parent_order->get_user();
 
-			if ( $parent_user != $user ) {
+			if ( $parent_user != $user ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- weak comparison on purpose, as object may have different handler.
 				return new ConstraintViolation( 'Subscription user does not match parent order user.' );
 			}
 		}

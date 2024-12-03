@@ -12,15 +12,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require __DIR__ . '/class-wc-subscription.php';
-require __DIR__ . '/class-wc-subscriptions.php';
 require __DIR__ . '/class-wc-subscriptions-admin.php';
 require __DIR__ . '/class-wc-subscriptions-cart.php';
+require __DIR__ . '/class-wc-subscriptions-change-payment-gateway.php';
 require __DIR__ . '/class-wc-subscriptions-product.php';
 require __DIR__ . '/class-wc-subscriptions-switcher.php';
+require __DIR__ . '/class-wc-subscriptions.php';
+require __DIR__ . '/class-wcs-retry-manager.php';
+require __DIR__ . '/class-wcs-retry-store.php';
 require __DIR__ . '/wcs-functions.php';
-require __DIR__ . '/wcs-user-functions.php';
 require __DIR__ . '/wcs-order-functions.php';
 require __DIR__ . '/wcs-renewal-functions.php';
+require __DIR__ . '/wcs-user-functions.php';
 
 /**
  * Methods strictly required to remain compatibility:
@@ -42,9 +45,11 @@ require __DIR__ . '/wcs-renewal-functions.php';
  * - WC_Subscription::payment_failed
  * - WC_Subscription::update_status
  * - WC_Susbcription::get_payment_method_to_display
+ * - WC_Susbcription::get_related_orders
  * - WC_Subscriptions::$version (stripe)
  * - WC_Subscriptions_Cart::cart_contains_subscription
  * - WC_Subscriptions_Change_Payment_Gateway::update_payment_method (stripe)
+ * - WC_Subscriptions_Change_Payment_Gateway::$is_request_to_change_payment (pymntpl-paypal-woocommerce)
  * - WC_Subscriptions_Product::get_sign_up_fee (stripe)
  * - WC_Subscriptions_Product::get_trial_length (stripe, paypal)
  * - WC_Subscriptions_Product::is_subscription (stripe, paypal)

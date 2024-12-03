@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\Admin;
 
 use WPDesk\FlexibleSubscriptions\Admin\Settings\AccountTab;
+use WPDesk\FlexibleSubscriptions\Admin\Settings\ProductsTab;
 use WPDesk\FlexibleSubscriptions\Form\ExtendedForm;
 use WPDesk\FlexibleSubscriptions\Form\Fields\ActionField;
 use WPDesk\FlexibleSubscriptions\Form\Fields\NoOnceField;
@@ -27,42 +28,24 @@ class SettingsForm extends ExtendedForm {
 	}
 
 	private function fields(): array {
+		$tabs = apply_filters(
+			'fsub/settings/tabs',
+			[
+				( new ProductsTab() )
+					->set_name( 'product' )
+					->set_label( esc_html__( 'Products', 'flexible-subscriptions' ) ),
+				( new AccountTab() )
+					->set_name( 'account' )
+					->set_label( esc_html__( 'Account', 'flexible-subscriptions' ) ),
+			]
+		);
+
 		return [
 			( new NoOnceField( 'fsb_save_settings' ) )->set_name( '_wpnonce' ),
-			( new ActionField() )->set_name( 'action' )->set_default_value( 'fsb_save_settings' ),
-			( new Tab(
-				[
-					( new Section(
-						[
-							( new InputTextField() )
-									->set_name( 'fsb_add_to_cart_text' )
-								->set_default_value( __( 'Sign up now', 'flexible-subscriptions' ) )
-									->set_label( __( 'Add to cart button text', 'flexible-subscriptions' ) ),
-							( new InputTextField() )
-									->set_name( 'place_order_label' )
-										->set_default_value( __( 'Sign up now', 'flexible-subscriptions' ) )
-										->set_label( __( 'Place order button text', 'flexible-subscriptions' ) ),
-						]
-					) )
-					->set_label( __( 'Button text', 'flexible-subscriptions' ) )
-					->set_description( __( 'At your store, buttons are labeled with regular products in mind (i.e. "Add to cart", "Place order"). By default, a subscription changes this to more appropiate labels, like "Sign up now" or "Subscribe now". You can customise the button text for subscriptions here.', 'flexible-subscriptions' ) )
-					,
-				]
-			) )->set_name( 'product' )->set_label( esc_html__( 'Products', 'flexible-subscriptions' ) ),
-			// ( new Tab( [
-			//
-			// ( new Section(
-			// [
-			// ( new CheckboxField() )
-			// ->set_name( 'manual_renewals_enabled' )
-			// ->set_description(__("With manual renewals, a customer's subscription is put on-hold until they login and pay to renew it.", 'flexible-subscriptions'))
-			// ->set_label( __( 'Manual renewal payments enabled', 'flexible-subscriptions' ) )
-			// ->set_sublabel( __( 'Accept manual renewals', 'flexible-subscriptions' ) ),
-			// ]
-			// ) )
-			// ->set_label( __( 'Renewals', 'flexible-subscriptions' ) ),
-			// ] ) )->set_name( 'payment' )->set_label( esc_html__( 'Payments', 'flexible-subscriptions' ) ),
-				( new AccountTab() )->set_name( 'account' )->set_label( esc_html__( 'Account', 'flexible-subscriptions' ) ),
+			( new ActionField() )
+				->set_name( 'action' )
+				->set_default_value( 'fsb_save_settings' ),
+			...$tabs,
 			( new SubmitField() )
 					->set_label( esc_html__( 'Save changes', 'flexible-subscriptions' ) )
 					->add_class( 'button-primary' )
@@ -81,6 +64,7 @@ class SettingsForm extends ExtendedForm {
 		$this->active_tab = $tab;
 	}
 
+	#[\Override]
 	public function render_fields( Renderer $renderer ): string {
 		$content     = '';
 		$fields_data = $this->get_data();
@@ -113,6 +97,7 @@ class SettingsForm extends ExtendedForm {
 		return [];
 	}
 
+	#[\Override]
 	public function render_form( Renderer $renderer ): string {
 		$content  = $renderer->render(
 			'form-start',

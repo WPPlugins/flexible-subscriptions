@@ -3,13 +3,8 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\Admin\Settings;
 
-use WPDesk\FlexibleSubscriptions\Form\ExtendedForm;
 use WPDesk\FlexibleSubscriptions\Form\Fields\AccountEndpointFields;
-use WPDesk\FlexibleSubscriptions\Form\Fields\ActionField;
-use WPDesk\FlexibleSubscriptions\Form\Fields\Section;
 use WPDesk\FlexibleSubscriptions\Form\Fields\Tab;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field\InputTextField;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field\SubmitField;
 
 class AccountTab extends Tab {
 

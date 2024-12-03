@@ -47,19 +47,30 @@ class PaymentRequestProcessor implements HookProvider {
 			return;
 		}
 
+		/**
+		 * Filters the subscription status when awaiting payment.
+		 *
+		 * @param string $status Default 'on-hold' status
+		 * @param Subscription $subscription The subscription object
+		 * @return string
+		 */
+		$status = apply_filters( 'fsub/subscription/status_awaiting', 'on-hold', $subscription );
+
 		$this->logger->debug(
-			'Changing subscription "{sid}" status to "on-hold"...',
+			'Changing subscription "{sid}" status to "{status}"...',
 			[
 				'sid'          => $subscription_id,
 				'subscription' => $subscription,
+				'status'       => $status,
 			]
 		);
-		$subscription->update_status( 'on-hold' );
+		$subscription->update_status( $status );
 		$this->logger->debug(
-			'Subscription "{sid}" status changed to "on-hold".',
+			'Subscription "{sid}" status changed to "{status}".',
 			[
 				'sid'          => $subscription_id,
 				'subscription' => $subscription,
+				'status'       => $status,
 			]
 		);
 

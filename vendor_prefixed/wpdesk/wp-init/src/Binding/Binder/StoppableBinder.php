@@ -8,7 +8,6 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\ComposableBinder;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\StoppableBinder as Stop;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Definition;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Binder as BinderInstance;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Binding\Definition\HookableDefinition;
 class StoppableBinder implements ComposableBinder
 {
     private ContainerInterface $container;

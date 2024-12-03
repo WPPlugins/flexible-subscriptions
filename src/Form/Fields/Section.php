@@ -4,6 +4,9 @@ namespace WPDesk\FlexibleSubscriptions\Form\Fields;
 
 use Traversable;
 
+/**
+ * @implements \IteratorAggregate<Field>
+ */
 class Section extends \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field\NoValueField implements \IteratorAggregate {
 
 	/** @var Field[] */

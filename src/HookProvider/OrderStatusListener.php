@@ -8,7 +8,6 @@ use WC_Order;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
-use WPDesk\FlexibleSubscriptions\Utils\WooCommerce\StatusUtil;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LoggerInterface;
 
 class OrderStatusListener implements HookProvider {
@@ -197,7 +196,7 @@ class OrderStatusListener implements HookProvider {
 	}
 
 	private function is_payment_completed( string $old_status, string $new_status ): bool {
-		return in_array( $new_status, StatusUtil::get_paid_statuses(), true ) &&
-			in_array( $old_status, StatusUtil::get_unpaid_statuses(), true );
+		return in_array( $new_status, wc_get_is_paid_statuses(), true )
+			&& in_array( $old_status, apply_filters( 'woocommerce_valid_order_statuses_for_payment', [ 'pending', 'on-hold', 'failed' ] ), true );
 	}
 }

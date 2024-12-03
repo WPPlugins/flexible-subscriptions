@@ -18,7 +18,6 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
  *
  * @method float get_coupon_discount_amount( string $code, bool $ex_tax = true )
  * @method bool display_prices_including_tax()
- * @method float|string get_total( string $context = 'view' )
  * @method float get_total_tax()
  * @method float get_shipping_total()
  * @method float get_shipping_tax()
@@ -130,6 +129,14 @@ class SubscriptionCandidate {
 			$this->calculate_own_properties();
 		}
 		return $this->expiration;
+	}
+
+	/**
+	 * Conversely to get_total() method from \WC_Cart, this always returns raw total amount as
+	 * float. Not used for HTML display purpose.
+	 */
+	public function get_total(): float {
+		return (float) $this->cart->get_total( 'edit' );
 	}
 
 	public function get_subtotal(): float {

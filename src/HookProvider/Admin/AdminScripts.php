@@ -62,7 +62,8 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 		if (
 			$screen->id === 'product' ||
 			$screen->id === wc_get_page_screen_id( 'fsb_subscription' ) ||
-			$screen->id === 'edit-fsb_subscription'
+			$screen->id === 'edit-fsb_subscription' ||
+			str_contains($screen->id, 'fsb-settings')
 		) {
 			wp_enqueue_style( 'fsb-admin-styles' );
 		}

@@ -9,8 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<h3><?php echo esc_html( $field->get_label() ); ?></h3>
-<p><?php echo esc_html( $field->get_description() ); ?></p>
+<h3><?php echo wp_kses_post( $field->get_label() ); ?></h3>
+<p><?php echo wp_kses_post( $field->get_description() ); ?></p>
 
 <table class="form-table">
 	<tbody>
