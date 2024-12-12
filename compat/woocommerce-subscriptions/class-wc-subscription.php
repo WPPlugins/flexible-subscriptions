@@ -1,5 +1,6 @@
 <?php
 
+use WPDesk\FlexibleSubscriptions\Subscription\Payment\PaymentRequestFinder;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 
 if ( class_exists( 'WC_Subscription' ) ) {
@@ -89,5 +90,47 @@ class WC_Subscription extends Subscription {
 		}
 
 		do_action( 'woocommerce_subscription_payment_complete', $this );
+	}
+
+	/**
+	 * Get the related orders for a subscription, including renewal orders and the initial order (if any).
+	 *
+	 * Contrary to WCS, we do not support custom types and we only support 'parent' and 'renewal'.
+	 *
+	 * @param string $return_fields The columns to return, either 'all' or 'ids'
+	 * @param array|string $order_types Can include 'any', 'parent', 'renewal', 'resubscribe' and/or 'switch'. Custom types possible via the 'woocommerce_subscription_related_orders' filter. Defaults to array( 'parent', 'renewal', 'switch' ).
+	 * @return array
+	 */
+	public function get_related_orders( $return_fields = 'ids', $order_types = [ 'parent', 'renewal', 'switch' ] ) {
+
+		$return_fields = ( 'ids' == $return_fields ) ? $return_fields : 'all';
+
+		$order_types = (array) $order_types;
+		if ( ['all'] === $order_types ) {
+			$order_types = [ 'parent', 'renewal', 'switch' ];
+		}
+
+		$related_orders = [];
+
+		if (in_array('parent', $order_types, true) || in_array('any', $order_types, true)) {
+			$related_orders[] = $this->get_parent();
+		}
+
+		if (in_array('renewal', $order_types, true) || in_array('any', $order_types, true)) {
+			$finder = new PaymentRequestFinder();
+			array_push( $related_orders, ...$finder->find_for_subscription( $this ) );
+		}
+
+		$related_orders_ids = array_map( fn (\WC_Order $order) => $order->get_id(), $related_orders);
+		if ( $return_fields === 'ids' ) {
+			$related_orders = array_combine($related_orders_ids, $related_orders_ids);
+		} else {
+			// Assume 'all'
+			$related_orders = array_combine($related_orders_ids, $related_orders);
+		}
+
+		arsort( $related_orders );
+
+		return $related_orders;
 	}
 }

@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,10 +149,11 @@ First, you may check out the [**documentation**](https://wpdesk.net/docs/flexibl
 
 == Changelog ==
 
-= Unreleased =
+= 1.3.0 - 2024-12-12 =
 * Improved compatibility with various payment gateways.
 * Fixed bizarre values in subscription totals.
 * Fixed error when saving subscription with HPOS enabled.
+* Added hook to modify subscription status when awaiting for renewal payment.
 
 = 1.2.2 - 2024-11-13 =
 * Fixed the lowest subscription variation price is used for renewal.
