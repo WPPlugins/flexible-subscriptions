@@ -228,7 +228,7 @@ class SubscriptionColumns implements HookProvider {
 
 					if ( current_user_can( 'delete_fsb_subscription', $the_subscription->get_id() ) ) {
 
-						if ( 'trash' === $the_subscription->get_status() ) {
+						if ( 'trash' === $the_subscription->get_status() ) { // phpcs:ignore
 							// TODO: Untrash
 							// $actions['untrash'] = '<a title="' . esc_attr( __( 'Restore this item from the Trash', 'flexible-subscriptions' ) ) . '" href="' . wp_nonce_url( admin_url( sprintf( $post_type_object->_edit_link . '&amp;action=untrash', $post->ID ) ), 'untrash-post_' . $post->ID ) . '">' . __( 'Restore', 'flexible-subscriptions' ) . '</a>';
 						} elseif ( \EMPTY_TRASH_DAYS ) {

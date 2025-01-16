@@ -214,11 +214,18 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 	#[\Override]
 	public function get_order_count( $status ) {
 		global $wpdb;
-		$orders_table = self::get_orders_table_name();
 
+		// phpcs:disable WordPress.DB
 		return absint(
-			$wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$orders_table} WHERE type = 'fsb_subscription' AND status = %s", $status ) )
-		); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM %i WHERE type = 'fsb_subscription' AND status = %s",
+					self::get_orders_table_name(),
+					$status
+				)
+			)
+		);
+		// phpcs:enable
 	}
 
 	/**

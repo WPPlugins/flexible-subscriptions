@@ -1,3 +1,7 @@
+th.renewals, td.renewals {
+	width: 150px;
+}
+
 .subscription-status.status-active {
 	background: #c6e1c6;
 	color: #5b841b;

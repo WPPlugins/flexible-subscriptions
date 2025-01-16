@@ -1,5 +1,6 @@
 <?php
 /**
+ * @var \WPDesk\View\Renderer\Renderer $this
  * @var \WPDesk\Forms\Field $field
  * @var \WPDesk\View\Renderer\Renderer $renderer
  * @var string $name_prefix
@@ -12,7 +13,15 @@ defined( 'ABSPATH' ) || exit;
 
 <tr valign="top">
 	<?php if ( $field->has_label() ) : ?>
-		<?php $this->output_render( 'form-label', [ 'field' => $field, 'name_prefix' => $name_prefix ] ); ?>
+		<?php
+		$this->output_render(
+			'form-label',
+			[
+				'field'       => $field,
+				'name_prefix' => $name_prefix,
+			]
+		);
+		?>
 	<?php endif; ?>
 
 	<td class="forminp">

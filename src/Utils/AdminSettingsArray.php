@@ -24,4 +24,17 @@ class AdminSettingsArray extends \ArrayObject {
 
 		$this->exchangeArray( $new_settings );
 	}
+
+	public function header_insert_after( string $needle, array $value ) {
+		$settings     = $this->getArrayCopy();
+		$new_settings = [];
+		foreach ( $settings as $key => $setting ) {
+			$new_settings[ $key ] = $setting;
+			if ( $key === $needle ) {
+				$new_settings = array_merge( $new_settings, $value );
+			}
+		}
+
+		$this->exchangeArray( $new_settings );
+	}
 }

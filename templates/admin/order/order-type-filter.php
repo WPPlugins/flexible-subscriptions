@@ -4,7 +4,7 @@
  */
 ?>
 <select name='shop_order_subtype' id='dropdown_shop_order_subtype'>
-	<option value=""><?php esc_html_e( 'All orders types', 'woocommerce-subscriptions' ); ?></option>
+	<option value=""><?php esc_html_e( 'All orders types', 'flexible-subscriptions' ); ?></option>
 
 	<?php foreach ( $order_types as $order_type_key => $order_type_description ) { ?>
 	<option

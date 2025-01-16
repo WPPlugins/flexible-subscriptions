@@ -39,10 +39,10 @@ final class OrderColumns implements HookProvider {
 		$order_types = apply_filters(
 			'fsub/admin/order/order_types',
 			[
-				'regular'     => _x( 'Non-subscription', 'An order type', 'woocommerce-subscriptions' ),
-				'parent'      => _x( 'Subscription Parent', 'An order type', 'woocommerce-subscriptions' ),
-				'renewal'     => _x( 'Subscription Renewal', 'An order type', 'woocommerce-subscriptions' ),
-				'shipping'    => _x( 'Order Shipping', 'An order type', 'woocommerce-subscriptions' ),
+				'regular'     => _x( 'Non-subscription', 'An order type', 'flexible-subscriptions' ),
+				'parent'      => _x( 'Subscription Parent', 'An order type', 'flexible-subscriptions' ),
+				'renewal'     => _x( 'Subscription Renewal', 'An order type', 'flexible-subscriptions' ),
+				'shipping'    => _x( 'Order Shipping', 'An order type', 'flexible-subscriptions' ),
 			]
 		);
 
@@ -59,7 +59,7 @@ final class OrderColumns implements HookProvider {
 	}
 
 	public function add_contains_subscription_column( $columns ) {
-		$columns['related_subscription'] = esc_html__( 'Related subscription', 'flexible-subscriptions-recurring-shipping' );
+		$columns['related_subscription'] = esc_html__( 'Related subscription', 'flexible-subscriptions' );
 
 		return $columns;
 	}
@@ -83,8 +83,8 @@ final class OrderColumns implements HookProvider {
 
 		printf(
 			'<a href="%s">#%s</a>',
-			$parent->get_edit_order_url(),
-			$parent->get_order_number()
+			esc_url( $parent->get_edit_order_url() ),
+			esc_html( $parent->get_order_number() )
 		);
 	}
 }

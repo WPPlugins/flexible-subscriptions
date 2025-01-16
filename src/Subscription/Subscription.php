@@ -115,7 +115,7 @@ class Subscription extends \WC_Order {
 		}
 
 		// Add order note depending on initial payment
-		$this->add_order_note( __( 'Payment status marked complete.', 'woocommerce-subscriptions' ) );
+		$this->add_order_note( __( 'Payment status marked complete.', 'flexible-subscriptions' ) );
 
 		// $this->update_status() only calls save if the status has changed.
 		if ( ! $this->is_active() ) {
@@ -440,11 +440,11 @@ class Subscription extends \WC_Order {
 			if ( ! empty( $status_transition['from'] ) ) {
 				do_action( 'fsub/subscription/status/updated', $this, $status_transition['to'] );
 				/* translators: 1: old order status 2: new order status */
-				$transition_note = sprintf( __( 'Order status changed from %1$s to %2$s.', 'woocommerce' ), wc_get_order_status_name( $status_transition['from'] ), wc_get_order_status_name( $status_transition['to'] ) );
+				$transition_note = sprintf( __( 'Order status changed from %1$s to %2$s.', 'flexible-subscriptions' ), wc_get_order_status_name( $status_transition['from'] ), wc_get_order_status_name( $status_transition['to'] ) );
 				$this->add_order_note( trim( "{$status_transition['note']} {$transition_note}" ), 0, $status_transition['manual'] );
 			} else {
 				/* translators: %s: new order status */
-				$transition_note = sprintf( __( 'Order status set to %s.', 'woocommerce' ), wc_get_order_status_name( $status_transition['to'] ) );
+				$transition_note = sprintf( __( 'Order status set to %s.', 'flexible-subscriptions' ), wc_get_order_status_name( $status_transition['to'] ) );
 
 				// Note the transition occurred.
 				$this->add_order_note( trim( "{$status_transition['note']} {$transition_note}" ), 0, $status_transition['manual'] );

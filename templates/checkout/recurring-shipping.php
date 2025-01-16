@@ -18,7 +18,7 @@ if ( count( $packages ) > 1 ) {
 }
 $show_package_details    = count( $packages ) > 1;
 $package_details         = implode( ', ', $product_names );
-$package_name            = apply_filters( 'woocommerce_shipping_package_name', ( ( $i + 1 ) > 1 ) ? sprintf( _x( 'Shipping %d', 'shipping packages', 'woocommerce' ), ( $i + 1 ) ) : _x( 'Shipping', 'shipping packages', 'woocommerce' ), $i, $package );
+$package_name            = apply_filters( 'woocommerce_shipping_package_name', ( ( $i + 1 ) > 1 ) ? sprintf( _x( 'Shipping %d', 'shipping packages', 'flexible-subscriptions' ), ( $i + 1 ) ) : _x( 'Shipping', 'shipping packages', 'flexible-subscriptions' ), $i, $package );
 $index                   = $i;
 $chosen_method           = $chosen_method;
 $formatted_destination   = WC()->countries->get_formatted_address( $package['destination'], ', ' );
@@ -34,7 +34,7 @@ if ( empty( $available_methods ) ) {
 ?>
 
 <tr class="">
-	<th><?php printf( esc_html__( 'Shipment every %s', 'woocommerce' ), esc_html( $candidate->get_billing_frequency()->forHumans() ) ); ?></th>
+	<th><?php printf( esc_html__( 'Shipment every %s', 'flexible-subscriptions' ), esc_html( $candidate->get_billing_frequency()->forHumans() ) ); ?></th>
 	<td data-title="<?php echo esc_attr( $package_name ); ?>">
 		<?php if ( $available_methods ) : ?>
 			<ul id="shipping_method" class="woocommerce-shipping-methods">

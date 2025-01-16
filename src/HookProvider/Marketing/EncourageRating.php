@@ -22,7 +22,7 @@ class EncourageRating implements HookProvider {
 					/* translators: 1: WooCommerce 2:: five stars */
 					__( 'If you like %1$s please leave us a %2$s rating. A huge thanks in advance!', 'flexible-subscriptions' ),
 					'<strong>WP Desk</strong>',
-					'<a href="https://wordpress.org/support/plugin/flexible-subscriptions/reviews?rate=5#new-post" target="_blank" class="wc-rating-link" aria-label="' . esc_attr__( 'five star', 'woocommerce' ) . '">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
+					'<a href="https://wordpress.org/support/plugin/flexible-subscriptions/reviews?rate=5#new-post" target="_blank" class="wc-rating-link" aria-label="' . esc_attr__( 'five star', 'flexible-subscriptions' ) . '">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
 				);
 		}
 

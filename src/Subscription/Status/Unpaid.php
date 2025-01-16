@@ -9,7 +9,7 @@ class Unpaid extends Status {
 	public function activate(): void {
 		$user = $this->subscription->get_user();
 
-		if ( ! $user instanceof \WP_User ) {
+		if ( ! $user instanceof \WP_User ) { // phpcs:ignore
 			// throw new StatusTransitionFailure( 'Failed to activate subscription because customer is missing. Assign a customer to activate a subscription.' );
 		}
 

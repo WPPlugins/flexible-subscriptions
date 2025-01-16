@@ -47,6 +47,18 @@ class PaymentRequestProcessor implements HookProvider {
 			return;
 		}
 
+		$can_renew = apply_filters( 'fsub/subscription_renewal/should_interrupt_renewal', true, $subscription );
+
+		if ( ! $can_renew ) {
+			$this->logger->warning(
+				'Creating a new payment request for subscription {sid} have been prevented by external integration',
+				[
+					'sid' => $subscription_id,
+				]
+			);
+			return;
+		}
+
 		/**
 		 * Filters the subscription status when awaiting payment.
 		 *

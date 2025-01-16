@@ -49,9 +49,11 @@ final class GatewayCompatibilityLoader implements HookProvider {
 	}
 
 	private function is_activating_plugin( string $plugin ): bool {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
 		return // single plugin activation
 			( isset( $_GET['action'], $_GET['plugin'] ) && sanitize_text_field( wp_unslash( $_GET['action'] ) ) === 'activate' && sanitize_text_field( wp_unslash( $_GET['plugin'] ) ) === $plugin ) ||
 				// multiple plugin activation
 				( isset( $_POST['action'], $_POST['checked'] ) && sanitize_text_field( wp_unslash( $_POST['action'] ) ) === 'activate-selected' && in_array( $plugin, wp_unslash( $_POST['checked'] ) ) );
+		// phpcs:enable
 	}
 }

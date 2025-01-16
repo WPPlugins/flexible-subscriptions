@@ -32,16 +32,16 @@ class PeriodIterator implements \IteratorAggregate {
 		switch ( $period ) {
 			case self::DAY:
 				// translators: %d Number of days.
-				return sprintf( _nx( 'day', '%d days', $number, 'Subscription billing period', 'flexible-subscriptions' ), $number );
+				return sprintf( _nx( '%d day', '%d days', $number, 'Subscription billing period', 'flexible-subscriptions' ), $number );
 			case self::WEEK:
 				// translators: %d Number of weeks.
-				return sprintf( _nx( 'week', '%d weeks', $number, 'Subscription billing period', 'flexible-subscriptions' ), $number );
+				return sprintf( _nx( '%d week', '%d weeks', $number, 'Subscription billing period', 'flexible-subscriptions' ), $number );
 			case self::MONTH:
 				// translators: %d Number of months.
-				return sprintf( _nx( 'month', '%d months', $number, 'Subscription billing period', 'flexible-subscriptions' ), $number );
+				return sprintf( _nx( '%d month', '%d months', $number, 'Subscription billing period', 'flexible-subscriptions' ), $number );
 			case self::YEAR:
 				// translators: %d Number of years.
-				return sprintf( _nx( 'year', '%d years', $number, 'Subscription billing period', 'flexible-subscriptions' ), $number );
+				return sprintf( _nx( '%d year', '%d years', $number, 'Subscription billing period', 'flexible-subscriptions' ), $number );
 			default:
 				return '';
 		}

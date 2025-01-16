@@ -9,7 +9,7 @@ use WPDesk\FlexibleSubscriptions\Form\Fields\Tab;
 class AccountTab extends Tab {
 
 	public function __construct() {
-		parent::__construct( $this->fields(), 'fsb-settings' );
+		parent::__construct( $this->fields() );
 	}
 
 	private function fields(): array {

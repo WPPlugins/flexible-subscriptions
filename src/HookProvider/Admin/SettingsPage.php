@@ -68,8 +68,8 @@ class SettingsPage implements HookProvider {
 		$form->set_active_tab( sanitize_key( wp_unslash( $_GET['tab'] ?? '' ) ) );
 
 		$sanitized_values = array_map(
-			$sanitize     = fn ( $v ) => is_scalar( $v ) ? sanitize_text_field( $v ) : $sanitize( $v ),
-			is_array( $_POST[ $form_id ] ) ? wp_unslash( $_POST[ $form_id ] ) : []
+			$sanitize     = fn ( $v ) => is_scalar( $v ) ? sanitize_text_field( $v ) : $sanitize( $v ), // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments.Found
+			is_array( $_POST[ $form_id ] ) ? wp_unslash( $_POST[ $form_id ] ) : [] // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		);
 		$form->handle_request( $sanitized_values );
 		if ( $form->is_submitted() && $form->is_valid() ) {
