@@ -105,6 +105,12 @@ final class SubscriptionCouponTypes implements HookProvider {
 	 * @return float
 	 */
 	public function get_discount_amount( $discount, $discounting_amount, $item, $single, $coupon ) {
+		$product = is_array( $item ) ? $item['data'] : $item->get_product();
+
+		if ( ! $product instanceof SubscriptionProduct ) {
+			return $discount;
+		}
+
 		if ( $item instanceof \WC_Order_Item_Product ) {
 			$discounting_item = new DiscountingItem(
 				$item->get_product(),
@@ -159,6 +165,10 @@ final class SubscriptionCouponTypes implements HookProvider {
 		$discount_type = $coupon->get_discount_type();
 
 		if ( ! in_array( $discount_type, self::DISCOUNT_TYPES, true ) ) {
+			if ( $product instanceof SubscriptionProduct ) {
+				return false;
+			}
+
 			return $is_valid;
 		}
 

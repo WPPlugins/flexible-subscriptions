@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,9 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.4.1 – 2025-01-23 =
+* Applying coupons for regular products in cart no long results in 0 value coupon, when Flexible Subscriptions is active.
 
 = 1.4.0 – 2025-01-16 =
 * Added indication of supported payment gateways in WooCommerce settings.
