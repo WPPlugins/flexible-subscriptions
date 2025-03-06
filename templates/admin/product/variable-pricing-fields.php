@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php
 		woocommerce_wp_text_input(
 			[
-				'id'                => sprintf( 'fsb_variable_subscription_sign_up_fee[%d]', esc_attr( $loop ) ),
+				'id'                => sprintf( 'fsb_variable_subscription_sign_up_fee[%d]', esc_attr( (string) $loop ) ),
 				'class'             => 'wc_input_price',
 				'label'             => sprintf( __( 'Sign-up fee (%s)', 'flexible-subscriptions' ), get_woocommerce_currency_symbol() ),
 				'value'             => $product->get_signup_fee(),

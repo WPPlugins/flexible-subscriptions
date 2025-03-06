@@ -121,6 +121,7 @@ class SubscriptionColumns implements HookProvider {
 
 		$column_content = '';
 		if ( is_callable( [ $this, "column_$column" ] ) ) {
+			// @phpstan-ignore method.dynamicName
 			$column_content = $this->{"column_$column"}( $the_subscription );
 		}
 
@@ -147,6 +148,10 @@ class SubscriptionColumns implements HookProvider {
 	}
 
 	private function column_current_period_end( Subscription $the_subscription ): string {
+		if ( $the_subscription->is_finalized() ) {
+			return __( 'N/A', 'flexible-subscriptions' );
+		}
+
 		return $this->render_date_column( $the_subscription->get_current_period_end() );
 	}
 

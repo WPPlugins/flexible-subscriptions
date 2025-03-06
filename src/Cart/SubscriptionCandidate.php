@@ -13,15 +13,19 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
  *
  * @phpstan-type Package array{
  * 'contents': array{},
+ * 'package_index'?: int,
  * 'contents_cost': float,
  * }
  *
  * @method float get_coupon_discount_amount( string $code, bool $ex_tax = true )
  * @method bool display_prices_including_tax()
+ * @method string get_displayed_subtotal()
  * @method float get_total_tax()
  * @method float get_shipping_total()
  * @method float get_shipping_tax()
  * @method array get_tax_totals()
+ * @method array get_fees()
+ * @method array get_coupons()
  * @method float get_taxes_total( bool $compound = true, bool $display = true )
  * @method bool remove_coupon( string $coupon_code )
  * @method void calculate_totals()
@@ -107,6 +111,14 @@ class SubscriptionCandidate {
 
 	public function has_trial(): bool {
 		return $this->get_trial_duration() !== null;
+	}
+
+	public function get_trial_end_date(): ?\DateTimeInterface {
+		if ( $this->has_trial() ) {
+			return $this->get_start_date()->add( $this->get_trial_duration() );
+		}
+
+		return null;
 	}
 
 	public function get_start_date(): \DateTimeInterface {

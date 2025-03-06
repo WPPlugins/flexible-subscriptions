@@ -3,6 +3,7 @@
 namespace WPDesk\FlexibleSubscriptions\Form\Fields;
 
 use Traversable;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field;
 
 /**
  * @implements \IteratorAggregate<Field>

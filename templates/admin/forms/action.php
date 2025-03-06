@@ -1,4 +1,5 @@
 <?php
+/** @var WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field $field */
 defined( 'ABSPATH' ) || exit;
 ?>
 

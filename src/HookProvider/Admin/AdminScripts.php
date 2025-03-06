@@ -51,6 +51,14 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 			$this->plugin_info->get_version(),
 			false
 		);
+		wp_register_script(
+			'subscription-meta-boxes-schedule',
+			$this->plugin_info->get_url( '/assets/admin/js/subscription-schedule.js' ),
+			[ 'wc-admin-meta-boxes', 'wp-i18n' ],
+			$this->plugin_info->get_version(),
+			false
+		);
+		wp_set_script_translations( 'subscription-meta-boxes-schedule', 'flexible-subscriptions' );
 		wp_localize_script(
 			'subscription-meta-boxes',
 			'wcs_admin_meta_boxes',
@@ -73,6 +81,7 @@ class AdminScripts implements \WPDesk\FlexibleSubscriptions\Utils\HookProvider {
 			wp_enqueue_script( 'fsb-product-edit' );
 		} elseif ( $screen->id === wc_get_page_screen_id( 'fsb_subscription' ) ) {
 			wp_enqueue_script( 'subscription-meta-boxes' );
+			wp_enqueue_script( 'subscription-meta-boxes-schedule' );
 		}
 	}
 }

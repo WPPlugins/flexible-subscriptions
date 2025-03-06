@@ -16,26 +16,39 @@ class WPInterval extends CarbonInterval
         if ($this->isEmpty()) {
             return 0;
         }
-        [$length] = array_values($this->getNonZeroValues());
-        return $length;
+        $raw_values = $this->get_raw_values();
+        if (count($raw_values) === 1) {
+            return current($raw_values);
+        }
+        if (array_key_exists('days', $raw_values)) {
+            return $raw_values['days'];
+        }
+        return array_values($raw_values)[0];
+    }
+    private function get_raw_values(): array
+    {
+        return array_filter(['years' => $this->years, 'months' => $this->months, 'weeks' => $this->weeks, 'days' => $this->dayz], 'intval');
     }
     public function unit(): string
     {
         if ($this->isEmpty()) {
             return 'M';
         }
-        [$period] = array_keys($this->getNonZeroValues());
-        return strtoupper(substr($period, 0, 1));
+        $raw_values = array_keys($this->get_raw_values());
+        $raw_values = array_map(fn($u) => strtoupper(substr($u, 0, 1)), $raw_values);
+        if (in_array('D', $raw_values, \true)) {
+            return 'D';
+        }
+        return $raw_values[0];
     }
     public function __toString(): string
     {
         return $this->spec();
     }
-    #[\Override]
-    public function forHumans($syntax = null, $short = \false, $parts = -1, $options = null): string
+    public function to_readable_string(): string
     {
         if ($this->length() === 1) {
-            // Short circut display of single units, as Carbon translates with excessive length prepended, e.g. "1 day".
+            // Short circuit display of single units, as Carbon translates with excessive length prepended, e.g. "1 day".
             switch ($this->unit()) {
                 case 'D':
                     return __('day', 'flexible-subscriptions');
@@ -50,8 +63,6 @@ class WPInterval extends CarbonInterval
                     break;
             }
         }
-        // This is VERY non-pure, as we set locale for the whole object.
-        $this->locale(get_user_locale());
-        return parent::forHumans($syntax, $short, $parts, $options);
+        return $this->copy()->locale(get_user_locale())->cascade()->forHumans(['join' => \true]);
     }
 }

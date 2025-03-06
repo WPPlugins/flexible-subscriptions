@@ -36,8 +36,19 @@ body.post-type-fsb_subscription .add-items .button.refund-items {
 }
 #billing-schedule table tr {
 	display: flex;
+	flex-direction: column;
 	justify-content: space-between;
 	padding: 5px 0;
+	text-align: left;
+}
+
+#billing-schedule :is(input,select) {
+	width: 100%;
+}
+
+#billing-schedule .billing-frequency {
+	display: flex;
+	justify-content: space-between;
 }
 
 /******************************************************

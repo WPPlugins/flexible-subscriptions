@@ -35,6 +35,8 @@ class SubscriptionStatusListener implements HookProvider {
 		);
 		if ( $subscription->is_active() ) {
 			try {
+				$this->schedule->remove_cancellation( $subscription );
+
 				$this->schedule->schedule_payment_request( $subscription );
 				$this->logger->debug(
 					'Scheduled payment request for active subscription "{sid}".',
@@ -53,7 +55,7 @@ class SubscriptionStatusListener implements HookProvider {
 					]
 				);
 			}
-		} elseif ( $subscription->is_cancelled() ) {
+		} elseif ( $subscription->is_pending_cancel() ) {
 			$this->schedule->cancel( $subscription );
 			$this->logger->debug(
 				'Cancelled subscription "{sid}".',

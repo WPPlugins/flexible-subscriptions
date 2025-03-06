@@ -58,7 +58,7 @@ class PriceFormat implements Format {
 			// translators: %1$s Total price, %2$s Billing frequency.
 			__( '%1$s / %2$s', 'flexible-subscriptions' ),
 			wc_price( (float) $this->value ),
-			$this->frequency->forHumans()
+			$this->frequency->to_readable_string()
 		);
 	}
 }

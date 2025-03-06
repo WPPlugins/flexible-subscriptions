@@ -77,14 +77,24 @@ final class OrderColumns implements HookProvider {
 
 		$parent = $this->finder->find( $order->get_parent_id() );
 
-		if ( ! $parent instanceof Subscription ) {
-			return;
+		if ( $parent instanceof Subscription ) {
+			printf(
+				'<a href="%s">#%s</a>',
+				esc_url( $parent->get_edit_order_url() ),
+				esc_html( $parent->get_order_number() )
+			);
 		}
 
-		printf(
-			'<a href="%s">#%s</a>',
-			esc_url( $parent->get_edit_order_url() ),
-			esc_html( $parent->get_order_number() )
-		);
+		$created_subscriptions = $this->finder->find_all_by_order( $order );
+
+		$links = [];
+		foreach ( $created_subscriptions as $subscription ) {
+			$links[] = sprintf(
+				'<a href="%s">#%s</a>',
+				esc_url( $subscription->get_edit_order_url() ),
+				esc_html( $subscription->get_order_number() )
+			);
+		}
+		echo wp_kses_post( implode( ', ', $links ) );
 	}
 }

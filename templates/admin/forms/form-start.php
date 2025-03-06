@@ -1,6 +1,6 @@
 <?php
 /**
- * @var \WPDesk\Forms\Form\FormWithFields $form
+ * @var WPDesk\FlexibleSubscriptions\Admin\SettingsForm $form
  * @var string $active_tab
  */
 

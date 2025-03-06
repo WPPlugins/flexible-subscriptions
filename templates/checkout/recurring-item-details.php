@@ -1,6 +1,8 @@
 <?php
 /**
+ * @var array{'candidate': \WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate} $params
  * @var \WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate $candidate
+ * @var \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer $this
  */
 
 defined( 'ABSPATH' ) || exit;

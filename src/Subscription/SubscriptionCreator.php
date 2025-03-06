@@ -43,7 +43,7 @@ class SubscriptionCreator {
 		$subscription->set_billing_frequency( $candidate->get_billing_frequency() );
 
 		// Following two may be nullable.
-		$subscription->set_trial_interval( $candidate->get_trial_duration() );
+		$subscription->set_trial_end_date( $candidate->get_trial_end_date() );
 		$subscription->set_expiration( $candidate->get_expiration() );
 
 		$subscription->recalculate_periods();
@@ -52,10 +52,10 @@ class SubscriptionCreator {
 
 		$cart = $candidate->get_cart();
 
-		WC()->checkout->create_order_line_items( $subscription, $cart );
-		WC()->checkout->create_order_fee_lines( $subscription, $cart );
-		WC()->checkout->create_order_tax_lines( $subscription, $cart );
-		WC()->checkout->create_order_coupon_lines( $subscription, $cart );
+		WC()->checkout()->create_order_line_items( $subscription, $cart );
+		WC()->checkout()->create_order_fee_lines( $subscription, $cart );
+		WC()->checkout()->create_order_tax_lines( $subscription, $cart );
+		WC()->checkout()->create_order_coupon_lines( $subscription, $cart );
 
 		$this->add_shipping( $subscription, $candidate );
 
@@ -101,7 +101,7 @@ class SubscriptionCreator {
 			$subscription->set_shipping_tax( $cart->get_shipping_tax() );
 			foreach ( $cart->get_shipping_packages() as $recurring_cart_package_key => $recurring_cart_package ) {
 				$package_index      = isset( $recurring_cart_package['package_index'] ) ? $recurring_cart_package['package_index'] : 0;
-				$package            = WC()->shipping->calculate_shipping_for_package( $recurring_cart_package );
+				$package            = WC()->shipping()->calculate_shipping_for_package( $recurring_cart_package );
 				$shipping_method_id = isset( WC()->checkout()->shipping_methods[ $package_index ] ) ? WC()->checkout()->shipping_methods[ $package_index ] : '';
 
 				if ( isset( WC()->checkout()->shipping_methods[ $recurring_cart_package_key ] ) ) {

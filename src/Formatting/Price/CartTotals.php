@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\Formatting\Price;
 
 use WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate;
-use WPDesk\FlexibleSubscriptions\PeriodIterator;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Format;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\SingleUnitSpec;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 class CartTotals implements Format {
 
@@ -18,7 +19,6 @@ class CartTotals implements Format {
 
 	public function __toString(): string {
 		$billing                    = $this->candidate->get_billing_frequency();
-		$period                     = new PeriodIterator();
 		$order_total_html           = '<strong>' . $this->candidate->get_total() . '</strong> ';
 		$tax_total_html             = '';
 		$display_prices_include_tax = $this->candidate->display_prices_including_tax();
@@ -45,15 +45,19 @@ class CartTotals implements Format {
 		if ( true /* $this->candidate->is_recurring() */ ) {
 			$order_total_html = sprintf(
 				// translators: 1$: recurring amount, 2$: subscription period (e.g. "month" or "3 months") (e.g. "$15 / month" or "$15 every 2nd month").
-				_n( '%1$s / %2$s', '%1$s every %2$s', $billing->length(), 'flexible-subscriptions' ),
+				__( '%1$s every %2$s', 'flexible-subscriptions' ),
 				$order_total_html,
-				$period->get_period( $billing->length(), $billing->unit() )
+				$billing->to_readable_string()
 			);
 		}
 
 		if ( $this->candidate->get_expiration() ) {
-			// translators: 1$: subscription string (e.g. "$10 up front then $5 on March 23rd every 3rd year"), 2$: length (e.g. "4 years").
-			$order_total_html = sprintf( __( '%1$s for %2$s', 'flexible-subscriptions' ), $order_total_html, $period->get_period( $this->candidate->get_expiration()->length(), $billing->unit() ) );
+			$order_total_html = sprintf(
+				// translators: 1$: subscription string (e.g. "$10 up front then $5 on March 23rd every 3rd year"), 2$: length (e.g. "4 years").
+				__( '%1$s for %2$s', 'flexible-subscriptions' ),
+				$order_total_html,
+				WPInterval::from_spec( new SingleUnitSpec( $this->candidate->get_expiration()->length(), $billing->unit() ) )->to_readable_string()
+			);
 		}
 
 		return $order_total_html . $tax_total_html;

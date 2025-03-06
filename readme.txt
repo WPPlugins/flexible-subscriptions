@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,20 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.5.0 – 2023-03-01 =
+
+* Added ability to manually create and edit subscription dates after creation
+* Improved display of subscription dates in the site's timezone for better consistency
+* Improved variable subscription product pricing display, showing the lowest variation price
+* Added customer cancellation information in order notes for better tracking
+* Added notices when some errors in subscription or renewal processing discovered to help identify issues
+* Fixed calculation of end dates for subscriptions with trial periods
+* Fixed handling of next payment dates for new subscriptions
+* Improved subscription cancellation process to prevent redundant cancellations
+* Fixed issue where active subscriptions could be incorrectly cancelled
+* Fixed issue where cancelled subscriptions could still process renewal orders
+* Fixed "Cancel" button visibility in My Account to only show for active subscriptions
 
 = 1.4.1 – 2025-01-23 =
 * Applying coupons for regular products in cart no long results in 0 value coupon, when Flexible Subscriptions is active.

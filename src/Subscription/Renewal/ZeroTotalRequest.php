@@ -13,6 +13,6 @@ class ZeroTotalRequest implements RequestPaymentStrategy {
 	}
 
 	public function supports( Subscription $subscription, \WC_Order $payment_request ): bool {
-		return $payment_request->get_total() === 0;
+		return $payment_request->get_total( 'edit' ) === 0;
 	}
 }

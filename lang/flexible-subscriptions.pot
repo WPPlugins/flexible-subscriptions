@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.4.1\n"
+"Project-Id-Version: Flexible Subscriptions 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-01-23T09:42:04+00:00\n"
+"POT-Creation-Date: 2025-03-06T12:15:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: flexible-subscriptions\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: flexible-subscriptions.php
 #: src/HookProvider/Admin/Menu.php:16
 #: src/HookProvider/Admin/Menu.php:17
-#: templates/admin/forms/settings.php:11
+#: templates/admin/forms/settings.php:12
 msgid "Flexible Subscriptions"
 msgstr ""
 
@@ -129,18 +129,15 @@ msgid "(includes %s)"
 msgstr ""
 
 #. translators: 1$: recurring amount, 2$: subscription period (e.g. "month" or "3 months") (e.g. "$15 / month" or "$15 every 2nd month").
-#. translators: %1$s Total price, %2$s Billing frequency.
 #: src/Formatting/Price/CartTotals.php:48
-#: src/Formatting/Price/PriceFormat.php:59
 #: src/Formatting/Price/ProductFullPrice.php:34
-msgid "%1$s / %2$s"
-msgid_plural "%1$s every %2$s"
-msgstr[0] ""
-msgstr[1] ""
+msgid "%1$s every %2$s"
+msgstr ""
 
 #. translators: 1$: subscription string (e.g. "$10 up front then $5 on March 23rd every 3rd year"), 2$: length (e.g. "4 years").
-#: src/Formatting/Price/CartTotals.php:56
-#: src/Formatting/Price/ProductFullPrice.php:45
+#: src/Formatting/Price/CartTotals.php:57
+#: src/Formatting/Price/ProductFullPrice.php:46
+#: src/Formatting/Price/VariableProductEnhancedPrice.php:45
 msgid "%1$s for %2$s"
 msgstr ""
 
@@ -151,18 +148,34 @@ msgid_plural "%1$s for %2$s items"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %1$s Total price, %2$s Billing frequency.
+#: src/Formatting/Price/PriceFormat.php:59
+msgid "%1$s / %2$s"
+msgstr ""
+
 #. translators: 1$: subscription string (e.g. "$15 on March 15th every 3 years for 6 years"), 2$: trial length (e.g.: "with 4 months free trial").
-#: src/Formatting/Price/ProductFullPrice.php:52
+#: src/Formatting/Price/ProductFullPrice.php:56
+#: src/Formatting/Price/VariableProductEnhancedPrice.php:55
 msgid "%1$s with %2$s free trial"
 msgstr ""
 
 #. translators: 1$: subscription string (e.g. "$15 on March 15th every 3 years for 6 years with 2 months free trial"), 2$: signup fee price (e.g. "and a $30 sign-up fee").
-#: src/Formatting/Price/ProductFullPrice.php:58
+#: src/Formatting/Price/ProductFullPrice.php:62
+#: src/Formatting/Price/VariableProductEnhancedPrice.php:61
 msgid "%1$s and a %2$s sign-up fee"
+msgstr ""
+
+#. translators: 1$: recurring amount, 2$: subscription period (e.g. "month" or "3 months") (e.g. "$15 / month" or "$15 every 2nd month").
+#: src/Formatting/Price/VariableProductEnhancedPrice.php:33
+msgid "From %1$s every %2$s"
 msgstr ""
 
 #: src/HookProvider/Account/AccountEndpoints.php:55
 msgid "My Subscription"
+msgstr ""
+
+#: src/HookProvider/Account/CustomerActionsController.php:69
+msgid "Subscription cancelled by customer."
 msgstr ""
 
 #. translators: placeholder is a page number.
@@ -192,9 +205,12 @@ msgstr ""
 msgid "Note that purchasing a subscription still requires an account."
 msgstr ""
 
-#: src/HookProvider/Admin/DisableSubscriptionCreation.php:17
-msgid "Sorry, at this stage it is impossible to create a subscription manually. Try to create a new subscription at checkout and modify it instead."
-msgstr ""
+#. translators: %1$d number of failure occurrences
+#: src/HookProvider/Admin/FailedPaymentRequestNotice.php:47
+msgid "<strong>There was %1$d failed payment request when processing subscription renewal.</strong> Please check the <a href=\"%2$s\"><em>WooCommerce logs</em></a> for details."
+msgid_plural "<strong>There were %1$d failed payment requests when processing subscription renewal.</strong> Please check the <a href=\"%2$s\"><em>WooCommerce logs</em></a> for details."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/HookProvider/Admin/OrderColumns.php:42
 msgctxt "An order type"
@@ -283,9 +299,34 @@ msgstr ""
 msgid "Flexible Subscriptions settings"
 msgstr ""
 
-#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:53
+#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:62
 msgctxt "subscription note after linking to a parent order"
 msgid "Subscription linked to parent order %s via admin."
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:92
+msgid "Start date"
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:93
+#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:109
+msgid "Next payment date"
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:94
+msgid "Trial end date"
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:95
+msgid "End date"
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:122
+msgid "Subscription dates updated via admin"
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:172
+msgid "empty"
 msgstr ""
 
 #: src/HookProvider/Admin/Subscription/PaymentRequestsMetaBox.php:41
@@ -301,6 +342,18 @@ msgstr ""
 #: src/HookProvider/Admin/Subscription/SubscriptionDataMetaBox.php:43
 msgctxt "meta box title"
 msgid "Subscription data"
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/SubscriptionErrorsNotice.php:44
+msgid "There is a known issue with manually editing subscriptions while using HPOS sync mode. For the best experience, we recommend using either High-performance order storage or WordPress posts storage mode."
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/SubscriptionErrorsNotice.php:52
+msgid "Subscription misconfiguration: The start date for this subscription is not set. This will likely cause errors with subscription functionality. Please edit the subscription and set the start date to resolve this issue."
+msgstr ""
+
+#: src/HookProvider/Admin/Subscription/SubscriptionErrorsNotice.php:65
+msgid "Subscription misconfiguration: The billing frequency for this subscription is not set. This will likely cause errors with subscription functionality. Please edit the subscription and set the billing frequency to resolve this issue."
 msgstr ""
 
 #: src/HookProvider/Admin/SubscriptionColumns.php:62
@@ -332,6 +385,7 @@ msgid "Total"
 msgstr ""
 
 #: src/HookProvider/Admin/SubscriptionColumns.php:66
+#: templates/admin/subscription/metabox/schedule.php:54
 msgid "Start Date"
 msgstr ""
 
@@ -348,6 +402,7 @@ msgid "Last Transaction"
 msgstr ""
 
 #: src/HookProvider/Admin/SubscriptionColumns.php:70
+#: templates/admin/subscription/metabox/schedule.php:128
 msgid "End Date"
 msgstr ""
 
@@ -356,45 +411,49 @@ msgctxt "number of payment requests linked to a subscription"
 msgid "Related orders"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:216
+#: src/HookProvider/Admin/SubscriptionColumns.php:152
+msgid "N/A"
+msgstr ""
+
+#: src/HookProvider/Admin/SubscriptionColumns.php:221
 msgid "Reactivate"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:217
+#: src/HookProvider/Admin/SubscriptionColumns.php:222
 msgid "Suspend"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:218
+#: src/HookProvider/Admin/SubscriptionColumns.php:223
 #: templates/myaccount/payment-requests.php:97
 msgctxt "an action on a subscription"
 msgid "Cancel"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:219
-#: src/HookProvider/Admin/SubscriptionColumns.php:235
+#: src/HookProvider/Admin/SubscriptionColumns.php:224
+#: src/HookProvider/Admin/SubscriptionColumns.php:240
 msgid "Trash"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:220
-#: src/HookProvider/Admin/SubscriptionColumns.php:239
+#: src/HookProvider/Admin/SubscriptionColumns.php:225
+#: src/HookProvider/Admin/SubscriptionColumns.php:244
 msgid "Delete Permanently"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:235
+#: src/HookProvider/Admin/SubscriptionColumns.php:240
 msgid "Move this item to the Trash"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:239
+#: src/HookProvider/Admin/SubscriptionColumns.php:244
 msgid "Delete this item permanently"
 msgstr ""
 
-#: src/HookProvider/Admin/SubscriptionColumns.php:245
+#: src/HookProvider/Admin/SubscriptionColumns.php:250
 msgid "Cancel Now"
 msgstr ""
 
 #. translators: placeholder is the display name of a payment gateway a subscription was paid by.
-#: src/HookProvider/Admin/SubscriptionColumns.php:281
-#: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:15
+#: src/HookProvider/Admin/SubscriptionColumns.php:286
+#: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:19
 msgid "Via %s"
 msgstr ""
 
@@ -471,11 +530,11 @@ msgid "Recurring Product % Discount"
 msgstr ""
 
 #. translators: 1-2: opening/closing tags - link to documentation.
-#: src/HookProvider/Gateways/AvailableGateways.php:62
+#: src/HookProvider/Gateways/AvailableGateways.php:56
 msgid "Sorry, it seems there are no available payment methods which support subscriptions. Please see %1$sEnabling Payment Gateways for Subscriptions%2$s if you require assistance."
 msgstr ""
 
-#: src/HookProvider/Gateways/AvailableGateways.php:64
+#: src/HookProvider/Gateways/AvailableGateways.php:58
 msgid "Sorry, it seems there are no available payment methods which support subscriptions. Please contact us if you require assistance or wish to make alternate arrangements."
 msgstr ""
 
@@ -499,6 +558,10 @@ msgstr ""
 
 #: src/HookProvider/Product/SubscriptionProductType.php:26
 msgid "Variable Subscription"
+msgstr ""
+
+#: src/HookProvider/Subscription/AutorecoverOnHoldSubscriptions.php:58
+msgid "Subscription reactivated because the last payment request was successful."
 msgstr ""
 
 #: src/HookProvider/SubscriptionOrderType.php:21
@@ -586,66 +649,6 @@ msgctxt "period"
 msgid "year(s)"
 msgstr ""
 
-#. translators: %d Number of days.
-#: src/PeriodIterator.php:35
-msgctxt "Subscription billing period"
-msgid "%d day"
-msgid_plural "%d days"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d Number of weeks.
-#: src/PeriodIterator.php:38
-msgctxt "Subscription billing period"
-msgid "%d week"
-msgid_plural "%d weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d Number of months.
-#: src/PeriodIterator.php:41
-msgctxt "Subscription billing period"
-msgid "%d month"
-msgid_plural "%d months"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d Number of years.
-#: src/PeriodIterator.php:44
-msgctxt "Subscription billing period"
-msgid "%d year"
-msgid_plural "%d years"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d Number of days.
-#: src/PeriodIterator.php:54
-msgid "%d day"
-msgid_plural "a %d-day"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d Number of weeks.
-#: src/PeriodIterator.php:57
-msgid "%d week"
-msgid_plural "a %d-week"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d Number of months.
-#: src/PeriodIterator.php:60
-msgid "%d month"
-msgid_plural "a %d-month"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d Number of years.
-#: src/PeriodIterator.php:63
-msgid "%d year"
-msgid_plural "a %d-year"
-msgstr[0] ""
-msgstr[1] ""
-
 #: src/Product/ProductEditTips.php:13
 msgid "Automatically expire the subscription after this length of time. This length is in addition to any free trial or amount of time provided before a synchronised first renewal date."
 msgstr ""
@@ -667,17 +670,17 @@ msgstr ""
 msgid "Shipping for subscription products is normally charged on the initial order and all renewal orders. Enable this to only charge shipping once on the initial order. Note: for this setting to be enabled the subscription must not have a free trial or a synced renewal date."
 msgstr ""
 
-#: src/Subscription/Renewal/ManualRenewal.php:20
+#: src/Subscription/Renewal/ManualRenewal.php:13
 msgid "Manual renewal order awaiting customer payment."
 msgstr ""
 
 #. translators: 1: old order status 2: new order status
-#: src/Subscription/Subscription.php:443
+#: src/Subscription/Subscription.php:462
 msgid "Order status changed from %1$s to %2$s."
 msgstr ""
 
 #. translators: %s: new order status
-#: src/Subscription/Subscription.php:447
+#: src/Subscription/Subscription.php:466
 msgid "Order status set to %s."
 msgstr ""
 
@@ -726,7 +729,7 @@ msgctxt "Subscription status"
 msgid "Unknown"
 msgstr ""
 
-#: templates/admin/order/order-type-filter.php:7
+#: templates/admin/order/order-type-filter.php:8
 msgid "All orders types"
 msgstr ""
 
@@ -740,59 +743,59 @@ msgstr ""
 msgid "#%1$s"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:13
+#: templates/admin/product/general-fields.php:15
 msgid "Billing schedule"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:15
-#: templates/admin/product/variable-general-fields.php:17
+#: templates/admin/product/general-fields.php:17
+#: templates/admin/product/variable-general-fields.php:19
 msgid "Payment frequency"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:17
-#: templates/admin/product/variable-general-fields.php:21
+#: templates/admin/product/general-fields.php:19
+#: templates/admin/product/variable-general-fields.php:23
 msgctxt "Prepended in product configuration inputs to form i.e. \"every 3 day(s)\""
 msgid "every"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:23
-#: templates/admin/product/variable-general-fields.php:27
+#: templates/admin/product/general-fields.php:25
+#: templates/admin/product/variable-general-fields.php:29
 msgid "Interval"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:36
-#: templates/admin/product/variable-general-fields.php:41
+#: templates/admin/product/general-fields.php:38
+#: templates/admin/product/variable-general-fields.php:43
 msgid "Period"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:46
-#: templates/admin/product/variable-general-fields.php:51
+#: templates/admin/product/general-fields.php:48
+#: templates/admin/product/variable-general-fields.php:53
 msgid "Billing cycles"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:53
-#: templates/admin/product/variable-general-fields.php:60
+#: templates/admin/product/general-fields.php:55
+#: templates/admin/product/variable-general-fields.php:62
 msgid "Total billing cycles"
 msgstr ""
 
 #. translators: %s is the length of subscription, i.e. "3 days"
-#: templates/admin/product/general-fields.php:62
-#: templates/admin/product/variable-general-fields.php:70
+#: templates/admin/product/general-fields.php:64
+#: templates/admin/product/variable-general-fields.php:72
 msgid "Expire subscription after %s"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:82
-#: templates/admin/product/variable-general-fields.php:89
+#: templates/admin/product/general-fields.php:81
+#: templates/admin/product/variable-general-fields.php:88
 msgid "Free trial"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:89
-#: templates/admin/product/variable-general-fields.php:98
+#: templates/admin/product/general-fields.php:88
+#: templates/admin/product/variable-general-fields.php:97
 msgid "trail length"
 msgstr ""
 
-#: templates/admin/product/general-fields.php:102
-#: templates/admin/product/variable-general-fields.php:113
+#: templates/admin/product/general-fields.php:101
+#: templates/admin/product/variable-general-fields.php:112
 msgid "trial period"
 msgstr ""
 
@@ -858,7 +861,7 @@ msgid "Billing"
 msgstr ""
 
 #: templates/admin/subscription/metabox/details.php:123
-#: templates/admin/subscription/metabox/details.php:213
+#: templates/admin/subscription/metabox/details.php:215
 msgid "Edit"
 msgstr ""
 
@@ -868,8 +871,8 @@ msgstr ""
 
 #: templates/admin/subscription/metabox/details.php:133
 #: templates/admin/subscription/metabox/details.php:135
-#: templates/admin/subscription/metabox/details.php:224
 #: templates/admin/subscription/metabox/details.php:226
+#: templates/admin/subscription/metabox/details.php:228
 msgid "Address"
 msgstr ""
 
@@ -877,53 +880,53 @@ msgstr ""
 msgid "No billing address set."
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:155
-#: templates/admin/subscription/metabox/details.php:299
-#: templates/admin/subscription/metabox/details.php:312
+#: templates/admin/subscription/metabox/details.php:156
+#: templates/admin/subscription/metabox/details.php:303
+#: templates/admin/subscription/metabox/details.php:316
 msgid "Payment Method"
 msgstr ""
 
 #. translators: %s: gateway ID.
-#: templates/admin/subscription/metabox/details.php:160
-#: templates/admin/subscription/metabox/details.php:314
+#: templates/admin/subscription/metabox/details.php:161
+#: templates/admin/subscription/metabox/details.php:318
 msgctxt "The gateway ID displayed on the Edit Subscriptions screen when editing payment method."
 msgid "Gateway ID: [%s]"
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:202
+#: templates/admin/subscription/metabox/details.php:204
 msgid "Customer change payment method page &rarr;"
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:204
+#: templates/admin/subscription/metabox/details.php:206
 msgid "Customer add payment method page &rarr;"
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:212
+#: templates/admin/subscription/metabox/details.php:214
 #: templates/checkout/recurring-item-totals/shipping/failed-to-calculate.php:5
 #: templates/checkout/recurring-item-totals/shipping/no-shipping.php:5
 #: templates/checkout/recurring-item-totals/shipping/not-selected.php:5
-#: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:12
+#: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:16
 msgid "Shipping"
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:215
+#: templates/admin/subscription/metabox/details.php:217
 msgid "Load shipping address"
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:216
+#: templates/admin/subscription/metabox/details.php:218
 msgid "Copy billing address"
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:226
+#: templates/admin/subscription/metabox/details.php:228
 msgid "No shipping address set."
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:248
-#: templates/admin/subscription/metabox/details.php:284
+#: templates/admin/subscription/metabox/details.php:251
+#: templates/admin/subscription/metabox/details.php:288
 msgid "Customer Provided Note"
 msgstr ""
 
-#: templates/admin/subscription/metabox/details.php:285
+#: templates/admin/subscription/metabox/details.php:289
 msgid "Customer's notes about the order"
 msgstr ""
 
@@ -948,7 +951,7 @@ msgstr ""
 #: templates/myaccount/my-subscriptions.php:28
 #: templates/myaccount/payment-requests.php:23
 #: templates/myaccount/related-subscriptions.php:22
-#: templates/myaccount/view-subscription.php:121
+#: templates/myaccount/view-subscription.php:122
 msgctxt "table heading"
 msgid "Total"
 msgstr ""
@@ -971,42 +974,40 @@ msgstr ""
 msgid "Unpublished"
 msgstr ""
 
-#: templates/admin/subscription/metabox/schedule.php:26
+#: templates/admin/subscription/metabox/schedule.php:29
 msgid "Billing frequency"
 msgstr ""
 
-#: templates/admin/subscription/metabox/schedule.php:30
-msgid "every %s"
+#: templates/admin/subscription/metabox/schedule.php:45
+msgid "Day(s)"
 msgstr ""
 
-#: templates/admin/subscription/metabox/schedule.php:36
-msgctxt "customer subscription table header"
-msgid "Started"
+#: templates/admin/subscription/metabox/schedule.php:46
+msgid "Week(s)"
 msgstr ""
 
-#: templates/admin/subscription/metabox/schedule.php:36
-msgctxt "customer subscription table header"
-msgid "Starts"
+#: templates/admin/subscription/metabox/schedule.php:47
+msgid "Month(s)"
 msgstr ""
 
-#: templates/admin/subscription/metabox/schedule.php:49
-msgctxt "customer subscription table header"
-msgid "Trialing until"
+#: templates/admin/subscription/metabox/schedule.php:48
+msgid "Year(s)"
 msgstr ""
 
-#: templates/admin/subscription/metabox/schedule.php:64
-msgctxt "customer subscription table header"
-msgid "Next payment"
+#: templates/admin/subscription/metabox/schedule.php:69
+msgid "Last Payment Date"
 msgstr ""
 
-#: templates/admin/subscription/metabox/schedule.php:79
-msgctxt "customer subscription table header"
-msgid "Ended"
+#: templates/admin/subscription/metabox/schedule.php:84
+msgid "Trial End Date"
 msgstr ""
 
-#: templates/admin/subscription/metabox/schedule.php:79
-msgctxt "customer subscription table header"
-msgid "Ends"
+#: templates/admin/subscription/metabox/schedule.php:99
+msgid "Next Payment Date"
+msgstr ""
+
+#: templates/admin/subscription/metabox/schedule.php:114
+msgid "Cancelled Date"
 msgstr ""
 
 #. translators: placeholder is a subscription ID.
@@ -1052,7 +1053,7 @@ msgid_plural "%d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/checkout/recurring-item-details.php:10
+#: templates/checkout/recurring-item-details.php:12
 msgid "Details"
 msgstr ""
 
@@ -1080,12 +1081,12 @@ msgstr ""
 msgid "Tax"
 msgstr ""
 
-#: templates/checkout/recurring-shipping.php:21
+#: templates/checkout/recurring-shipping.php:22
 msgctxt "shipping packages"
 msgid "Shipping %d"
 msgstr ""
 
-#: templates/checkout/recurring-shipping.php:21
+#: templates/checkout/recurring-shipping.php:22
 msgctxt "shipping packages"
 msgid "Shipping"
 msgstr ""
@@ -1239,33 +1240,33 @@ msgctxt "customer subscription table header"
 msgid "End date"
 msgstr ""
 
-#: templates/myaccount/view-subscription.php:52
+#: templates/myaccount/view-subscription.php:53
 msgid "Payment"
 msgstr ""
 
-#: templates/myaccount/view-subscription.php:72
+#: templates/myaccount/view-subscription.php:73
 msgctxt "cancel subscription"
 msgid "Cancel"
 msgstr ""
 
-#: templates/myaccount/view-subscription.php:78
+#: templates/myaccount/view-subscription.php:79
 msgid "Actions"
 msgstr ""
 
-#: templates/myaccount/view-subscription.php:90
+#: templates/myaccount/view-subscription.php:91
 msgid "Subscription updates"
 msgstr ""
 
-#: templates/myaccount/view-subscription.php:96
+#: templates/myaccount/view-subscription.php:97
 msgctxt "date on subscription updates list. Will be localized"
 msgid "l jS \\o\\f F Y, h:ia"
 msgstr ""
 
-#: templates/myaccount/view-subscription.php:115
+#: templates/myaccount/view-subscription.php:116
 msgid "Subscription totals"
 msgstr ""
 
-#: templates/myaccount/view-subscription.php:120
+#: templates/myaccount/view-subscription.php:121
 msgctxt "table headings in notification email"
 msgid "Product"
 msgstr ""
@@ -1306,19 +1307,19 @@ msgstr ""
 msgid "Search for a product&hellip;"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-interval/src/WPInterval.php:41
+#: vendor_prefixed/wpdesk/wp-interval/src/WPInterval.php:54
 msgid "day"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-interval/src/WPInterval.php:43
+#: vendor_prefixed/wpdesk/wp-interval/src/WPInterval.php:56
 msgid "week"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-interval/src/WPInterval.php:45
+#: vendor_prefixed/wpdesk/wp-interval/src/WPInterval.php:58
 msgid "month"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-interval/src/WPInterval.php:47
+#: vendor_prefixed/wpdesk/wp-interval/src/WPInterval.php:60
 msgid "year"
 msgstr ""
 
@@ -1516,4 +1517,52 @@ msgstr ""
 
 #: assets/admin/js/product.js:189
 msgid "https://wpde.sk/sub-product"
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:33
+msgid "Please select a future start date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:41
+msgid "Trial end date should be before the subscription end date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:43
+msgid "Trial end date should be after the start date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:45
+msgid "Trial end date cannot be after the next payment date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:55
+msgid "End date must be after the start date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:57
+msgid "End date must be after the last payment date date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:65
+msgid "Next payment date must be after the start date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:67
+msgid "Next payment date must be after the last payment date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:69
+msgid "Next payment date should be before the end date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:71
+msgid "Next payment date cannot be in the past."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:118
+msgid "Next payment date aligned to trial end date."
+msgstr ""
+
+#: assets/admin/js/subscription-schedule.js:164
+msgid "Next payment date updated because billing period changed."
 msgstr ""

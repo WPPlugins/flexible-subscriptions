@@ -1,6 +1,6 @@
 <?php
 /**
- * @var \WPDesk\Forms\Field $field
+ * @var WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Forms\Field $field
  * @var string $name_prefix
  * @var string $value
  */

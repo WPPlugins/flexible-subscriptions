@@ -49,7 +49,7 @@ class OrphanSubscriptionsRemover implements HookProvider {
 							$subscription->get_id(),
 							$current_user->display_name
 						),
-						false,
+						0,
 						true
 					);
 				}

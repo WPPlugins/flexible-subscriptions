@@ -39,11 +39,42 @@ class PaymentRequestProcessor implements HookProvider {
 
 	/** @param int $subscription_id */
 	public function __invoke( $subscription_id ): void {
-		$this->logger->debug( 'Processing payment request for subscription "{sid}"...', [ 'sid' => $subscription_id ] );
+		try {
+			$this->do_process( $subscription_id );
+		} catch ( \Throwable $e ) {
+			$error_message = $e->getMessage();
+			$this->logger->critical(
+				'Error processing payment request for subscription "{sid}": {message}',
+				[
+					'sid'     => $subscription_id,
+					'message' => $error_message,
+					'trace'   => $e->getTraceAsString(),
+				]
+			);
+			// Clear dismissed notice on new errors.
+			delete_option( 'wpdesk_notice_dismiss_flexible-subscriptions-failed-payment-request-notice' );
+
+			set_transient(
+				'fsub_payment_request_error_' . $subscription_id,
+				[
+					'subscription_id' => $subscription_id,
+					'message'         => $error_message,
+				],
+				\WEEK_IN_SECONDS
+			);
+		}
+	}
+
+	private function do_process( $subscription_id ): void {
 		$subscription = $this->finder->find( $subscription_id );
 
 		if ( ! $subscription instanceof Subscription ) {
 			$this->logger->warning( 'Subscription "{sid}" not found, while processing payment request.', [ 'sid' => $subscription_id ] );
+			return;
+		}
+
+		if ( ! $subscription->is_active() ) {
+			$this->logger->warning( 'Subscription "{sid}" is not active, while processing payment request. Skipping the process...', [ 'sid' => $subscription_id ] );
 			return;
 		}
 

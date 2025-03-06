@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\Subscription;
 
-use Automattic\WooCommerce\Internal\DataStores\Orders\DataSynchronizer;
 use Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
-use WC_Order;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 class CustomOrdersTableStore extends OrdersTableDataStore {
@@ -20,7 +18,7 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 	 */
 	private const SUBSCRIPTION_INTERNAL_META_KEYS = [
 		'_trial_end_date_utc',
-		'_next_payment_date_utc',
+		'_next_payment_date_utc', // deprecated
 		'_end_date_utc',
 		'_start_date_utc',
 		'_cancelled_date_utc',
@@ -45,7 +43,7 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 
 		'_trial_end_date_utc'                    => 'trial_end_date',
 		'_trial_interval'                        => 'trial_interval',
-		'_next_payment_date_utc'                 => 'next_payment_date',
+		'_next_payment_date_utc'                 => 'next_payment_date', // deprecated
 		'_cancelled_date_utc'                    => 'cancelled_date',
 		'_end_date_utc'                          => 'end_date',
 		'_start_date_utc'                        => 'start_date',
@@ -54,7 +52,7 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 	];
 
 	/**
-	 * Table column to WC_Subscription mapping for wc_orders table.
+	 * Table column to Subscription mapping for wc_orders table.
 	 *
 	 * All columns are inherited from orders except the `transaction_id` column isn't used for subscriptions.
 	 *
@@ -128,7 +126,7 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 	];
 
 	/**
-	 * Table column to WC_Subscription mapping for wc_operational_data table.
+	 * Table column to Subscription mapping for wc_operational_data table.
 	 *
 	 * For subscriptions, all columns are inherited from orders except for the following columns:
 	 *
@@ -294,7 +292,7 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 	/**
 	 * Updates a subscription in the database.
 	 *
-	 * @param \WC_Subscription $subscription Subscription object
+	 * @param Subscription $subscription Subscription object
 	 */
 	#[\Override]
 	public function update( &$subscription ) {
@@ -335,8 +333,8 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 	 * parent::persist_order_to_db() will create and save the WC_Order inherited data, this method will save the
 	 * subscription core properties.
 	 *
-	 * @param WC_Subscription $subscription The subscription to save.
-	 * @param bool            $force_all_fields Optional. Whether to force all fields to be saved. Default false.
+	 * @param Subscription $subscription The subscription to save.
+	 * @param bool         $force_all_fields Optional. Whether to force all fields to be saved. Default false.
 	 */
 	#[\Override]
 	protected function persist_order_to_db( &$subscription, bool $force_all_fields = false ) {
@@ -359,6 +357,7 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 			$meta_value = $subscription->{"get_$prop"}( 'edit' );
 
 			if ( $meta_value instanceof \DateTimeInterface ) {
+				$meta_value = $meta_value->setTimezone( new \DateTimeZone( 'UTC' ) );
 				$meta_value = $meta_value->format( 'Y-m-d H:i:s' );
 			}
 
@@ -417,7 +416,13 @@ class CustomOrdersTableStore extends OrdersTableDataStore {
 				continue;
 			}
 
-			$props_to_set[ $prop_key ] = maybe_unserialize( $meta_data[ $meta_key ] );
+			try {
+				$props_to_set[ $prop_key ] = maybe_unserialize( $meta_data[ $meta_key ] );
+			} catch ( \Exception $e ) {
+				// There were some errors, possibly during saving and our data doesn't make
+				// sense. Ignore when setting props and handle gracefully on Subscription methods
+				// calls.
+			}
 		}
 
 		$subscription->set_props( $props_to_set );

@@ -1,6 +1,7 @@
 <?php
 /**
  * @var array<string, string> $order_types
+ * @var string $selected
  */
 ?>
 <select name='shop_order_subtype' id='dropdown_shop_order_subtype'>

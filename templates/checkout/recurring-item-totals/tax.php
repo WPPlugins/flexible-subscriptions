@@ -13,7 +13,7 @@ if ( $itemized_display ) {
 	$cart_taxes = array_keys( WC()->cart->get_taxes() );
 	$taxes      = array_filter(
 		$candidate->get_tax_totals(),
-		fn ( $recurring_tax ) => in_array( $recurring_tax->tax_rate_id, $cart_taxes )
+		fn ( $recurring_tax ) => in_array( $recurring_tax->tax_rate_id, $cart_taxes, false )
 	);
 	if ( empty( $taxes ) ) {
 		return;

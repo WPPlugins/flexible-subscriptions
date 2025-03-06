@@ -12,7 +12,8 @@
  * Besides, customer may already have some preferences, which should be exposed by `chosen_shipping_methods`
  *
  * @var \WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate $candidate
- * @var array<string, mixed> $params
+ * @var \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer $this
+ * @var array{'candidate': \WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate} $params
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -21,7 +22,7 @@ if ( $candidate->is_one_time_payment() || ! $candidate->needs_shipping() ) {
 	return;
 }
 
-$initial_packages = WC()->shipping->get_packages();
+$initial_packages = WC()->shipping()->get_packages();
 if ( empty( $initial_packages ) ) {
 	$this->output_render( 'checkout/recurring-item-totals/shipping/no-shipping', $params );
 	return;
@@ -31,7 +32,7 @@ $chosen_shipping_methods = WC()->session->get( 'chosen_shipping_methods', [] );
 
 foreach ( $candidate->get_shipping_packages() as $recurring_cart_package_key => $recurring_cart_package ) {
 	$package_index = isset( $recurring_cart_package['package_index'] ) ? $recurring_cart_package['package_index'] : 0;
-	$package       = WC()->shipping->calculate_shipping_for_package( $recurring_cart_package );
+	$package       = WC()->shipping()->calculate_shipping_for_package( $recurring_cart_package );
 
 	if ( count( $package['rates'] ) === 1 ) {
 		$shipping_method = array_values( $package['rates'] )[0];

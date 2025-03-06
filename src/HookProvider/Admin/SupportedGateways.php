@@ -52,7 +52,7 @@ class SupportedGateways implements HookProvider {
 	}
 
 	private function gateways_support_subscriptions(): bool {
-		$gateways = WC()->payment_gateways->payment_gateways();
+		$gateways = WC()->payment_gateways()->payment_gateways();
 
 		foreach ( $gateways as $gateway ) {
 			if ( $gateway->supports( 'subscriptions' ) ) {

@@ -65,7 +65,7 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 						placeholder="<?php esc_attr_e( 'Search for a customer&hellip;', 'flexible-subscriptions' ); ?>"
 					>
 						<?php if ( $user = $subscription->get_user() ) { ?>
-						<option value="<?php echo esc_attr( $user->ID ); ?>">
+						<option value="<?php echo esc_attr( (string) $user->ID ); ?>">
 							<?php echo esc_html( sprintf( '%s (#%d &ndash; %s)', $user->display_name, $user->ID, $user->user_email ) ); ?>
 						</option>
 
@@ -144,6 +144,7 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 					$function_name = 'get_billing_' . $key;
 
 					if ( is_callable( [ $subscription, $function_name ] ) ) {
+						// @phpstan-ignore method.dynamicName
 						$field_value = $subscription->$function_name( 'edit' );
 					} else {
 						$field_value = $subscription->get_meta( '_billing_' . $key );
@@ -181,6 +182,7 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 							break;
 						default:
 							if ( is_callable( [ $subscription, 'get_billing_' . $key ] ) ) {
+								// @phpstan-ignore method.dynamicName
 								$field['value'] = $subscription->{"get_billing_$key"}();
 							} else {
 								$field['value'] = $subscription->get_meta( $field['id'] );
@@ -235,6 +237,7 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 						$function_name = 'get_shipping_' . $key;
 
 						if ( is_callable( [ $subscription, $function_name ] ) ) {
+							// @phpstan-ignore method.dynamicName
 							$field_value = $subscription->$function_name( 'edit' );
 						} else {
 							$field_value = $subscription->get_meta( '_shipping_' . $key );
@@ -268,6 +271,7 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 								break;
 							default:
 								if ( is_callable( [ $subscription, 'get_shipping_' . $key ] ) ) {
+									// @phpstan-ignore method.dynamicName
 									$field['value'] = $subscription->{"get_shipping_$key"}();
 								} else {
 									$field['value'] = $subscription->get_meta( $field['id'] );
@@ -316,46 +320,6 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 				}
 
 				echo '</p>';
-
-				$payment_method_table = [];
-
-				if ( is_array( $payment_method_table ) ) {
-
-					foreach ( $payment_method_table as $payment_method_id => $payment_method_meta ) {
-
-						echo '<div class="wcs_payment_method_meta_fields" id="wcs_' . esc_attr( $payment_method_id ) . '_fields" ' . ( ( $payment_method_id !== $payment_method || $subscription->is_manual() ) ? 'style="display:none;"' : '' ) . ' >';
-
-						foreach ( $payment_method_meta as $meta_table => $meta ) {
-
-							foreach ( $meta as $meta_key => $meta_data ) {
-
-								$field_id       = sprintf( '_payment_method_meta[%s][%s][%s]', $payment_method_id, $meta_table, $meta_key );
-								$field_label    = ( ! empty( $meta_data['label'] ) ) ? $meta_data['label'] : $meta_key;
-								$field_value    = ( ! empty( $meta_data['value'] ) ) ? $meta_data['value'] : null;
-								$field_disabled = ( isset( $meta_data['disabled'] ) && true === $meta_data['disabled'] ) ? ' readonly' : '';
-
-								echo '<p class="form-field form-field-wide">';
-								echo '<label for="' . esc_attr( $field_id ) . '">' . esc_html( $field_label ) . '</label>';
-
-								$payment_meta_input_action_name = sprintf( 'woocommerce_subscription_payment_meta_input_%s_%s_%s', $payment_method_id, $meta_table, $meta_key );
-
-								// Allow third parties to display their own custom meta input fields.
-								if ( has_action( $payment_meta_input_action_name ) ) {
-									do_action( $payment_meta_input_action_name, $subscription, $field_id, $field_value, $meta_data );
-								} else {
-									echo '<input type="text" class="short" name="' . esc_attr( $field_id ) . '" id="' . esc_attr( $field_id ) . '" value="' . esc_attr( $field_value ) . '" placeholder="" ' . esc_attr( $field_disabled ) . '>';
-								}
-
-								echo '</p>';
-							}
-						}
-
-						echo '</div>';
-
-					}
-				}
-
-				wp_nonce_field( 'wcs_change_payment_method_admin', '_wcsnonce' );
 
 				// -- Payment method end
 

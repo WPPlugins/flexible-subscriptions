@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 		<?php if ( $field->has_classes() ) : ?>
 			class="<?php echo \esc_attr( $field->get_classes() ); ?>"
 		<?php endif; ?>
-		<?php foreach ( $field->get_attributes() as $key => $value ) : ?>
-			<?php echo \esc_attr( $key ); ?>="<?php echo \esc_attr( $value ); ?>"
+		<?php foreach ( $field->get_attributes() as $key => $v ) : ?>
+			<?php echo \esc_attr( $key ); ?>="<?php echo \esc_attr( $v ); ?>"
 		<?php endforeach; ?>
 		type="<?php echo \esc_attr( $field->get_type() ); ?>"
 		name="<?php echo \esc_attr( $field->get_name() ); ?>"

@@ -51,7 +51,7 @@ class SubscriptionProductWrapper {
 	 */
 	public function __call( string $name, array $arguments ) {
 		if ( method_exists( $this->product, $name ) ) {
-			// @phpstan-ignore method.dynamicNames
+			// @phpstan-ignore method.dynamicName
 			return $this->product->{$name}( ...$arguments );
 		}
 
@@ -137,7 +137,7 @@ class SubscriptionProductWrapper {
 		$this->add_meta( '_fsb_subscription_interval', $interval );
 	}
 
-	/** @return numeric<0, max>|null */
+	/** @return positive-int|null */
 	public function get_total_billing_cycles() {
 		return $this->get_meta( '_fsb_total_billing_cycles' );
 	}

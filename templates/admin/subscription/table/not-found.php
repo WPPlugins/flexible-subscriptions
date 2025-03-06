@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 <strong>
 	<?php
 	// translators: placeholder is a subscription ID.
-	printf( esc_html_x( '#%s', 'hash before subscription number', 'flexible-subscriptions' ), esc_html( $subscription_id ) )
+	printf( esc_html_x( '#%s', 'hash before subscription number', 'flexible-subscriptions' ), esc_html( (string) $subscription_id ) )
 	?>
 </strong>
 <div class="wcs-unknown-order-info-wrapper">

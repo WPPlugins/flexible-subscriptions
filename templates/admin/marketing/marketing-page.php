@@ -1,6 +1,7 @@
 <?php
 /**
-@var WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Library\Marketing\Boxes\MarketingBoxes $boxes
+ * @var WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Library\Marketing\Boxes\MarketingBoxes $boxes
+ * @var WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Tracker\OptInPage $tracking_nag
  */
 
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Tracker\OptInPage;

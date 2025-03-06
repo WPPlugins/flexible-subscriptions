@@ -65,6 +65,9 @@ class CustomerActionsController implements HookProvider {
 		);
 
 		$subscription->cancel();
+
+		$subscription->add_order_note( __( 'Subscription cancelled by customer.', 'flexible-subscriptions' ), 0, true );
+
 		$subscription->save();
 
 		$this->logger->debug( 'Subscription cancelled succesfully. Redirecting to subscription\'s page.' );

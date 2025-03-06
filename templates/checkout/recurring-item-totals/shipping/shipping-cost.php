@@ -1,4 +1,8 @@
 <?php
+/**
+ * @var \WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate $candidate
+ * @var string $shipping_method
+ */
 defined( 'ABSPATH' ) || exit;
 
 if ( $candidate->display_prices_including_tax() ) {

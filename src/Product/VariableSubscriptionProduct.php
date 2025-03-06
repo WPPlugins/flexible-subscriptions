@@ -3,6 +3,8 @@ declare( strict_types=1 );
 
 namespace WPDesk\FlexibleSubscriptions\Product;
 
+use WPDesk\FlexibleSubscriptions\Formatting\Price\VariableProductEnhancedPrice;
+
 /**
  * @see SimpleSubscriptionProduct
  */
@@ -26,7 +28,26 @@ class VariableSubscriptionProduct extends \WC_Product_Variable implements Subscr
 	}
 
 	public function get_price_html( $price = '' ): string {
-		return $this->common_product->get_price_html( [ 'price' => parent::get_price_html( $price ) ] );
+		return (string) new VariableProductEnhancedPrice( new SubscriptionProductWrapper( $this->get_cheapest_variation() ), $price );
+	}
+
+	/**
+	 * Dynamically find the cheapest variation from product variations' prices. This will be used to
+	 * display _potential_ price for the variable product on store page.
+	 *
+	 * @return SubscriptionProductVariation
+	 */
+	private function get_cheapest_variation(): \WC_Product {
+		$prices = array_flip( array_values( $this->get_variation_prices() )[0] );
+		ksort( $prices );
+		$lowest_price_product = current( $prices );
+		$product              = wc_get_product( $lowest_price_product );
+
+		if ( ! $product instanceof SubscriptionProductVariation ) {
+			throw new \LogicException( 'Cheapest variation must be a subscription product variation.' );
+		}
+
+		return $product;
 	}
 
 	public function single_add_to_cart_text(): string {

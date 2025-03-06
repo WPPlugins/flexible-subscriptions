@@ -1,9 +1,11 @@
 <?php
-
-use WPDesk\FlexibleSubscriptions\Product\ProductEditTips;
 /**
  * @var \WPDesk\FlexibleSubscriptions\Product\SubscriptionProductWrapper $product
  */
+
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\SingleUnitSpec;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
+use WPDesk\FlexibleSubscriptions\Product\ProductEditTips;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -63,10 +65,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 				sprintf(
 					'<span class="js-fsb-total-cycles">%s</span>',
 					$product->can_expire() ?
-					$period_iterator->get_period(
-						$product->get_expiration()->length(),
-						$product->get_billing_frequency()->unit()
-					) : ''
+					WPInterval::from_spec( new SingleUnitSpec( $product->get_expiration()->length(), $product->get_billing_frequency()->unit() ) )->to_readable_string() : ''
 				)
 			) . '</span>',
 		]

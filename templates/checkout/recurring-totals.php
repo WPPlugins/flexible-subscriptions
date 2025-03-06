@@ -3,10 +3,10 @@
  * Recurring totals.
  *
  * @var \WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidatesList $candidates
+ * @var \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer $this
  */
 
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\DefaultDateFormat;
-use WPDesk\FlexibleSubscriptions\Formatting\Price\CartTotals;
 
 defined( 'ABSPATH' ) || exit;
 ?>
@@ -53,13 +53,13 @@ foreach ( $candidates as $candidate ) {
 	<tr class="subscription-recurring-total">
 		<td colspan="2">
 			<div class="recurring-total-header">
-				<span><?php printf( esc_html__( 'Recurring total every %s', 'flexible-subscriptions' ), esc_html( $candidate->get_billing_frequency()->forHumans() ) ); ?></span>
+				<span><?php printf( esc_html__( 'Recurring total every %s', 'flexible-subscriptions' ), esc_html( $candidate->get_billing_frequency()->to_readable_string() ) ); ?></span>
 				<span><?php echo wp_kses_post( wc_price( $candidate->get_total() ) ); ?></span>
 			</div>
 			<div class="recurring-total-schedule">
 				<small><?php printf( esc_html__( 'Starting: %s', 'flexible-subscriptions' ), esc_html( new DefaultDateFormat( $candidate->get_first_payment_date() ) ) ); ?></small>
 				<?php if ( $candidate->get_expiration() ) { ?>
-				<small><?php printf( esc_html__( 'For %s', 'flexible-subscriptions' ), esc_html( $candidate->get_expiration()->forHumans() ) ); ?></small>
+				<small><?php printf( esc_html__( 'For %s', 'flexible-subscriptions' ), esc_html( $candidate->get_expiration()->to_readable_string() ) ); ?></small>
 				<?php } ?>
 			</div>
 			<?php $this->output_render( 'checkout/recurring-item-details', [ 'candidate' => $candidate ] ); ?>

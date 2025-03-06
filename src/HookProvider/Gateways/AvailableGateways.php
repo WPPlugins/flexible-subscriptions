@@ -4,21 +4,15 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Gateways;
 
-use WC_Payment_Gateway;
 use WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidatesList;
-use WPDesk\FlexibleSubscriptions\Settings\Settings;
-use WPDesk\FlexibleSubscriptions\Utils\AdminSettingsArray;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 
 class AvailableGateways implements HookProvider {
 
 	private SubscriptionCandidatesList $candidates;
 
-	private Settings $settings;
-
-	public function __construct( SubscriptionCandidatesList $candidates, Settings $settings ) {
+	public function __construct( SubscriptionCandidatesList $candidates ) {
 		$this->candidates = $candidates;
-		$this->settings   = $settings;
 	}
 
 	public function hooks(): void {

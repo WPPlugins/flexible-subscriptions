@@ -19,7 +19,7 @@ class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_
 	 */
 	private const SUBSCRIPTION_INTERNAL_META_KEYS = [
 		'_trial_end_date_utc',
-		'_next_payment_date_utc',
+		'_next_payment_date_utc', // deprecated
 		'_end_date_utc',
 		'_start_date_utc',
 		'_cancelled_date_utc',
@@ -44,7 +44,7 @@ class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_
 
 		'_trial_end_date_utc'                    => 'trial_end_date',
 		'_trial_interval'                        => 'trial_interval',
-		'_next_payment_date_utc'                 => 'next_payment_date',
+		'_next_payment_date_utc'                 => 'next_payment_date', // deprecated
 		'_cancelled_date_utc'                    => 'cancelled_date',
 		'_end_date_utc'                          => 'end_date',
 		'_start_date_utc'                        => 'start_date',
@@ -92,9 +92,11 @@ class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_
 	#[\Override]
 	final protected function update_post_meta( &$subscription ): void {
 		foreach ( $this->get_props_to_update( $subscription, self::META_TO_PROPS_MAP ) as $meta_key => $prop ) {
+			// @phpstan-ignore method.dynamicName
 			$meta_value = $subscription->{"get_$prop"}( 'edit' );
 
 			if ( $meta_value instanceof \DateTimeInterface ) {
+				$meta_value = $meta_value->setTimezone( new \DateTimeZone( 'UTC' ) );
 				$meta_value = $meta_value->format( 'Y-m-d H:i:s' );
 			}
 
@@ -150,7 +152,15 @@ class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_
 
 		foreach ( self::META_TO_PROPS_MAP as $meta_key => $prop_key ) {
 			if ( in_array( $meta_key, self::SUBSCRIPTION_INTERNAL_META_KEYS, true ) ) {
-				$meta_value = get_post_meta( $subscription->get_id(), $meta_key, true );
+				try {
+					$meta_value = get_post_meta( $subscription->get_id(), $meta_key, true );
+				} catch ( \Exception $e ) {
+					// There were some errors, possibly during saving and our data doesn't make
+					// sense. Ignore when setting props and handle gracefully on Subscription
+					// methods calls.
+					continue;
+				}
+
 				if ( empty( $meta_value ) ) {
 					continue;
 				}

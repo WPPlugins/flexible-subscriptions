@@ -15,15 +15,22 @@ class Schedule {
 	}
 
 	public function schedule_payment_request( Subscription $subscription ): void {
-		if ( $this->is_scheduled( $subscription ) ) {
-			$this->logger->debug( sprintf( 'Subscription #%d is already scheduled for payment request', $subscription->get_id() ) );
-			return;
+		if ( $this->is_scheduled_payment_request( $subscription ) ) {
+			$this->logger->debug( sprintf( 'Subscription #%d is already scheduled for payment request, unscheduling...', $subscription->get_id() ) );
+			as_unschedule_action(
+				'fsub/subscription/payment_request/process',
+				[
+					'subscription' => $subscription->get_id(),
+				],
+				'fsb-payment-request'
+			);
 		}
 
 		$period = $subscription->get_current_period();
 
 		if ( ! $period->getEndDate() instanceof \DateTimeInterface ) {
-			throw new \RuntimeException( sprintf( 'Subscription period is missing end date for subscription #%d', $subscription->get_id() ) );
+			$this->logger->warning( sprintf( 'Subscription period is missing end date for subscription #%d. Cannot schedule payment request.', $subscription->get_id() ) );
+			return;
 		}
 
 		$this->logger->debug(
@@ -37,13 +44,13 @@ class Schedule {
 		);
 
 		$scheduled = as_schedule_single_action(
-			$period->getEndDate()->getTimestamp() + $period->getEndDate()->getOffset(),
+			$period->getEndDate()->getTimestamp() + wp_timezone()->getOffset( $period->getEndDate() ),
 			'fsub/subscription/payment_request/process',
 			[ 'subscription' => $subscription->get_id() ],
 			'fsb-payment-request'
 		);
 
-		if ( $scheduled !== false ) {
+		if ( $scheduled !== 0 ) {
 			$this->logger->debug(
 				'Succesfully scheduled payment request for subscription #{id}',
 				[
@@ -62,7 +69,7 @@ class Schedule {
 		}
 	}
 
-	public function is_scheduled( Subscription $subscription ): bool {
+	public function is_scheduled_payment_request( Subscription $subscription ): bool {
 		return as_has_scheduled_action(
 			'fsub/subscription/payment_request/process',
 			[
@@ -77,10 +84,50 @@ class Schedule {
 	 * period.
 	 */
 	public function cancel( Subscription $subscription ): void {
+		if ( ! $subscription->is_pending_cancel() || ! $subscription->get_end_date() instanceof \DateTimeInterface ) {
+			return; // Nothing to schedule if no end date.
+		}
+
+		if ( $this->is_scheduled_cancel( $subscription ) ) {
+			$this->logger->debug( sprintf( 'Subscription #%d is already scheduled for cancellation, unscheduling...', $subscription->get_id() ) );
+			as_unschedule_action(
+				'fsub/subscription/cancel',
+				[
+					'subscription' => $subscription->get_id(),
+				],
+				'fsb-subscription-cancel'
+			);
+		}
+
 		as_schedule_single_action(
-			$subscription->get_end_date()->getTimestamp(),
+			$subscription->get_end_date()->getTimestamp() + wp_timezone()->getOffset( $subscription->get_end_date() ),
 			'fsub/subscription/cancel',
 			[ 'subscription' => $subscription->get_id() ],
+			'fsb-subscription-cancel'
+		);
+	}
+
+	public function remove_cancellation( Subscription $subscription ): bool {
+		if ( ! $this->is_scheduled_cancel( $subscription ) ) {
+			return false;
+		}
+
+		$this->logger->debug( 'Removing cancel schedule for subscription #{sid}...', [ 'sid' => $subscription->get_id() ] );
+		return (bool) as_unschedule_action(
+			'fsub/subscription/cancel',
+			[
+				'subscription' => $subscription->get_id(),
+			],
+			'fsb-subscription-cancel'
+		);
+	}
+
+	public function is_scheduled_cancel( Subscription $subscription ): bool {
+		return as_has_scheduled_action(
+			'fsub/subscription/cancel',
+			[
+				'subscription' => $subscription->get_id(),
+			],
 			'fsb-subscription-cancel'
 		);
 	}

@@ -4,7 +4,7 @@
  *
  * Shows the details of a particular subscription on the account page
  *
- * @var Renderer $this
+ * @var \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer $this
  * @var \WPDesk\FlexibleSubscriptions\Subscription\Subscription $subscription
  * @var \WC_Order[] $payment_requests
  */
@@ -35,6 +35,7 @@ wc_print_notices();
 		];
 		foreach ( $dates_to_display as $date_type => $date_title ) {
 			if ( method_exists( $subscription, 'get_' . $date_type ) ) {
+				// @phpstan-ignore method.dynamicName
 				$date = $subscription->{"get_$date_type"}();
 			} else {
 				continue;
@@ -51,13 +52,13 @@ wc_print_notices();
 			<tr>
 				<td><?php esc_html_e( 'Payment', 'flexible-subscriptions' ); ?></td>
 				<td>
-					<span data-is_manual="<?php echo esc_attr( wc_bool_to_string( $subscription->is_manual() ) ); ?>" class="subscription-payment-method"><?php echo esc_html( $subscription->get_payment_method_to_display( 'customer' ) ); ?></span>
+					<span data-is_manual="<?php echo esc_attr( wc_bool_to_string( $subscription->is_manual() ) ); ?>" class="subscription-payment-method"><?php echo esc_html( $subscription->get_payment_method_to_display() ); ?></span>
 				</td>
 			</tr>
 		<?php endif; ?>
 		<?php $actions = []; ?>
 		<?php
-		if ( ! $subscription->is_cancelled() ) {
+		if ( ! $subscription->is_finalized() ) {
 			$actions['cancel'] = [
 				'url'  => wp_nonce_url(
 					add_query_arg(
@@ -143,7 +144,7 @@ unset( $totals['payment_method'] );
 						 *
 						 * @param int $item_id The subscription line item ID.
 						 * @param WC_Order_Item|array $item The subscription line item.
-						 * @param WC_Subscription $subscription The subscription.
+						 * @param \WPDesk\FlexibleSubscriptions\Subscription\Subscription $subscription The subscription.
 						 * @param bool $plain_text Wether the item meta is being generated in a plain text context.
 						 */
 						do_action( 'woocommerce_order_item_meta_start', $item_id, $item, $subscription, false );
@@ -155,7 +156,7 @@ unset( $totals['payment_method'] );
 						 *
 						 * @param int $item_id The subscription line item ID.
 						 * @param WC_Order_Item|array $item The subscription line item.
-						 * @param WC_Subscription $subscription The subscription.
+						 * @param \WPDesk\FlexibleSubscriptions\Subscription\Subscription $subscription The subscription.
 						 * @param bool $plain_text Wether the item meta is being generated in a plain text context.
 						 */
 						do_action( 'woocommerce_order_item_meta_end', $item_id, $item, $subscription, false );

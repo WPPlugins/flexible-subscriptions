@@ -36,7 +36,7 @@ class SubscriptionScheduledCancel implements HookProvider {
 		$subscription = $this->finder->find( $subscription_id );
 
 		if ( ! $subscription instanceof Subscription ) {
-			$this->logger->warn( 'Subscription "{sid}" marked for cancellation not found.', [ 'sid' => $subscription_id ] );
+			$this->logger->warning( 'Subscription "{sid}" marked for cancellation not found.', [ 'sid' => $subscription_id ] );
 			return;
 		}
 

@@ -13,13 +13,17 @@ class Unpaid extends Status {
 			// throw new StatusTransitionFailure( 'Failed to activate subscription because customer is missing. Assign a customer to activate a subscription.' );
 		}
 
+		if ( $this->is_currently_trialing() ) { // phpcs:ignore
+			// We are during trial period, so no need to adjust anything.
+		} else {
+			$this->subscription->set_current_period_start(
+				new \DateTimeImmutable( gmdate( 'Y-m-d H:i:s' ), new \DateTimeZone( 'UTC' ) )
+			);
+
+			$this->subscription->recalculate_periods();
+		}
+
 		$this->subscription->set_status( 'active' );
-		$this->subscription->set_current_period_start(
-			new \DateTimeImmutable( gmdate( 'Y-m-d H:i:s' ), new \DateTimeZone( 'UTC' ) )
-		);
-
-		$this->subscription->recalculate_periods();
-
 		$this->subscription->save();
 	}
 
@@ -68,5 +72,9 @@ class Unpaid extends Status {
 		}
 
 		return false;
+	}
+
+	private function is_currently_trialing(): bool {
+		return $this->subscription->has_trial() && $this->subscription->get_trial_end_date() > $this->subscription->get_current_period_start();
 	}
 }

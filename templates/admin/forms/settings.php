@@ -1,6 +1,7 @@
 <?php
 /**
  * @var WPDesk\FlexibleSubscriptions\Admin\SettingsForm $form
+ * @var \WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer $this
  */
 
 use WPDesk\FlexibleSubscriptions\Utils\KsesAllowList;

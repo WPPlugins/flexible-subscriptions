@@ -62,7 +62,7 @@ class Subscription extends \WC_Order {
 
 		// Extra data that requires manual getting/setting because we don't define getters/setters for it.
 		'trial_end_date_utc'        => null,
-		'next_payment_date_utc'     => null,
+		'next_payment_date_utc'     => null, // deprecated
 		'cancelled_date_utc'        => null,
 		'end_date_utc'              => null,
 		'payment_retry'             => null,
@@ -195,7 +195,7 @@ class Subscription extends \WC_Order {
 		}
 	}
 
-	/** @internal */
+	#[\Deprecated( 'Use get_trial_end_date() instead. Relying on interval is obsolete, when start date cannot be changed.' )]
 	public function get_trial_interval(): ?WPInterval {
 		$interval = $this->get_prop( 'trial_interval' );
 
@@ -263,6 +263,10 @@ class Subscription extends \WC_Order {
 		);
 	}
 
+	public function is_during_first_cycle(): bool {
+		return is_null( $this->get_current_period_start() ) || is_null( $this->get_start_date() ) || $this->get_current_period_start()->format( 'Y-m-d\TH:i' ) === $this->get_start_date()->format( 'Y-m-d\TH:i' );
+	}
+
 	#[\Override]
 	public function get_type(): string {
 		return 'fsb_subscription';
@@ -320,12 +324,18 @@ class Subscription extends \WC_Order {
 
 	/**
 	 * Micro override for the function which supports \DateTimeImmutable
-	 * dates as we prefer immutable object across our plugin.
+	 * dates as we prefer immutable object in UTC timezone across our plugin.
 	 *
 	 * @param \DateTimeInterface|string|int $value
 	 */
 	#[\Override]
 	final protected function set_date_prop( $prop, $value ): void {
+		if ( ! in_array( $prop, [ 'start_date_utc', 'current_period_start_utc', 'current_period_end_utc', 'end_date_utc', 'trial_end_date_utc', 'cancelled_date_utc' ], true ) ) {
+			// We don't want to mess with other date props.
+			parent::set_date_prop( $prop, $value );
+			return;
+		}
+
 		if ( $value instanceof \DateTimeInterface ) {
 			// Make sure, WC_DateTime is respected, as used internally by WC
 			if ( $value instanceof \WC_DateTime ) {
@@ -337,8 +347,17 @@ class Subscription extends \WC_Order {
 				$value = \DateTimeImmutable::createFromMutable( $value );
 			}
 			$this->set_prop( $prop, $value );
+		} elseif ( is_string( $value ) ) {
+			if ( empty( $value ) || '0000-00-00 00:00:00' === $value ) {
+				$this->set_prop( $prop, null );
+				return;
+			}
+
+			$datetime = new \DateTimeImmutable( $value, new \DateTimeZone( 'UTC' ) );
+
+			$this->set_prop( $prop, $datetime );
 		} else {
-			parent::set_date_prop( $prop, $value );
+			$this->set_prop( $prop, null );
 		}
 	}
 
@@ -461,11 +480,6 @@ class Subscription extends \WC_Order {
 	 */
 	#[\Override]
 	public function set_status( $new_status, $note = '', $manual_update = false ) {
-		// Treat draft as pending.
-		if ( ! $this->object_read && in_array( $new_status, [ 'draft', 'auto-draft' ], true ) ) {
-			$new_status = 'pending';
-		}
-
 		$result = parent::set_status( $new_status, $note, $manual_update );
 
 		if ( str_starts_with( $new_status, 'wc-' ) ) {
@@ -483,10 +497,22 @@ class Subscription extends \WC_Order {
 	 */
 	public function recalculate_periods(): void {
 		$start = $this->get_current_period_start() ?? $this->get_start_date();
+
+		if ( ! $start instanceof \DateTimeInterface ) {
+			/* We cannot recalculate periods without a start date. Notify in {@see SubscriptionErrorsNotice} */
+			return;
+		}
+
 		$this->set_current_period_start( $start );
 
-		if ( $this->get_current_period_start() === $start && $this->has_trial() ) {
-			$this->set_current_period_end( $start->add( $this->get_trial_interval() ) );
+		if ( $this->get_start_date() === $start && $this->has_trial() ) {
+			// Trial can be modified only before any payments are made.
+			if ( $this->get_trial_end_date() instanceof \DateTimeInterface ) {
+				$this->set_current_period_end( $this->get_trial_end_date() );
+			} elseif ( $this->get_trial_interval() instanceof WPInterval ) {
+				// Backward compatibility with trial interval.
+				$this->set_current_period_end( $start->add( $this->get_trial_interval() ) );
+			}
 		} else {
 			$this->set_current_period_end(
 				$start->add( $this->get_billing_frequency() )
@@ -496,14 +522,19 @@ class Subscription extends \WC_Order {
 		if ( $this->get_expiration() instanceof WPInterval ) {
 			$end_date = $start->add( $this->get_expiration() );
 			if ( $this->has_trial() ) {
-				$end_date = $end_date->add( $this->get_trial_interval() );
+				if ( $this->get_trial_end_date() instanceof \DateTimeInterface ) {
+					$end_date = $end_date->add( $this->get_trial_end_date()->diff( $start, true ) );
+				} elseif ( $this->get_trial_interval() instanceof WPInterval ) {
+					// Backward compatibility with trial interval.
+					$end_date = $end_date->add( $this->get_trial_interval() );
+				}
 			}
 			$this->set_end_date( $end_date );
 		}
 	}
 
 	public function has_trial(): bool {
-		return $this->get_trial_interval() !== null;
+		return $this->get_trial_interval() !== null || $this->get_prop( 'trial_end_date_utc' );
 	}
 
 	/** @internal */
@@ -540,7 +571,17 @@ class Subscription extends \WC_Order {
 	}
 
 	public function get_trial_end_date(): ?\DateTimeInterface {
-		if ( $this->has_trial() && $this->get_start_date() instanceof \DateTimeInterface ) {
+		if ( $this->has_trial() === false ) {
+			return null;
+		}
+
+		$end_date = $this->get_prop( 'trial_end_date_utc' );
+
+		if ( $end_date instanceof \DateTimeInterface ) {
+			return $end_date;
+		}
+
+		if ( $this->get_start_date() instanceof \DateTimeInterface ) {
 			return $this->get_start_date()->add( $this->get_trial_interval() );
 		}
 
@@ -556,14 +597,14 @@ class Subscription extends \WC_Order {
 		$this->set_date_prop( 'trial_end_date_utc', $trail_end );
 	}
 
-	/** @internal */
+	#[\Deprecated( 'Use set_current_period_end() instead.' )]
 	public function set_next_payment_date( $next_payment_date ): void {
-		$this->set_date_prop( 'next_payment_date_utc', $next_payment_date );
+		$this->set_current_period_end( $next_payment_date );
 	}
 
-	/** @internal */
+	#[\Deprecated( 'Use get_current_period_end() instead.' )]
 	public function get_next_payment_date(): ?\DateTimeInterface {
-		return $this->get_prop( 'next_payment_date_utc' );
+		return $this->get_current_period_end();
 	}
 
 	/** @internal */

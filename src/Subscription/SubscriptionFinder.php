@@ -15,6 +15,20 @@ class SubscriptionFinder implements SubscriptionFinderInterface {
 		return null;
 	}
 
+	public function find_all_by( array $criteria ): iterable {
+		$subscriptions = wc_get_orders(
+			array_merge(
+				[
+					'type'   => 'fsb_subscription',
+					'status' => 'any',
+					'limit'  => -1,
+				],
+				$criteria
+			)
+		);
+		return $subscriptions;
+	}
+
 	public function subscription_exists(): bool {
 		$results = wc_get_orders(
 			[

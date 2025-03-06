@@ -17,7 +17,7 @@ class ExternalPlugin {
 	}
 
 	public function is_active(): bool {
-		return \in_array( $this->plugin, (array) get_option( 'active_plugins', [] ), true ) || $this->is_plugin_active_for_network( $this->plugin );
+		return \in_array( $this->plugin, (array) get_option( 'active_plugins', [] ), true ) || $this->is_plugin_active_for_network();
 	}
 
 	private function is_plugin_active_for_network(): bool {

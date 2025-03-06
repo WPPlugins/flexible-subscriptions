@@ -4,6 +4,8 @@
  * @var \WPDesk\FlexibleSubscriptions\Product\SubscriptionProductWrapper   $product
  */
 
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\SingleUnitSpec;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 use WPDesk\FlexibleSubscriptions\Product\ProductEditTips;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,7 +24,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 	<?php
 			woocommerce_wp_text_input(
 				[
-					'id'                => sprintf( 'fsb_variable_subscription_period_interval[%d]', esc_attr( $loop ) ),
+					'id'                => sprintf( 'fsb_variable_subscription_period_interval[%d]', esc_attr( (string) $loop ) ),
 					'class'             => 'form-row',
 					'label'             => __( 'Interval', 'flexible-subscriptions' ),
 					'value'             => $product->get_billing_frequency()->length(),
@@ -36,7 +38,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 
 			woocommerce_wp_select(
 				[
-					'id'            => sprintf( 'fsb_variable_subscription_period[%d]', esc_attr( $loop ) ),
+					'id'            => sprintf( 'fsb_variable_subscription_period[%d]', esc_attr( (string) $loop ) ),
 					'class'         => '',
 					'label'         => __( 'Period', 'flexible-subscriptions' ),
 					'value'         => $product->get_billing_frequency()->unit(),
@@ -55,7 +57,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 	<?php
 	woocommerce_wp_text_input(
 		[
-			'id'                => sprintf( 'fsb_variable_total_billing_cycles[%d]', esc_attr( $loop ) ),
+			'id'                => sprintf( 'fsb_variable_total_billing_cycles[%d]', esc_attr( (string) $loop ) ),
 			'class'             => '',
 			'label'             => __( 'Total billing cycles', 'flexible-subscriptions' ),
 			'value'             => $product->can_expire() ? $product->get_total_billing_cycles() : null,
@@ -71,10 +73,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 				sprintf(
 					'<span class="js-fsb-total-cycles">%s</span>',
 					$product->can_expire() ?
-					$period_iterator->get_period(
-						$product->get_expiration()->length(),
-						$product->get_billing_frequency()->unit()
-					) : ''
+					WPInterval::from_spec( new SingleUnitSpec( $product->get_expiration()->length(), $product->get_billing_frequency()->unit() ) )->to_readable_string() : ''
 				)
 			),
 		]
@@ -93,7 +92,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 		<?php
 			woocommerce_wp_text_input(
 				[
-					'id'                    => sprintf( 'fsb_variable_subscription_trial_length[%d]', esc_attr( $loop ) ),
+					'id'                    => sprintf( 'fsb_variable_subscription_trial_length[%d]', esc_attr( (string) $loop ) ),
 					'class'                 => '',
 					'label'                 => __( 'trail length', 'flexible-subscriptions' ),
 					'value'                 => $product->has_trial() ? $product->get_trial_duration()->length() : null,
@@ -108,7 +107,7 @@ $period_iterator = new \WPDesk\FlexibleSubscriptions\PeriodIterator();
 
 			woocommerce_wp_select(
 				[
-					'id'            => sprintf( 'fsb_variable_subscription_trial_period[%d]', esc_attr( $loop ) ),
+					'id'            => sprintf( 'fsb_variable_subscription_trial_period[%d]', esc_attr( (string) $loop ) ),
 					'class'         => 'select',
 					'label'         => __( 'trial period', 'flexible-subscriptions' ),
 					'value'         => $product->has_trial() ? $product->get_trial_duration()->unit() : null,

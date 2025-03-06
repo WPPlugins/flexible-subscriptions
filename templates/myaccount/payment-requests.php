@@ -1,7 +1,7 @@
 <?php
 /**
  * @var \WC_Order[] $payment_requests
- * @var Subscription $subscription
+ * @var \WPDesk\FlexibleSubscriptions\Subscription\Subscription $subscription
  */
 
 use WPDesk\FlexibleSubscriptions\Formatting\Price\PaymentRequestTotal;
@@ -45,7 +45,7 @@ defined( 'ABSPATH' ) || exit;
 					</a>
 				</td>
 				<td class="order-date woocommerce-orders-table__cell woocommerce-orders-table__cell-order-date" data-title="<?php esc_attr_e( 'Date', 'flexible-subscriptions' ); ?>">
-				<time datetime="<?php echo esc_attr( $order_date->date( 'Y-m-d' ) ); ?>" title="<?php echo esc_attr( $order_date->getTimestamp() ); ?>">
+				<time datetime="<?php echo esc_attr( $order_date->date( 'Y-m-d' ) ); ?>" title="<?php echo esc_attr( (string) $order_date->getTimestamp() ); ?>">
 					<?php echo wp_kses_post( $order_date->date_i18n( wc_date_format() ) ); ?>
 				</time>
 				</td>
@@ -87,7 +87,7 @@ defined( 'ABSPATH' ) || exit;
 						];
 					}
 
-					if ( in_array( $order->get_status(), apply_filters( 'woocommerce_valid_order_statuses_for_cancel', [ 'pending', 'failed' ], $order ) ) ) {
+					if ( in_array( $order->get_status(), apply_filters( 'woocommerce_valid_order_statuses_for_cancel', [ 'pending', 'failed' ], $order ), true ) ) {
 						$redirect = wc_get_page_permalink( 'myaccount' );
 
 						$redirect = $subscription->get_view_order_url();
