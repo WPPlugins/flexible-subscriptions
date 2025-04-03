@@ -30,7 +30,7 @@ class PaymentRequired implements HookProvider {
 	 * @return bool
 	 */
 	public function __invoke( $needs_payment, $cart ) {
-		if ( $needs_payment === true || $cart->get_total() > 0 ) {
+		if ( $needs_payment === true || ( (int) $cart->get_total( 'edit' ) ) > 0 ) {
 			return $needs_payment;
 		}
 
@@ -40,9 +40,26 @@ class PaymentRequired implements HookProvider {
 
 		$total = array_reduce(
 			iterator_to_array( $this->candidates ),
-			fn ( $tot, SubscriptionCandidate $item ) => $tot + $item->get_subtotal(),
+			function ( $tot, SubscriptionCandidate $item ) {
+				if ( $item->has_trial() ) {
+					return $tot;
+				}
+				return $tot + $item->get_subtotal();
+			},
 			0
 		);
+
+		if ( $total === 0 ) {
+			$force_payment = (bool) apply_filters( 'fsub/cart/require_payment_on_trial', false );
+			if ( $force_payment ) {
+				// We are still in early stage of development, so excuse this ugly hack.
+				// It is logically correct, when admin force requires payment on zero total, we
+				// ensure it is handled with automatic payments. The whole purpose is to intercept
+				// customer payment details for future processing.
+				add_filter( 'fsub/payment/manual_renewal/enabled', '__return_false' );
+			}
+			return $force_payment;
+		}
 
 		return $total > 0;
 	}

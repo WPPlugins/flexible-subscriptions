@@ -6,7 +6,6 @@
  *
  * Do not go gentle into that good night.
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

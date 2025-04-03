@@ -4,9 +4,9 @@ Tags: woocommerce subscriptions, subscription, recurring, reorder, subscriptions
 Author URL: https://wpdesk.net/
 Donate link: https://wpdesk.net/
 Requires at least: 6.3
-Tested up to: 6.7
+Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -178,8 +178,11 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 
 == Changelog ==
 
-= 1.5.0 – 2023-03-01 =
+= 1.5.1 – 2023-04-03 =
+* Fixed issue with recent WooCommerce Stripe gateway.
+* Added ability to require adding a valid payment method even for subscriptions with free trial period. Enable this with filter `apply_filters( 'fsub/cart/require_payment_on_trial', '__return_true' )`.
 
+= 1.5.0 – 2023-03-01 =
 * Added ability to manually create and edit subscription dates after creation
 * Improved display of subscription dates in the site's timezone for better consistency
 * Improved variable subscription product pricing display, showing the lowest variation price
