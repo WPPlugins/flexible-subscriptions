@@ -62,7 +62,6 @@ class Subscription extends \WC_Order {
 
 		// Extra data that requires manual getting/setting because we don't define getters/setters for it.
 		'trial_end_date_utc'        => null,
-		'next_payment_date_utc'     => null, // deprecated
 		'cancelled_date_utc'        => null,
 		'end_date_utc'              => null,
 		'payment_retry'             => null,

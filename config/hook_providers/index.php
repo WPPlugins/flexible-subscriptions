@@ -14,9 +14,12 @@ return [
 		'handler'  => WooCommerceSubscriptionsDetector::class,
 		'priority' => -9,
 	],
+	[
+		'handler' => Gateways\GatewayCompatibilityLoader::class,
+		'priority' => -10,
+	],
 	'plugins_loaded' => [
 		Init::class,
-		Gateways\GatewayCompatibilityLoader::class,
 		PluginLinks::class,
 		function () {
 			(new AjaxHandler())->hooks();

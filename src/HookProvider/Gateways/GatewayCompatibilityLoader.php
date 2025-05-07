@@ -26,7 +26,7 @@ final class GatewayCompatibilityLoader implements HookProvider {
 
 	public function hooks(): void {
 		add_action( 'init', [ $this, 'disable_loader_on_wcs_activation' ], -100 );
-		add_filter( 'woocommerce_payment_gateways', $this, -100 );
+		add_action( 'plugins_loaded', $this, -9 );
 	}
 
 	/**
@@ -34,12 +34,10 @@ final class GatewayCompatibilityLoader implements HookProvider {
 	 *
 	 * @return \WC_Payment_Gateway[]
 	 */
-	public function __invoke( $gateways ) {
+	public function __invoke() {
 		if ( $this->can_load && ! class_exists( 'WC_Subscriptions' ) ) {
 			$this->loader->load( 'woocommerce-subscriptions' );
 		}
-
-		return $gateways;
 	}
 
 	public function disable_loader_on_wcs_activation(): void {

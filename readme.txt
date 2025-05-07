@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,10 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.5.2 – 2023-05-07 =
+* Fixed issue with next payment showing wrong date, despite being billed correctly.
+* Fixed integration with WooCommerce Stripe Gateway.
 
 = 1.5.1 – 2023-04-03 =
 * Fixed issue with recent WooCommerce Stripe gateway.

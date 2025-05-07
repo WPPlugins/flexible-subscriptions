@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.5.1\n"
+"Project-Id-Version: Flexible Subscriptions 1.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-04-03T12:13:01+00:00\n"
+"POT-Creation-Date: 2025-05-07T11:24:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: flexible-subscriptions\n"
@@ -51,7 +51,7 @@ msgid "Subscription Cancelled: maximum number of failed payments reached."
 msgstr ""
 
 #: compat/woocommerce-subscriptions/class-wc-subscription.php:84
-#: src/Subscription/Subscription.php:118
+#: src/Subscription/Subscription.php:117
 msgid "Payment status marked complete."
 msgstr ""
 
@@ -675,12 +675,12 @@ msgid "Manual renewal order awaiting customer payment."
 msgstr ""
 
 #. translators: 1: old order status 2: new order status
-#: src/Subscription/Subscription.php:462
+#: src/Subscription/Subscription.php:461
 msgid "Order status changed from %1$s to %2$s."
 msgstr ""
 
 #. translators: %s: new order status
-#: src/Subscription/Subscription.php:466
+#: src/Subscription/Subscription.php:465
 msgid "Order status set to %s."
 msgstr ""
 

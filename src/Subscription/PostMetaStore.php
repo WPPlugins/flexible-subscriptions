@@ -19,7 +19,6 @@ class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_
 	 */
 	private const SUBSCRIPTION_INTERNAL_META_KEYS = [
 		'_trial_end_date_utc',
-		'_next_payment_date_utc', // deprecated
 		'_end_date_utc',
 		'_start_date_utc',
 		'_cancelled_date_utc',
@@ -44,7 +43,6 @@ class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_
 
 		'_trial_end_date_utc'                    => 'trial_end_date',
 		'_trial_interval'                        => 'trial_interval',
-		'_next_payment_date_utc'                 => 'next_payment_date', // deprecated
 		'_cancelled_date_utc'                    => 'cancelled_date',
 		'_end_date_utc'                          => 'end_date',
 		'_start_date_utc'                        => 'start_date',

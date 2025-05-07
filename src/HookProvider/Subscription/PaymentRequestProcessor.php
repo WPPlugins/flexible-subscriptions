@@ -179,6 +179,10 @@ class PaymentRequestProcessor implements HookProvider {
 				'payment_request' => $payment_request,
 			]
 		);
+
+		// Fetch fresh subscription, we might have changed it in the meantime.
+		$subscription = $this->finder->find( $subscription_id );
+
 		$subscription->record_payment_request( $payment_request );
 		$payment_request->add_meta_data( '_fsb_order_type', 'renewal', true );
 		$this->logger->debug(
