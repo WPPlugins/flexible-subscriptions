@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.5.2\n"
+"Project-Id-Version: Flexible Subscriptions 1.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-07T11:24:46+00:00\n"
+"POT-Creation-Date: 2025-05-19T11:09:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: flexible-subscriptions\n"
@@ -42,17 +42,25 @@ msgstr ""
 msgid "https://www.wpdesk.net/"
 msgstr ""
 
-#: compat/woocommerce-subscriptions/class-wc-subscription.php:61
+#: compat/woocommerce-subscriptions/class-wc-subscription.php:86
+msgid "Subscription renewal payment failed."
+msgstr ""
+
+#: compat/woocommerce-subscriptions/class-wc-subscription.php:89
 msgid "Payment failed."
 msgstr ""
 
-#: compat/woocommerce-subscriptions/class-wc-subscription.php:66
+#: compat/woocommerce-subscriptions/class-wc-subscription.php:95
 msgid "Subscription Cancelled: maximum number of failed payments reached."
 msgstr ""
 
-#: compat/woocommerce-subscriptions/class-wc-subscription.php:84
-#: src/Subscription/Subscription.php:117
-msgid "Payment status marked complete."
+#: compat/woocommerce-subscriptions/class-wc-subscriptions-change-payment-gateway.php:51
+msgid "Invalid payment method meta data."
+msgstr ""
+
+#. translators: %1$s old payment method title, %2$s new payment method title
+#: compat/woocommerce-subscriptions/class-wc-subscriptions-change-payment-gateway.php:57
+msgid "Subscription payment method changed from %1$s to %2$s by customer."
 msgstr ""
 
 #: src/Admin/Settings/AccountTab.php:19
@@ -672,6 +680,10 @@ msgstr ""
 
 #: src/Subscription/Renewal/ManualRenewal.php:13
 msgid "Manual renewal order awaiting customer payment."
+msgstr ""
+
+#: src/Subscription/Subscription.php:117
+msgid "Payment status marked complete."
 msgstr ""
 
 #. translators: 1: old order status 2: new order status

@@ -5,6 +5,8 @@
  * functions.
  *
  * Do not go gentle into that good night.
+ *
+ * @var WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface $__fsb_compatibility_container
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,6 +18,7 @@ require __DIR__ . '/class-wc-subscriptions-cart.php';
 require __DIR__ . '/class-wc-subscriptions-change-payment-gateway.php';
 require __DIR__ . '/class-wc-subscriptions-product.php';
 require __DIR__ . '/class-wc-subscriptions-switcher.php';
+require __DIR__ . '/class-wc-subscriptions-synchroniser.php';
 require __DIR__ . '/class-wc-subscriptions.php';
 require __DIR__ . '/class-wcs-retry-manager.php';
 require __DIR__ . '/class-wcs-retry-store.php';
@@ -23,6 +26,12 @@ require __DIR__ . '/wcs-functions.php';
 require __DIR__ . '/wcs-order-functions.php';
 require __DIR__ . '/wcs-renewal-functions.php';
 require __DIR__ . '/wcs-user-functions.php';
+
+$fsb_subscription_candidates = $__fsb_compatibility_container->get( \WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidatesList::class );
+
+if ( ! class_exists( 'WC_Subscriptions_Cart' ) ) {
+	WC_Subscriptions_Cart::initialize( $fsb_subscription_candidates );
+}
 
 /**
  * Methods strictly required to remain compatibility:
@@ -34,6 +43,7 @@ require __DIR__ . '/wcs-user-functions.php';
  * - wcs_order_contains_subscription
  * - wcs_user_has_subscription
  * - wcs_get_objects_property (payu)
+ * - wcs_is_manual_renewal_enabled (paypal)
  * - WC_Subscription::get_billing_interval
  * - WC_Subscription::get_billing_period
  * - WC_Subscription::get_last_order
@@ -58,7 +68,6 @@ require __DIR__ . '/wcs-user-functions.php';
  * - WC_Subscriptions_Admin::$option_prefix (mollie, paypal)
  * - WC_Subscriptions_Manager::activate_subscriptions_for_order (mollie)
  * - WC_Subscriptions_Switcher::cart_contains_switches (stripe)
- * - WC_Subscriptions_Synchroniser::calculate_first_payment_date (paypal)
  * - WC_Subscriptions_Synchroniser::calculate_first_payment_date (paypal)
  * - WC_Subscriptions_Synchroniser::is_payment_upfront (paypal)
  * - WC_Subscriptions_Synchroniser::is_product_synced (paypal)

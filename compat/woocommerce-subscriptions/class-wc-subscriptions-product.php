@@ -2,7 +2,6 @@
 
 use WPDesk\FlexibleSubscriptions\Product\SubscriptionProduct;
 use WPDesk\FlexibleSubscriptions\Product\SubscriptionProductWrapper;
-use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 
 if ( class_exists( 'WC_Subscriptions_Product' ) ) {
 	return;
@@ -10,75 +9,67 @@ if ( class_exists( 'WC_Subscriptions_Product' ) ) {
 
 class WC_Subscriptions_Product {
 
-	private static ?SubscriptionFinder $finder = null;
-
-	private static bool $initialized = false;
-
 	/**
 	 * Checks a given product to determine if it is a subscription.
-	 * When the received arg is a product object, make sure it is passed into the filter intact in order to retain any properties added on the fly.
 	 *
 	 * @param int|\WC_Product $product Either a product object or product's post ID.
+	 *
+	 * @return bool
 	 */
 	public static function is_subscription( $product ) {
-		if ( is_numeric( $product ) ) {
-			if ( ! self::$initialized ) {
-				self::initialize();
-			}
-
-			$product = self::$finder->find($product);
+		if ( $product instanceof SubscriptionProduct ) {
+			return true;
 		}
 
-		return $product instanceof SubscriptionProduct;
+		if ( is_numeric( $product ) ) {
+			return wc_get_product( $product ) instanceof SubscriptionProduct;
+		}
+
+		return false;
 	}
 
 	/**
-	 * Returns the trial length of a subscription product, if it is a subscription.
+	 * Returns the trial length.
 	 *
 	 * @param mixed $product A WC_Product object or product ID
-	 * @return int An integer representing the length of the subscription trial, or 0 if the product is not a subscription or there is no trial
+	 * @return int Length of the trial, or 0 if none.
 	 */
 	public static function get_trial_length( $product ) {
-		$product = self::get_product_instance( $product );
-		if ( ! $product instanceof SubscriptionProduct ) {
+		$product_instance = self::get_fsb_product_wrapper( $product );
+		if ( ! $product_instance ) {
 			return 0;
 		}
 
-		return (new SubscriptionProductWrapper($product))->get_trial_length();
+		return $product_instance->get_trial_length();
 	}
 
 	/**
-	 * Returns the sign-up fee for a subscription, if it is a subscription.
+	 * Returns the sign-up fee for a subscription.
 	 *
 	 * @param mixed $product A WC_Product object or product ID
-	 * @return int|string The value of the sign-up fee, or 0 if the product is not a subscription or the subscription has no sign-up fee
+	 * @return string|float The value of the sign-up fee, or 0.
 	 */
 	public static function get_sign_up_fee( $product ) {
-		$product = self::get_product_instance( $product );
-		if ( ! $product instanceof SubscriptionProduct ) {
+		$product_instance = self::get_fsb_product_wrapper( $product );
+		if ( ! $product_instance ) {
 			return 0;
 		}
 
-		return (new SubscriptionProductWrapper($product))->get_signup_fee();
+		return $product_instance->get_signup_fee() ?: 0;
 	}
 
-	private static function get_product_instance( $product ): ?SubscriptionProduct {
+	private static function get_fsb_product_wrapper( $product ): ?SubscriptionProductWrapper {
 		if ( $product instanceof SubscriptionProduct ) {
-			return $product;
+			return new SubscriptionProductWrapper( $product );
 		}
 
 		if ( is_numeric( $product ) ) {
-			if ( ! self::$initialized ) {
-				self::initialize();
+			$_product = wc_get_product( $product );
+			if ( $_product instanceof SubscriptionProduct ) {
+				return new SubscriptionProductWrapper( $_product );
 			}
-			return self::$finder->find($product);
 		}
 
 		return null;
-	}
-
-	private static function initialize(): void {
-		self::$finder = new SubscriptionFinder();
-		self::$initialized = true;
 	}
 }
