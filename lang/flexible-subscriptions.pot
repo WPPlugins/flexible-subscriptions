@@ -2,16 +2,16 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.5.3\n"
+"Project-Id-Version: Flexible Subscriptions 1.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-19T11:09:37+00:00\n"
+"POT-Creation-Date: 2025-05-23T13:15:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-subscriptions\n"
 
 #. Plugin Name of the plugin
@@ -60,6 +60,7 @@ msgstr ""
 
 #. translators: %1$s old payment method title, %2$s new payment method title
 #: compat/woocommerce-subscriptions/class-wc-subscriptions-change-payment-gateway.php:57
+#, php-format
 msgid "Subscription payment method changed from %1$s to %2$s by customer."
 msgstr ""
 
@@ -132,6 +133,7 @@ msgstr ""
 
 #. translators: placeholder is price string, denotes tax included in cart/order total.
 #: src/Formatting/Price/CartTotals.php:41
+#, php-format
 msgctxt "includes tax"
 msgid "(includes %s)"
 msgstr ""
@@ -139,6 +141,7 @@ msgstr ""
 #. translators: 1$: recurring amount, 2$: subscription period (e.g. "month" or "3 months") (e.g. "$15 / month" or "$15 every 2nd month").
 #: src/Formatting/Price/CartTotals.php:48
 #: src/Formatting/Price/ProductFullPrice.php:34
+#, php-format
 msgid "%1$s every %2$s"
 msgstr ""
 
@@ -146,11 +149,13 @@ msgstr ""
 #: src/Formatting/Price/CartTotals.php:57
 #: src/Formatting/Price/ProductFullPrice.php:46
 #: src/Formatting/Price/VariableProductEnhancedPrice.php:45
+#, php-format
 msgid "%1$s for %2$s"
 msgstr ""
 
 #. translators: %1$s Total price, %2$s Number of items.
 #: src/Formatting/Price/PaymentRequestTotal.php:21
+#, php-format
 msgid "%1$s for %2$s item"
 msgid_plural "%1$s for %2$s items"
 msgstr[0] ""
@@ -158,23 +163,27 @@ msgstr[1] ""
 
 #. translators: %1$s Total price, %2$s Billing frequency.
 #: src/Formatting/Price/PriceFormat.php:59
+#, php-format
 msgid "%1$s / %2$s"
 msgstr ""
 
 #. translators: 1$: subscription string (e.g. "$15 on March 15th every 3 years for 6 years"), 2$: trial length (e.g.: "with 4 months free trial").
 #: src/Formatting/Price/ProductFullPrice.php:56
 #: src/Formatting/Price/VariableProductEnhancedPrice.php:55
+#, php-format
 msgid "%1$s with %2$s free trial"
 msgstr ""
 
 #. translators: 1$: subscription string (e.g. "$15 on March 15th every 3 years for 6 years with 2 months free trial"), 2$: signup fee price (e.g. "and a $30 sign-up fee").
 #: src/Formatting/Price/ProductFullPrice.php:62
 #: src/Formatting/Price/VariableProductEnhancedPrice.php:61
+#, php-format
 msgid "%1$s and a %2$s sign-up fee"
 msgstr ""
 
 #. translators: 1$: recurring amount, 2$: subscription period (e.g. "month" or "3 months") (e.g. "$15 / month" or "$15 every 2nd month").
 #: src/Formatting/Price/VariableProductEnhancedPrice.php:33
+#, php-format
 msgid "From %1$s every %2$s"
 msgstr ""
 
@@ -188,6 +197,7 @@ msgstr ""
 
 #. translators: placeholder is a page number.
 #: src/HookProvider/Account/SubscriptionsPage.php:72
+#, php-format
 msgid "Subscriptions (page %d)"
 msgstr ""
 
@@ -197,6 +207,7 @@ msgstr ""
 
 #. translators: placeholder is a subscription ID.
 #: src/HookProvider/Account/SubscriptionViewPage.php:74
+#, php-format
 msgctxt "hash before order number"
 msgid "Subscription #%s"
 msgstr ""
@@ -215,6 +226,7 @@ msgstr ""
 
 #. translators: %1$d number of failure occurrences
 #: src/HookProvider/Admin/FailedPaymentRequestNotice.php:47
+#, php-format
 msgid "<strong>There was %1$d failed payment request when processing subscription renewal.</strong> Please check the <a href=\"%2$s\"><em>WooCommerce logs</em></a> for details."
 msgid_plural "<strong>There were %1$d failed payment requests when processing subscription renewal.</strong> Please check the <a href=\"%2$s\"><em>WooCommerce logs</em></a> for details."
 msgstr[0] ""
@@ -246,10 +258,12 @@ msgstr ""
 
 #. translators: 1: subscription ID, 2: user display name
 #: src/HookProvider/Admin/OrphanSubscriptionsRemover.php:45
+#, php-format
 msgid "The subscription #%1$d was deleted after the customer was removed by %2$s."
 msgstr ""
 
 #: src/HookProvider/Admin/OrphanSubscriptionsRemover.php:92
+#, php-format
 msgid "Warning: The %s you are about to delete has purchased subscriptions. Deleting them will cancel any active subscriptions immediately."
 msgstr ""
 
@@ -261,6 +275,7 @@ msgstr[1] ""
 
 #. translators: 1: User ID, 2: User Display Name, 3: Number of subscriptions, 4: "subscription" or "subscriptions", 5: Number of active subscriptions, 6: "active subscription" or "active subscriptions"
 #: src/HookProvider/Admin/OrphanSubscriptionsRemover.php:120
+#, php-format
 msgid "User (ID #%1$d: %2$s) has %3$d %4$s in total, including %5$d active %6$s."
 msgstr ""
 
@@ -286,7 +301,7 @@ msgid "Settings"
 msgstr ""
 
 #: src/HookProvider/Admin/PluginLinks.php:32
-msgid "https://wpde.sk/sub-docs"
+msgid "https://wpdesk.link/sub-docs"
 msgstr ""
 
 #: src/HookProvider/Admin/PluginLinks.php:32
@@ -308,6 +323,7 @@ msgid "Flexible Subscriptions settings"
 msgstr ""
 
 #: src/HookProvider/Admin/Subscription/AdminSubscriptionUpdate.php:62
+#, php-format
 msgctxt "subscription note after linking to a parent order"
 msgid "Subscription linked to parent order %s via admin."
 msgstr ""
@@ -462,6 +478,7 @@ msgstr ""
 #. translators: placeholder is the display name of a payment gateway a subscription was paid by.
 #: src/HookProvider/Admin/SubscriptionColumns.php:286
 #: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:19
+#, php-format
 msgid "Via %s"
 msgstr ""
 
@@ -481,6 +498,7 @@ msgstr ""
 
 #. translators: placeholder is previous post title.
 #: src/HookProvider/Admin/SubscriptionEditedMessages.php:31
+#, php-format
 msgctxt "used in post updated messages"
 msgid "Subscription restored to revision from %s"
 msgstr ""
@@ -510,7 +528,7 @@ msgid "Yes"
 msgstr ""
 
 #: src/HookProvider/Admin/SupportedGateways.php:48
-msgid "Flexible Subscriptions does not support any payment method available in your store except manual payments. <a target=\"_blank\" href=“https://wpde.sk/flexible-subscriptions-payment-methods”>See which methods we support →</a>"
+msgid "Flexible Subscriptions does not support any payment method available in your store except manual payments. <a target=\"_blank\" href=“https://wpdesk.link/flexible-subscriptions-payment-methods”>See which methods we support →</a>"
 msgstr ""
 
 #: src/HookProvider/Ajax/AddingNonSubscriptionProducts.php:31
@@ -539,6 +557,7 @@ msgstr ""
 
 #. translators: 1-2: opening/closing tags - link to documentation.
 #: src/HookProvider/Gateways/AvailableGateways.php:56
+#, php-format
 msgid "Sorry, it seems there are no available payment methods which support subscriptions. Please see %1$sEnabling Payment Gateways for Subscriptions%2$s if you require assistance."
 msgstr ""
 
@@ -548,6 +567,7 @@ msgstr ""
 
 #. translators: 1: WooCommerce 2:: five stars
 #: src/HookProvider/Marketing/EncourageRating.php:23
+#, php-format
 msgid "If you like %1$s please leave us a %2$s rating. A huge thanks in advance!"
 msgstr ""
 
@@ -561,6 +581,7 @@ msgid "Start Here"
 msgstr ""
 
 #: src/HookProvider/OrderStatusListener.php:73
+#, php-format
 msgid "Subscription cancelled for refunded order %1$s#%2$s%3$s."
 msgstr ""
 
@@ -688,11 +709,13 @@ msgstr ""
 
 #. translators: 1: old order status 2: new order status
 #: src/Subscription/Subscription.php:461
+#, php-format
 msgid "Order status changed from %1$s to %2$s."
 msgstr ""
 
 #. translators: %s: new order status
 #: src/Subscription/Subscription.php:465
+#, php-format
 msgid "Order status set to %s."
 msgstr ""
 
@@ -752,6 +775,7 @@ msgstr ""
 #. translators: placeholder is an order number.
 #: templates/admin/order/related-subscription.php:11
 #: templates/admin/subscription/metabox/details.php:98
+#, php-format
 msgid "#%1$s"
 msgstr ""
 
@@ -793,6 +817,7 @@ msgstr ""
 #. translators: %s is the length of subscription, i.e. "3 days"
 #: templates/admin/product/general-fields.php:64
 #: templates/admin/product/variable-general-fields.php:72
+#, php-format
 msgid "Expire subscription after %s"
 msgstr ""
 
@@ -814,6 +839,7 @@ msgstr ""
 #. translators: %s is a currency symbol / code.
 #: templates/admin/product/pricing-fields.php:12
 #: templates/admin/product/variable-pricing-fields.php:20
+#, php-format
 msgid "Sign-up fee (%s)"
 msgstr ""
 
@@ -828,6 +854,7 @@ msgstr ""
 
 #. translators: placeholder is the ID of the subscription.
 #: templates/admin/subscription/metabox/details.php:30
+#, php-format
 msgctxt "edit subscription header"
 msgid "Subscription #%s details"
 msgstr ""
@@ -901,6 +928,7 @@ msgstr ""
 #. translators: %s: gateway ID.
 #: templates/admin/subscription/metabox/details.php:161
 #: templates/admin/subscription/metabox/details.php:318
+#, php-format
 msgctxt "The gateway ID displayed on the Edit Subscriptions screen when editing payment method."
 msgid "Gateway ID: [%s]"
 msgstr ""
@@ -973,6 +1001,7 @@ msgstr ""
 #: templates/myaccount/my-subscriptions.php:38
 #: templates/myaccount/payment-requests.php:44
 #: templates/myaccount/related-subscriptions.php:32
+#, php-format
 msgctxt "hash before order number"
 msgid "#%s"
 msgstr ""
@@ -1024,12 +1053,14 @@ msgstr ""
 
 #. translators: placeholder is a subscription ID.
 #: templates/admin/subscription/table/not-found.php:12
+#, php-format
 msgctxt "hash before subscription number"
 msgid "#%s"
 msgstr ""
 
 #. translators: Placeholder is a <br> HTML tag.
 #: templates/admin/subscription/table/not-found.php:19
+#, php-format
 msgid "This subscription couldn't be loaded from the database. %s Click to learn more."
 msgstr ""
 
@@ -1040,16 +1071,19 @@ msgstr ""
 
 #. translators: placeholder is customer's billing email.
 #: templates/admin/subscription/table/order-title.php:17
+#, php-format
 msgid "Email: %s"
 msgstr ""
 
 #. translators: placeholder is customer's billing phone number.
 #: templates/admin/subscription/table/order-title.php:22
+#, php-format
 msgid "Tel: %s"
 msgstr ""
 
 #. translators: %s is user's name.
 #: templates/admin/subscription/table/order-title.php:55
+#, php-format
 msgctxt "Subscription title on admin table. Composes to \"#123 for Jane Doe\""
 msgid "for %s"
 msgstr ""
@@ -1060,6 +1094,7 @@ msgstr ""
 
 #. translators: Number of items in the subscription order.
 #: templates/admin/subscription/table/subscription-items-table.php:15
+#, php-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
@@ -1094,6 +1129,7 @@ msgid "Tax"
 msgstr ""
 
 #: templates/checkout/recurring-shipping.php:22
+#, php-format
 msgctxt "shipping packages"
 msgid "Shipping %d"
 msgstr ""
@@ -1104,6 +1140,7 @@ msgid "Shipping"
 msgstr ""
 
 #: templates/checkout/recurring-shipping.php:37
+#, php-format
 msgid "Shipment every %s"
 msgstr ""
 
@@ -1112,14 +1149,17 @@ msgid "Total due today"
 msgstr ""
 
 #: templates/checkout/recurring-totals.php:56
+#, php-format
 msgid "Recurring total every %s"
 msgstr ""
 
 #: templates/checkout/recurring-totals.php:60
+#, php-format
 msgid "Starting: %s"
 msgstr ""
 
 #: templates/checkout/recurring-totals.php:62
+#, php-format
 msgid "For %s"
 msgstr ""
 
@@ -1148,6 +1188,7 @@ msgid "Recurring total"
 msgstr ""
 
 #: templates/emails/subscription-info.php:38
+#, php-format
 msgctxt "subscription number in email table. (eg: #106)"
 msgid "#%s"
 msgstr ""
@@ -1158,6 +1199,7 @@ msgid "When cancelled"
 msgstr ""
 
 #: templates/emails/subscription-info.php:73
+#, php-format
 msgid "This subscription is set to renew automatically using your payment method on file. You can manage or cancel this subscription from your %1$saccount page%2$s."
 msgid_plural "These subscriptions are set to renew automatically using your payment method on file. You can manage or cancel your subscriptions from your %1$saccount page%2$s."
 msgstr[0] ""
@@ -1203,6 +1245,7 @@ msgid "Next"
 msgstr ""
 
 #: templates/myaccount/my-subscriptions.php:75
+#, php-format
 msgid "You have reached the end of subscriptions. Go to the %1$sfirst page%2$s."
 msgstr ""
 
@@ -1373,15 +1416,22 @@ msgstr ""
 
 #. Translators: directory.
 #: vendor_prefixed/wpdesk/wp-logs/src/WP/WPCapture.php:23
+#, php-format
 msgid "Can not enable WP Desk Debug log! Cannot create directory %s or this directory is not writeable!"
 msgstr ""
 
 #. Translators: directory.
 #: vendor_prefixed/wpdesk/wp-logs/src/WP/WPCapture.php:36
+#, php-format
 msgid "Can not enable WP Desk Debug log! Cannot create file %s!"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/OptOut.php:41
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/class-wpdesk-tracker.php:160
+msgid "Submit &amp; Deactivate"
+msgstr ""
+
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/OptOut.php:42
+#, php-format
 msgid "You successfully opted out of collecting usage data by %1$s. If you change your mind, you can always opt in later in the plugin's quick links."
 msgstr ""
 
@@ -1397,6 +1447,7 @@ msgstr ""
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:23
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:15
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:19
+#, php-format
 msgid "Hey %s,"
 msgstr ""
 
@@ -1436,6 +1487,7 @@ msgid "Plugin Usage"
 msgstr ""
 
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:70
+#, php-format
 msgid "Current settings and usage information of %1$s plugins"
 msgstr ""
 
@@ -1460,6 +1512,7 @@ msgid "Current settings and usage information of WP Desk plugins"
 msgstr ""
 
 #: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:11
+#, php-format
 msgid "You are deactivating %s plugin."
 msgstr ""
 
@@ -1528,7 +1581,7 @@ msgid "Learn more about subscription pricing"
 msgstr ""
 
 #: assets/admin/js/product.js:189
-msgid "https://wpde.sk/sub-product"
+msgid "https://wpdesk.link/sub-product"
 msgstr ""
 
 #: assets/admin/js/subscription-schedule.js:33

@@ -610,6 +610,7 @@ return array(
     'WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk\\Forms\\Field\\SubmitField' => $baseDir . '/vendor_prefixed/wpdesk/wp-forms/src/Field/SubmitField.php',
     'WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk\\Forms\\Field\\TextAreaField' => $baseDir . '/vendor_prefixed/wpdesk/wp-forms/src/Field/TextAreaField.php',
     'WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk\\Forms\\Field\\TimepickerField' => $baseDir . '/vendor_prefixed/wpdesk/wp-forms/src/Field/TimepickerField.php',
+    'WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk\\Forms\\Field\\ToggleField' => $baseDir . '/vendor_prefixed/wpdesk/wp-forms/src/Field/ToggleField.php',
     'WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk\\Forms\\Field\\Traits\\HtmlAttributes' => $baseDir . '/vendor_prefixed/wpdesk/wp-forms/src/Field/Traits/HtmlAttributes.php',
     'WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk\\Forms\\Field\\WPEditorField' => $baseDir . '/vendor_prefixed/wpdesk/wp-forms/src/Field/WPEditorField.php',
     'WPDesk\\FlexibleSubscriptions\\Vendor\\WPDesk\\Forms\\Field\\WooSelect' => $baseDir . '/vendor_prefixed/wpdesk/wp-forms/src/Field/WooSelect.php',

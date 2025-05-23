@@ -45,7 +45,7 @@ class SupportedGateways implements HookProvider {
 		$settings[] = [
 			'type' => 'title',
 			'id'   => 'flexible_subscriptions',
-			'desc' => __( 'Flexible Subscriptions does not support any payment method available in your store except manual payments. <a target="_blank" href=“https://wpde.sk/flexible-subscriptions-payment-methods”>See which methods we support →</a>', 'flexible-subscriptions' ),
+			'desc' => __( 'Flexible Subscriptions does not support any payment method available in your store except manual payments. <a target="_blank" href=“https://wpdesk.link/flexible-subscriptions-payment-methods”>See which methods we support →</a>', 'flexible-subscriptions' ),
 		];
 
 		return $settings;

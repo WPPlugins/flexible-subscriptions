@@ -186,7 +186,7 @@ function togglePricingFieldsGroupTitle() {
 		const docsLink = document.createElement('a')
 		docsLink.appendChild(document.createTextNode(__('Learn more about subscription pricing', 'flexible-subscriptions')))
 		docsLink.target = '_blank'
-		docsLink.href = __('https://wpde.sk/sub-product', 'flexible-subscriptions')
+		docsLink.href = __('https://wpdesk.link/sub-product', 'flexible-subscriptions')
 		p.appendChild(docsLink)
 		document.querySelector('.options_group.pricing').prepend(p)
 	} else if ( ! isSubscriptionProduct() && groupTitle !== null ) {

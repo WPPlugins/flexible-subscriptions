@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,7 +92,7 @@ Currently, there are three paid add-ons for the Flexible Subscriptions plugin wh
 
 – [Flexible Subscriptions Recurring Shipping](https://wpdesk.net/products/flexible-subscriptions-recurring-shipping/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=recurring-shipping) – to manage shipping independently from the subscription's billing cycles
 – [Flexible Subscriptions Payment Retry](https://wpdesk.net/products/flexible-subscriptions-payment-retry/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=payment-retry) – allows automatic payment attempts and email notifications after a failed payment for subscriptions
-– [Flexible Subscriptions Stock Management](https://wpde.sk/flexible-subscriptions-stock-readme) – to cancel subscriptions based on product stock (with email notifications)
+– [Flexible Subscriptions Stock Management](https://wpdesk.link/flexible-subscriptions-stock-readme) – to cancel subscriptions based on product stock (with email notifications)
 
 = Is it possible to add custom fields for subscriptions? =
 
@@ -148,7 +148,7 @@ Yes. It's possible to extend the plugin options with new features. You can check
 
 – [Flexible Subscriptions Recurring Shipping](https://wpdesk.net/products/flexible-subscriptions-recurring-shipping/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=recurring-shipping) – independent shipping cycles
 – [Flexible Subscriptions Payment Retry](https://wpdesk.net/products/flexible-subscriptions-payment-retry/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=payment-retry) – automatic payment attempts and email notifications after failed payments
-– [Flexible Subscriptions Stock Management](https://wpde.sk/flexible-subscriptions-stock-readme) – to cancel subscriptions automatically based on product stock with email notifications
+– [Flexible Subscriptions Stock Management](https://wpdesk.link/flexible-subscriptions-stock-readme) – to cancel subscriptions automatically based on product stock with email notifications
 
 = Is it possible to add custom fields for subscriptions? =
 
@@ -177,6 +177,9 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.5.4 – 2025-05-23 =
+* Changed internal links.
 
 = 1.5.3 – 2025-05-19 =
 * Improved compatibility with PayPal Payments and WooCommerce PayPal Gateway.
