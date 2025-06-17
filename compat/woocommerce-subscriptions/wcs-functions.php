@@ -26,3 +26,24 @@ if ( ! function_exists( 'wcs_is_subscription' ) ) {
 		return $fsb_subscription instanceof Subscription;
 	}
 }
+
+if ( ! function_exists( 'wcs_get_subscription' ) ) {
+	/**
+	 * Get a subscription object.
+	 *
+	 * @param int|WC_Order $subscription The subscription ID or a WC_Order object.
+	 * @return WC_Subscription|null A subscription object or null if not found.
+	 */
+	function wcs_get_subscription( $subscription ) {
+		$subscription_id = $subscription instanceof WC_Order ? $subscription->get_id() : $subscription;
+
+		if ( ! is_numeric( $subscription_id ) || $subscription_id <= 0 ) {
+			return null;
+		}
+
+		// referesh, as WC_Subscription stub class
+		$subscription_object = new WC_Subscription( (int) $subscription_id );
+
+		return $subscription_object->get_id() ? $subscription_object : null;
+	}
+}

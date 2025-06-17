@@ -13,4 +13,8 @@ class WCS_Retry_Manager {
 	public static function store() {
 		return new \WCS_Retry_Store();
 	}
+
+	public static function is_retry_enabled(): bool {
+		return false;
+	}
 }

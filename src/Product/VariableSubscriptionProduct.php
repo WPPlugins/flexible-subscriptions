@@ -39,12 +39,26 @@ class VariableSubscriptionProduct extends \WC_Product_Variable implements Subscr
 	 */
 	private function get_cheapest_variation(): \WC_Product {
 		$prices = array_flip( array_values( $this->get_variation_prices() )[0] );
+
+		if ( empty( $prices ) ) {
+			// variations may be saved without prices
+			$children = $this->get_children();
+
+			if ( empty( $children ) ) {
+				// this really shouldn't happen
+				return $this;
+			}
+
+			return wc_get_product( $children[0] );
+		}
+
 		ksort( $prices );
 		$lowest_price_product = current( $prices );
 		$product              = wc_get_product( $lowest_price_product );
 
 		if ( ! $product instanceof SubscriptionProductVariation ) {
-			throw new \LogicException( 'Cheapest variation must be a subscription product variation.' );
+			// just in case
+			return $this;
 		}
 
 		return $product;

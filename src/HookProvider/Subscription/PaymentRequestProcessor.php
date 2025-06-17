@@ -78,6 +78,12 @@ class PaymentRequestProcessor implements HookProvider {
 			return;
 		}
 
+		if ( $subscription->is_expired() ) {
+			$this->logger->warning( 'Subscription "{sid}" is expired, while processing payment request. Skipping the process...', [ 'sid' => $subscription_id ] );
+			$subscription->update_status( 'expired' );
+			return;
+		}
+
 		$can_renew = apply_filters( 'fsub/subscription_renewal/should_interrupt_renewal', true, $subscription );
 
 		if ( ! $can_renew ) {

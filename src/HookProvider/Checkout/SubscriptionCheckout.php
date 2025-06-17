@@ -37,6 +37,7 @@ class SubscriptionCheckout implements HookProvider {
 
 	public function hooks(): void {
 		add_action( 'woocommerce_checkout_order_processed', $this );
+		add_action( 'woocommerce_store_api_checkout_order_processed', $this );
 	}
 
 	/** @param int $order_id */

@@ -26,6 +26,11 @@ class AvailableGateways implements HookProvider {
 	 * @return \WC_Payment_Gateway[]
 	 */
 	public function __invoke( $gateways ) {
+		// Explicitly disable WooPayments for any cart containing a subscription.
+		if ( $this->candidates->count() > 0 && isset( $gateways[ WooPaymentsIncompatibility::WOOCOMMERCE_PAYMENTS_ID ] ) ) {
+			unset( $gateways[ WooPaymentsIncompatibility::WOOCOMMERCE_PAYMENTS_ID ] );
+		}
+
 		if ( apply_filters( 'fsub/payment/manual_renewal/enabled', true ) ) {
 			return $gateways;
 		}

@@ -5,7 +5,7 @@ declare(strict_types=1);
 return array (
   'Name' => 'Flexible Subscriptions',
   'PluginURI' => 'https://www.wpdesk.net/products/flexible-subscriptions/',
-  'Version' => '1.5.4',
+  'Version' => '1.6.0',
   'Author' => 'WP Desk',
   'AuthorURI' => 'https://www.wpdesk.net/',
   'TextDomain' => 'flexible-subscriptions',
@@ -14,6 +14,6 @@ return array (
   'RequiresWC' => '9.6',
   'RequiresPHP' => '7.4',
   'TestedWP' => '6.8',
-  'TestedWC' => '9.8',
+  'TestedWC' => '9.9',
   'RequiresPlugins' => 'woocommerce',
 );

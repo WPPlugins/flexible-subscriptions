@@ -26,6 +26,12 @@ class Schedule {
 			);
 		}
 
+		if ( $subscription->is_expired() ) {
+			$this->logger->debug( sprintf( 'Subscription #%d is already expired, not scheduling payment request.', $subscription->get_id() ) );
+			$subscription->update_status( 'expired' );
+			return;
+		}
+
 		$period = $subscription->get_current_period();
 
 		if ( ! $period->getEndDate() instanceof \DateTimeInterface ) {
@@ -44,7 +50,7 @@ class Schedule {
 		);
 
 		$scheduled = as_schedule_single_action(
-			$period->getEndDate()->getTimestamp() + wp_timezone()->getOffset( $period->getEndDate() ),
+			$period->getEndDate()->getTimestamp(),
 			'fsub/subscription/payment_request/process',
 			[ 'subscription' => $subscription->get_id() ],
 			'fsb-payment-request'
@@ -100,7 +106,7 @@ class Schedule {
 		}
 
 		as_schedule_single_action(
-			$subscription->get_end_date()->getTimestamp() + wp_timezone()->getOffset( $subscription->get_end_date() ),
+			$subscription->get_end_date()->getTimestamp(),
 			'fsub/subscription/cancel',
 			[ 'subscription' => $subscription->get_id() ],
 			'fsb-subscription-cancel'

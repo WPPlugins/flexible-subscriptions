@@ -241,7 +241,16 @@ class Subscription extends \WC_Order {
 	}
 
 	public function can_expire(): bool {
-		return $this->get_expiration() instanceof WPInterval;
+		return $this->get_expiration() instanceof WPInterval || $this->get_end_date() !== null;
+	}
+
+	public function is_expired(): bool {
+		if ( ! $this->can_expire() ) {
+			return false;
+		}
+
+		$now = new \DateTimeImmutable( 'now', new \DateTimeZone( 'UTC' ) );
+		return $this->get_end_date() instanceof \DateTimeInterface && $this->get_end_date() <= $now;
 	}
 
 	/**

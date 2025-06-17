@@ -1,6 +1,8 @@
 <?php
 
 use WPDesk\FlexibleSubscriptions\HookProvider\Admin\PluginLinks;
+use WPDesk\FlexibleSubscriptions\HookProvider\Blocks\BlocksIntegrationLoader;
+use WPDesk\FlexibleSubscriptions\HookProvider\Blocks\ExtendStoreApi;
 use WPDesk\FlexibleSubscriptions\HookProvider\Gateways;
 use WPDesk\FlexibleSubscriptions\HookProvider\Subscription;
 use WPDesk\FlexibleSubscriptions\HookProvider\Init;
@@ -15,17 +17,19 @@ return [
 		'priority' => -9,
 	],
 	[
-		'handler' => Gateways\GatewayCompatibilityLoader::class,
+		'handler'  => Gateways\GatewayCompatibilityLoader::class,
 		'priority' => -10,
 	],
-	'plugins_loaded' => [
+		BlocksIntegrationLoader::class,
+		ExtendStoreApi::class,
+	'plugins_loaded'        => [
 		Init::class,
 		PluginLinks::class,
 		function () {
-			(new AjaxHandler())->hooks();
-		}
+			( new AjaxHandler() )->hooks();
+		},
 	],
 	'action_scheduler_init' => [
 		Subscription\AutorecoverOnHoldSubscriptions::class,
-	]
+	],
 ];

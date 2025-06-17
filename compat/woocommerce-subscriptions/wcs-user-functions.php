@@ -67,3 +67,26 @@ if ( ! function_exists( 'wcs_user_has_subscription' ) ) {
 		return true;
 	}
 }
+
+if ( ! function_exists( 'wcs_get_users_subscriptions' ) ) {
+	/**
+	 * Get all of a user's subscriptions.
+	 *
+	 * @param int $user_id The ID of the user. If 0, the current user is used.
+	 * @return WC_Subscription[] An array of subscription objects.
+	 */
+	function wcs_get_users_subscriptions( $user_id = 0 ) {
+		if ( 0 === $user_id && is_user_logged_in() ) {
+			$user_id = get_current_user_id();
+		}
+
+		if ( 0 === $user_id ) {
+			return [];
+		}
+
+		$finder = new CastingSubscriptionFinder( new SubscriptionFinder(), \WC_Subscription::class );
+		$subscriptions = $finder->find_by_customer( $user_id, 0, -1 ); // -1 for no limit
+
+		return is_array( $subscriptions ) ? $subscriptions : [];
+	}
+}

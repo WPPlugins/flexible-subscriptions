@@ -68,13 +68,25 @@ class SubscriptionDataMetaBox extends \WC_Meta_Box_Order_Data implements HookPro
 		}
 
 		self::init_address_fields();
+
+		/**
+		 * Filters the payment meta fields for a Flexible Subscriptions subscription.
+		 *
+		 * @since 1.6.0
+		 *
+		 * @param array<string,array<string,mixed>> $payment_meta_fields
+		 * @param Subscription $subscription        The subscription object.
+		 */
+		$payment_meta_fields = apply_filters( 'fsub/subscription/payment_meta', [], $subscription );
+
 		$this->renderer->output_render(
 			'subscription/metabox/details',
 			[
-				'subscription'    => $subscription,
-				'billing_fields'  => self::$billing_fields,
-				'shipping_fields' => self::$shipping_fields,
-				'payment_methods' => $this->find_payment_methods( $subscription ),
+				'subscription'        => $subscription,
+				'billing_fields'      => self::$billing_fields,
+				'shipping_fields'     => self::$shipping_fields,
+				'payment_methods'     => $this->find_payment_methods( $subscription ),
+				'payment_meta_fields' => (array) $payment_meta_fields,
 			]
 		);
 	}

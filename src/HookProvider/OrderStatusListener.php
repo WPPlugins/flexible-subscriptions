@@ -88,6 +88,10 @@ class OrderStatusListener implements HookProvider {
 			return;
 		}
 
+		if ( 'failed' === $old_status ) {
+			do_action( 'fsub/subscription/payment_request/updated_failing_payment_method', $subscription, $order );
+		}
+
 		$this->logger->debug(
 			'Changed status of order "{oid}" (payment request) linked to subscription "{sid}".',
 			[

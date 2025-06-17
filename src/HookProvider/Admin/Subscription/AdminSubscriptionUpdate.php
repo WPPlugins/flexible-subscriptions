@@ -50,6 +50,21 @@ class AdminSubscriptionUpdate implements HookProvider {
 			return;
 		}
 
+		try {
+			/**
+			 * Filters the payment meta data before saving the subscription.
+			 *
+			 * @param array        $post_data    The `$_POST` superglobal array.
+			 * @param Subscription $subscription The subscription object being processed.
+			 * @param string       $payment_method The slug of the payment method.
+			 *
+			 * @since 1.6.0
+			 */
+			do_action( 'fsub/subscription/validate_payment_meta', $_POST, $subscription, $subscription->get_payment_method() );
+		} catch ( \Exception $e ) {
+			$subscription->add_order_note( $e->getMessage(), 0, true );
+		}
+
 		// Save the linked parent order ID.
 		if ( ! empty( $_POST['parent-order-id'] ) ) {
 			$parent_order_id = absint( wp_unslash( $_POST['parent-order-id'] ) );

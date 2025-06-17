@@ -5,6 +5,7 @@ namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin;
 use WC_Payment_Gateway;
 use WPDesk\FlexibleSubscriptions\Utils\AdminSettingsArray;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
+use WPDesk\FlexibleSubscriptions\HookProvider\Gateways\WooPaymentsIncompatibility;
 
 /**
  *  Add available gateways for subscriptions column in WooCommerce gateways settings table.
@@ -29,6 +30,11 @@ class SupportedGateways implements HookProvider {
 	 */
 	public function add_supports_subscriptions_column( $gateway ) {
 		echo '<td class="renewals">';
+
+		if ( $gateway->id === WooPaymentsIncompatibility::WOOCOMMERCE_PAYMENTS_ID ) {
+			// routed to special handler
+			return;
+		}
 
 		if ( $gateway->supports( 'subscriptions' ) ) {
 			echo '<span class="status-enabled tips" data-tip="' . esc_attr__( 'Supports Flexible Subscriptions', 'flexible-subscriptions' ) . '">' . esc_html__( 'Yes', 'flexible-subscriptions' ) . '</span>';

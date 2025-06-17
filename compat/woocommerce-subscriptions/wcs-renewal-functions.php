@@ -81,3 +81,15 @@ if ( ! function_exists('wcs_is_manual_renewal_enabled') ) {
 		return apply_filters( 'fsub/payment/manual_renewal/enabled', true );
 	}
 }
+
+if ( ! function_exists('wcs_is_manual_renewal_required') ) {
+	/**
+	 * Checks if manual renewals are required - automatic renewals are disabled.
+	 *
+	 * @since 1.0.0 - Migrated from WooCommerce Subscriptions v4.0.0
+	 * @return bool Whether manual renewal is required.
+	 */
+	function wcs_is_manual_renewal_required() {
+		return false;
+	}
+}

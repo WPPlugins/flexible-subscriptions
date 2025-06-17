@@ -4,9 +4,9 @@ Tags: woocommerce subscriptions, subscription, recurring, reorder, subscriptions
 Author URL: https://wpdesk.net/
 Donate link: https://wpdesk.net/
 Requires at least: 6.3
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.5.4
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,10 @@ If you have any feature requests or ideas on how to improve the plugin, [**pleas
 4. Go to Product Data and change the Product Type to Subscription or Variable Subscription.
 5. Set the subscription price, billing interval, sign-up fee, and expiration period.
 
+== Data use policy ==
+
+Learn about [Use of Data Policy by WP Desk Plugins](https://wpdesk.net/terms-conditions/privacy-policy-use-of-data-collected-by-wp-desk-plugins/?utm_source=wporg&utm_medium=link&utm_campaign=data-use-policy)
+
 == Frequently Asked Questions ==
 
 = I'm new to WooCommerce. Is it difficult to use the Flexible Subscriptions plugin? =
@@ -177,6 +181,15 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.0 – 2025-06-17 =
+* Added full support for the new WooCommerce Block Cart and Checkout interfaces.
+* Improved integration and compatibility with various payment gateways.
+* WooCommerce WooPayments is now explicitly disabled when a Flexible Subscription is in the cart due to incompatibility.
+* Added compatibility with WooCommerce Gift Cards.
+* Fixed a critical error that could occur with product variations that did not have a price set.
+* Corrected scheduling of subscription payments and cancellations, ensuring they occur at the correct times regardless of timezone settings.
+* Improved the logic and reliability of subscription expiration handling.
 
 = 1.5.4 – 2025-05-23 =
 * Changed internal links.

@@ -5,6 +5,7 @@
  * @var array<string, mixed> $billing_fields
  * @var array<string, mixed> $shipping_fields
  * @var array<string, mixed> $payment_methods
+ * @var array<string, array<string, mixed>> $payment_meta_fields
  */
 
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
@@ -194,6 +195,19 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 				}
 
 				echo '</div>';
+
+				if ( ! empty( $payment_meta_fields[ $subscription->get_payment_method() ]['post_meta'] ) ) {
+					echo '<div class="payment-meta-fields">';
+					foreach ( $payment_meta_fields[ $subscription->get_payment_method() ]['post_meta'] as $meta_key => $meta ) {
+						?>
+						<p class="form-field form-field-wide">
+							<label for="<?php echo esc_attr( $meta_key ); ?>"><?php echo esc_html( $meta['label'] ); ?>:</label>
+							<input type="text" class="short" name="<?php echo esc_attr( $meta_key ); ?>" id="<?php echo esc_attr( $meta_key ); ?>" value="<?php echo esc_attr( $meta['value'] ); ?>" />
+						</p>
+						<?php
+					}
+					echo '</div>';
+				}
 
 				do_action( 'woocommerce_admin_order_data_after_billing_address', $subscription );
 
