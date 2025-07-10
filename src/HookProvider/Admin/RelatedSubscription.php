@@ -28,16 +28,27 @@ final class RelatedSubscription implements HookProvider {
 	 * @param \WC_Order $order
 	 */
 	public function __invoke( $order ): void {
-		$subscription = $this->finder->find( $order->get_parent_id() );
-
-		if ( ! $subscription instanceof Subscription ) {
+		if ( $order instanceof Subscription ) {
 			return;
 		}
 
+		$subscription = $this->finder->find( $order->get_parent_id() );
+
+		if ( $subscription instanceof Subscription ) {
+			$this->renderer->output_render(
+				'order/related-subscription',
+				[
+					'subscriptions' => [ $subscription ],
+				]
+			);
+			return;
+		}
+
+		$subscriptions = $this->finder->find_all_by_order( $order );
 		$this->renderer->output_render(
 			'order/related-subscription',
 			[
-				'subscription' => $subscription,
+				'subscriptions' => array_values( $subscriptions ),
 			]
 		);
 	}

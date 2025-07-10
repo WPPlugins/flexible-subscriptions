@@ -79,7 +79,7 @@ class SubscriptionCheckout implements HookProvider {
 
 			$subscription = $this->creator->build_subscription( $order, $candidate );
 
-			do_action( 'fsub/subscription/new', $subscription, $order );
+			do_action( 'fsub/subscription/new', $subscription, $order, $candidate );
 
 			$this->logger->debug(
 				'Created subscription "{sid}" from cart group "{gid}" with order "{oid}"',

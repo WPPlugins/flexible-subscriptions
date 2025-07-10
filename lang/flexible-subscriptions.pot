@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.6.0\n"
+"Project-Id-Version: Flexible Subscriptions 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-06-17T10:27:46+00:00\n"
+"POT-Creation-Date: 2025-07-10T06:41:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-subscriptions\n"
@@ -405,7 +405,7 @@ msgid "Items"
 msgstr ""
 
 #: src/HookProvider/Admin/SubscriptionColumns.php:65
-#: assets/blocks/index.js:109
+#: assets/blocks/index.js:138
 #: assets/dist/index.js:10
 msgid "Total"
 msgstr ""
@@ -480,7 +480,9 @@ msgstr ""
 #. translators: placeholder is the display name of a payment gateway a subscription was paid by.
 #: src/HookProvider/Admin/SubscriptionColumns.php:286
 #: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:19
-#, php-format
+#: assets/blocks/index.js:116
+#: assets/dist/index.js:10
+#, php-format,js-format
 msgid "Via %s"
 msgstr ""
 
@@ -822,10 +824,12 @@ msgstr ""
 
 #: templates/admin/order/related-subscription.php:7
 msgid "Related subscription: "
-msgstr ""
+msgid_plural "Related subscriptions: "
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: placeholder is an order number.
-#: templates/admin/order/related-subscription.php:11
+#: templates/admin/order/related-subscription.php:12
 #: templates/admin/subscription/metabox/details.php:99
 #, php-format
 msgid "#%1$s"
@@ -998,6 +1002,8 @@ msgstr ""
 #: templates/checkout/recurring-item-totals/shipping/no-shipping.php:5
 #: templates/checkout/recurring-item-totals/shipping/not-selected.php:5
 #: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:16
+#: assets/blocks/index.js:112
+#: assets/dist/index.js:10
 msgid "Shipping"
 msgstr ""
 
@@ -1153,7 +1159,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/checkout/recurring-item-details.php:12
-#: assets/blocks/index.js:92
+#: assets/blocks/index.js:102
 #: assets/dist/index.js:10
 msgid "Details"
 msgstr ""
@@ -1199,7 +1205,7 @@ msgid "Shipment every %s"
 msgstr ""
 
 #: templates/checkout/recurring-totals.php:35
-#: assets/blocks/index.js:141
+#: assets/blocks/index.js:170
 #: assets/dist/index.js:10
 msgid "Total due today"
 msgstr ""
@@ -1689,28 +1695,33 @@ msgid "Next payment date updated because billing period changed."
 msgstr ""
 
 #. translators: %s: recurring interval string (e.g. "month" or "every 2 weeks").
-#: assets/blocks/index.js:57
+#: assets/blocks/index.js:59
 #: assets/dist/index.js:4
 #, js-format
 msgid "Recurring total (every %s)"
 msgstr ""
 
 #. translators: %s: expiration period (e.g. "for 6 months").
-#: assets/blocks/index.js:65
+#: assets/blocks/index.js:67
 #: assets/dist/index.js:7
 #, js-format
 msgid "for %s"
 msgstr ""
 
 #. translators: %s: formatted date.
-#: assets/blocks/index.js:72
+#: assets/blocks/index.js:74
 #: assets/dist/index.js:10
 #, js-format
 msgid "First renewal: %s"
 msgstr ""
 
+#: assets/blocks/index.js:87
+#: assets/dist/index.js:10
+msgid "Free"
+msgstr ""
+
 #. translators: %s is the subscription price to pay immediately (e.g. "$10").
-#: assets/blocks/index.js:152
+#: assets/blocks/index.js:181
 #: assets/dist/index.js:13
 #, js-format
 msgid "%s due today"

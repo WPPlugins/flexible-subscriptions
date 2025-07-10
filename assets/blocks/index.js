@@ -21,6 +21,8 @@ import {
  */
 import './style.scss';
 
+const displayCartPricesIncludingTax = getSetting( 'displayCartPricesIncludingTax', false);
+
 /**
  * Renders the recurring totals section in the checkout block.
  *
@@ -28,7 +30,7 @@ import './style.scss';
  * @param {Object} props.cart        The cart object from the checkout data store.
  * @param {Object} props.extensions  The extensions object from the checkout data store.
  */
-const OrderMetaForSubscriptions = ( { extensions } ) => {
+const OrderMetaForSubscriptions = ( { extensions, cart } ) => {
 	const { future_subscriptions: futureSubscriptions } =
 		extensions[ 'flexibleSubscriptions' ] || {};
 
@@ -36,9 +38,9 @@ const OrderMetaForSubscriptions = ( { extensions } ) => {
 		return null;
 	}
 
-	const displayCartPricesIncludingTax = getSetting(
-		'displayCartPricesIncludingTax',
-		false
+	// Right now we only support one shipping method per full order.
+	const selectedShippingMethod = cart.shippingRates[0].shipping_rates.find(
+		( rate ) => rate.selected === true
 	);
 
 	return futureSubscriptions.map( ( subscription ) => {
@@ -77,6 +79,14 @@ const OrderMetaForSubscriptions = ( { extensions } ) => {
 			} )
 		);
 
+		const shippingAmount = displayCartPricesIncludingTax
+			? parseInt( totals.total_shipping, 10 ) + parseInt( totals.total_shipping_tax, 10)
+			: parseInt( totals.total_shipping, 10 );
+
+		const shippingValue = shippingAmount === 0
+			? <strong>{ __( 'Free', 'flexible-subscriptions' ) }</strong>
+			: shippingAmount;
+
 		return (
 			<div className="fsb-recurring-totals-panel" key={ key }>
 				<TotalsItem
@@ -94,6 +104,25 @@ const OrderMetaForSubscriptions = ( { extensions } ) => {
 					<TotalsWrapper>
 						<Subtotal currency={ currency } values={ totals } />
 					</TotalsWrapper>
+					{ cart.cartNeedsShipping && cart.cartHasCalculatedShipping &&
+						<TotalsWrapper className="wc-block-components-totals-shipping">
+							<TotalsItem
+								value={shippingValue}
+								currency={currency}
+								label={ __( 'Shipping', 'flexible-subscriptions' ) }
+								description={
+									!!selectedShippingMethod &&
+									sprintf(
+										__(
+											'Via %s',
+											'flexible-subscriptions'
+										),
+										selectedShippingMethod.name
+									)
+								}
+							/>
+						</TotalsWrapper>
+					}
 					{ ! displayCartPricesIncludingTax && (
 						<TotalsWrapper>
 							<TotalsTaxes

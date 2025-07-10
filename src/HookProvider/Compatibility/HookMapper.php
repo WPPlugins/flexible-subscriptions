@@ -11,11 +11,16 @@ use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
  */
 final class HookMapper implements HookProvider {
 	public function hooks(): void {
+		add_action( 'fsub/subscription/new', [ $this, 'on_subscription_created' ], 10, 3 );
 		add_action( 'fsub/subscription_renewal/created', [ $this, 'on_subscription_renewal_created' ], 10, 2 );
 		add_action( 'fsub/subscription/payment_request/pay', [ $this, 'on_scheduled_payment' ], 10, 1 );
 		add_action( 'fsub/subscription/payment_request/updated_failing_payment_method', [ $this, 'on_updated_failing_payment_method' ], 10, 2 );
 		add_filter( 'fsub/subscription/payment_meta_fields', [ $this, 'add_payment_meta' ], 10, 2 );
 		add_action( 'fsub/subscription/validate_payment_meta', [ $this, 'validate_payment_meta' ], 10, 3 );
+	}
+
+	public function on_subscription_created( $subscription, $order, $candidate ): void {
+		do_action( 'woocommerce_checkout_subscription_created', $subscription, $order, $candidate->get_cart() );
 	}
 
 	public function on_subscription_renewal_created( $payment_request, $subscription ): void {

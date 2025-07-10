@@ -39,4 +39,7 @@ class WC_Subscriptions_Cart {
 
 		return false;
 	}
+
+	public static function set_calculation_type( string $calculation_type ): void {
+	}
 }
