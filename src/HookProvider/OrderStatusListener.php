@@ -77,7 +77,7 @@ class OrderStatusListener implements HookProvider {
 	}
 
 	private function payment_request_status_changed( WC_Order $order, string $old_status, string $new_status ): void {
-		$payment_completed = $this->is_payment_completed( $old_status, $new_status );
+		$payment_completed = $this->is_payment_completed( $old_status, $new_status, $order );
 
 		if ( $payment_completed === false ) {
 			return;
@@ -138,7 +138,7 @@ class OrderStatusListener implements HookProvider {
 	}
 
 	private function subscription_parent_status_changed( WC_Order $order, string $old_status, string $new_status ): void {
-		$payment_completed = $this->is_payment_completed( $old_status, $new_status );
+		$payment_completed = $this->is_payment_completed( $old_status, $new_status, $order );
 
 		if ( $payment_completed === false ) {
 			return;
@@ -199,8 +199,8 @@ class OrderStatusListener implements HookProvider {
 		);
 	}
 
-	private function is_payment_completed( string $old_status, string $new_status ): bool {
+	private function is_payment_completed( string $old_status, string $new_status, \WC_Order $order ): bool {
 		return in_array( $new_status, wc_get_is_paid_statuses(), true )
-			&& in_array( $old_status, apply_filters( 'woocommerce_valid_order_statuses_for_payment', [ 'pending', 'on-hold', 'failed' ] ), true );
+			&& in_array( $old_status, apply_filters( 'woocommerce_valid_order_statuses_for_payment', [ 'pending', 'on-hold', 'failed' ], $order ), true );
 	}
 }

@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,10 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.2 – 2025-07-16 =
+* Fixed created subscription view to orders which actually contain subscription.
+* Improved compatibility with WooCommerce core hook `woocommerce_valid_order_statuses_for_payment` causing issues with various plugins.
 
 = 1.6.1 – 2025-07-10 =
 * Added info about created subscriptions in order admin view.

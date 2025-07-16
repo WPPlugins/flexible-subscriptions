@@ -45,6 +45,11 @@ final class RelatedSubscription implements HookProvider {
 		}
 
 		$subscriptions = $this->finder->find_all_by_order( $order );
+
+		if ( empty( $subscriptions ) ) {
+			return;
+		}
+
 		$this->renderer->output_render(
 			'order/related-subscription',
 			[
