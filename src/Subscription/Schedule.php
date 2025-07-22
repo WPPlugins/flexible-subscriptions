@@ -39,6 +39,19 @@ class Schedule {
 			return;
 		}
 
+		// Safeguard against zero-interval scheduling.
+		if ( $subscription->get_billing_frequency()->isEmpty() ) {
+			$this->logger->critical(
+				'Aborting payment schedule for subscription #{id} due to a zero-length billing interval. The subscription has been put on hold to prevent repeated charges.',
+				[
+					'id'           => $subscription->get_id(),
+					'subscription' => $subscription,
+				]
+			);
+			$subscription->update_status( 'on-hold', __( 'Subscription put on hold by the system due to a configuration error (zero-length billing interval). Please check the subscription settings.', 'flexible-subscriptions' ) );
+			return;
+		}
+
 		$this->logger->debug(
 			'Scheduling payment request for subscription #{id} at "{stamp}"...',
 			[
