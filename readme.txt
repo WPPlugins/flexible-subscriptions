@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,10 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.4 – 2025-07-29 =
+* Disallowed variable subscription products to be added to cart without selecting a variation.
+* Fixed error in block cart when no shipping method is configured in store.
 
 = 1.6.3 – 2025-07-22 =
 * Added safeguard against subscription with misconfigured billing schedule.

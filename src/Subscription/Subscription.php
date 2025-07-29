@@ -81,6 +81,28 @@ class Subscription extends \WC_Order {
 	}
 
 	/**
+	 * For debug purpose only.
+	 *
+	 * @return string
+	 */
+	public function __toString(): string {
+		return json_encode(
+			[
+				'id'                          => $this->get_id(),
+				'status'                      => $this->get_status(),
+				'parent_order_id'             => $this->get_parent_id(),
+				'recent_payment_request_id'   => $this->get_recent_payment_request_id(),
+				'payment_method'              => $this->get_payment_method(),
+				'billing_frequency'           => (string) $this->get_billing_frequency(),
+				'current_period_start_date'   => $this->get_current_period_start() ? $this->get_current_period_start()->format( 'c' ) : null,
+				'current_period_end_date'     => $this->get_current_period_end() ? $this->get_current_period_end()->format( 'c' ) : null,
+				'trial_end_date'              => $this->get_trial_end_date() ? $this->get_trial_end_date()->format( 'c' ) : null,
+				'end_date'                    => $this->get_end_date() ? $this->get_end_date()->format( 'c' ) : null,
+			]
+		);
+	}
+
+	/**
 	 * Check if a the subscription can be changed to a new status or date
 	 */
 	public function can_be_updated_to( string $new_status ): bool {

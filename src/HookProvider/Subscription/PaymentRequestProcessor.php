@@ -109,7 +109,7 @@ class PaymentRequestProcessor implements HookProvider {
 			'Changing subscription "{sid}" status to "{status}"...',
 			[
 				'sid'          => $subscription_id,
-				'subscription' => $subscription,
+				'subscription' => (string) $subscription,
 				'status'       => $status,
 			]
 		);
@@ -118,7 +118,7 @@ class PaymentRequestProcessor implements HookProvider {
 			'Subscription "{sid}" status changed to "{status}".',
 			[
 				'sid'          => $subscription_id,
-				'subscription' => $subscription,
+				'subscription' => (string) $subscription,
 				'status'       => $status,
 			]
 		);
@@ -127,7 +127,7 @@ class PaymentRequestProcessor implements HookProvider {
 			'Creating a new payment request for subscription "{sid}"...',
 			[
 				'sid'          => $subscription_id,
-				'subscription' => $subscription,
+				'subscription' => (string) $subscription,
 			]
 		);
 		$payment_request = wc_create_order(
@@ -152,7 +152,7 @@ class PaymentRequestProcessor implements HookProvider {
 			'Choosing a renewal strategy for a new payment request coming from subscription "{sid}"...',
 			[
 				'sid'               => $subscription_id,
-				'subscription'      => $subscription,
+				'subscription'      => (string) $subscription,
 				'payment_request'   => $payment_request,
 			]
 		);
@@ -162,7 +162,7 @@ class PaymentRequestProcessor implements HookProvider {
 				'Payment request for subscription "{sid}" handled by renewal strategy',
 				[
 					'sid'              => $subscription_id,
-					'subscription'     => $subscription,
+					'subscription'     => (string) $subscription,
 					'payment_request'  => $payment_request,
 				]
 			);
@@ -171,7 +171,7 @@ class PaymentRequestProcessor implements HookProvider {
 				'No renewal strategy could handle a new payment request coming from subscription "{sid}".',
 				[
 					'sid'                   => $subscription_id,
-					'subscription'          => $subscription,
+					'subscription'          => (string) $subscription,
 					'payment_request'       => $payment_request,
 				]
 			);
@@ -181,7 +181,7 @@ class PaymentRequestProcessor implements HookProvider {
 			'Recording recent payment request for subscription "{sid}"',
 			[
 				'sid'             => $subscription_id,
-				'subscription'    => $subscription,
+				'subscription'    => (string) $subscription,
 				'payment_request' => $payment_request,
 			]
 		);
@@ -195,7 +195,7 @@ class PaymentRequestProcessor implements HookProvider {
 			'Recorded recent payment request for subscription "{sid}"',
 			[
 				'sid'             => $subscription_id,
-				'subscription'    => $subscription,
+				'subscription'    => (string) $subscription,
 				'payment_request' => $payment_request,
 			]
 		);
@@ -207,7 +207,7 @@ class PaymentRequestProcessor implements HookProvider {
 			[
 				'prid'               => $payment_request->get_id(),
 				'sid'                => $subscription_id,
-				'subscription'       => $subscription,
+				'subscription'       => (string) $subscription,
 				'payment_request'    => $payment_request,
 			]
 		);

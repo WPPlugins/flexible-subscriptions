@@ -77,6 +77,34 @@ class SubscriptionCandidate {
 		$this->group = $group;
 	}
 
+	/**
+	 * For debug purpose only.
+	 *
+	 * @return string
+	 */
+	public function __toString(): string {
+		return json_encode(
+			[
+				'group'             => $this->get_group(),
+				'products'          => array_map(
+					static function ( SingularCartItem $item ) {
+						['product_id' => $product_id, 'quantity' => $quantity, 'total' => $total] = $item->to_array();
+						return [
+							'product_id' => $product_id,
+							'quantity'   => $quantity,
+							'total'      => $total,
+						];
+					},
+					$this->contents
+				),
+				'total'             => $this->get_total(),
+				'billing_frequency' => (string) $this->get_billing_frequency(),
+				'trial_duration'    => (string) $this->get_trial_duration(),
+				'expiration'        => (string) $this->get_expiration(),
+			]
+		);
+	}
+
 	public function add_item( SingularCartItem $item ): void {
 		$this->contents[]            = $item;
 		$this->cart->cart_contents[] = $item->to_array();

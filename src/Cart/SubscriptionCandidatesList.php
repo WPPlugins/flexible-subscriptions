@@ -30,4 +30,13 @@ final class SubscriptionCandidatesList implements \IteratorAggregate, \Countable
 	public function count(): int {
 		return count( $this->candidates );
 	}
+
+	public function __toString(): string {
+		return json_encode(
+			array_map(
+				static fn( SubscriptionCandidate $candidate ) => json_decode( (string) $candidate ),
+				$this->candidates
+			)
+		);
+	}
 }

@@ -45,7 +45,7 @@ class Schedule {
 				'Aborting payment schedule for subscription #{id} due to a zero-length billing interval. The subscription has been put on hold to prevent repeated charges.',
 				[
 					'id'           => $subscription->get_id(),
-					'subscription' => $subscription,
+					'subscription' => (string) $subscription,
 				]
 			);
 			$subscription->update_status( 'on-hold', __( 'Subscription put on hold by the system due to a configuration error (zero-length billing interval). Please check the subscription settings.', 'flexible-subscriptions' ) );
@@ -56,7 +56,7 @@ class Schedule {
 			'Scheduling payment request for subscription #{id} at "{stamp}"...',
 			[
 				'id'           => $subscription->get_id(),
-				'subscription' => $subscription,
+				'subscription' => (string) $subscription,
 				'stamp'        => $period->getEndDate()->format( 'c' ),
 				'period'       => $period,
 			]

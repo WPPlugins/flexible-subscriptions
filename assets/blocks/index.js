@@ -39,7 +39,7 @@ const OrderMetaForSubscriptions = ( { extensions, cart } ) => {
 	}
 
 	// Right now we only support one shipping method per full order.
-	const selectedShippingMethod = cart.shippingRates[0].shipping_rates.find(
+	const selectedShippingMethod = cart.shippingRates[0]?.shipping_rates?.find(
 		( rate ) => rate.selected === true
 	);
 

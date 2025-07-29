@@ -24,6 +24,10 @@ class VariableSubscriptionProduct extends \WC_Product_Variable implements Subscr
 	}
 
 	public function is_type( $type ) {
+		if ( 'variable' === $type || ( is_array( $type ) && in_array( 'variable', $type, true ) ) ) {
+			return true;
+		}
+
 		return parent::is_type( $this->rename_type( $type ) );
 	}
 

@@ -61,7 +61,7 @@ class SubscriptionCheckout implements HookProvider {
 			'Creating subscriptions from items in cart with order "{oid}"...',
 			[
 				'oid'               => $order->get_id(),
-				'candidates'        => $this->candidates,
+				'candidates'        => (string) $this->candidates,
 				'order'             => $order,
 			]
 		);
@@ -72,7 +72,7 @@ class SubscriptionCheckout implements HookProvider {
 				[
 					'gid'                   => $group,
 					'oid'                   => $order->get_id(),
-					'candidate'             => $candidate,
+					'candidate'             => (string) $candidate,
 					'order'                 => $order,
 				]
 			);
@@ -87,9 +87,9 @@ class SubscriptionCheckout implements HookProvider {
 					'sid'                   => $subscription->get_id(),
 					'gid'                   => $group,
 					'oid'                   => $order->get_id(),
-					'candidate'             => $candidate,
+					'candidate'             => (string) $candidate,
 					'order'                 => $order,
-					'subscription'          => $subscription,
+					'subscription'          => (string) $subscription,
 				]
 			);
 		}

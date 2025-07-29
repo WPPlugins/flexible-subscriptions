@@ -49,7 +49,7 @@ class CustomerActionsController implements HookProvider {
 				'Subscription "{sid}" belongs to another user.',
 				[
 					'sid'          => $subscription->get_id(),
-					'subscription' => $subscription,
+					'subscription' => (string) $subscription,
 				]
 			);
 			wp_safe_redirect( wp_get_referer() );
@@ -60,7 +60,7 @@ class CustomerActionsController implements HookProvider {
 			'Cancelling subscription "{sid}" on user request.',
 			[
 				'sid'          => $subscription->get_id(),
-				'subscription' => $subscription,
+				'subscription' => (string) $subscription,
 			]
 		);
 

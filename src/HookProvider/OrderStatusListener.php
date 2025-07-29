@@ -98,7 +98,7 @@ class OrderStatusListener implements HookProvider {
 				'oid'          => $order->get_id(),
 				'sid'          => $subscription->get_id(),
 				'order'        => $order,
-				'subscription' => $subscription,
+				'subscription' => (string) $subscription,
 				'order_status' => [
 					'previous' => $old_status,
 					'current'  => $new_status,
@@ -114,7 +114,7 @@ class OrderStatusListener implements HookProvider {
 					'oid'          => $order->get_id(),
 					'sid'          => $subscription->get_id(),
 					'order'        => $order,
-					'subscription' => $subscription,
+					'subscription' => (string) $subscription,
 					'order_status' => [
 						'previous' => $old_status,
 						'current'  => $new_status,
@@ -127,7 +127,7 @@ class OrderStatusListener implements HookProvider {
 				[
 					'sid'               => $subscription->get_id(),
 					'order'             => $order,
-					'subscription'      => $subscription,
+					'subscription'      => (string) $subscription,
 					'order_status'      => [
 						'previous' => $old_status,
 						'current'  => $new_status,
@@ -170,7 +170,7 @@ class OrderStatusListener implements HookProvider {
 					'Subscription "{sid}" sucessfully activated.',
 					[
 						'sid'                       => $subscription->get_id(),
-						'subscription'              => $subscription,
+						'subscription'              => (string) $subscription,
 						'order'                     => $order,
 					]
 				);
@@ -179,7 +179,7 @@ class OrderStatusListener implements HookProvider {
 					'Subscription "{sid}" does not require any action because it is already active.',
 					[
 						'sid'                       => $subscription->get_id(),
-						'subscription'              => $subscription,
+						'subscription'              => (string) $subscription,
 						'order'                     => $order,
 					]
 				);

@@ -29,7 +29,7 @@ class SubscriptionStatusListener implements HookProvider {
 			'Reacting to subscription "{sid}" status change...',
 			[
 				'sid'            => $subscription->get_id(),
-				'subscription'   => $subscription,
+				'subscription'   => (string) $subscription,
 				'current_status' => $subscription->get_status(),
 			]
 		);
@@ -42,7 +42,7 @@ class SubscriptionStatusListener implements HookProvider {
 					'Scheduled payment request for active subscription "{sid}".',
 					[
 						'sid'          => $subscription->get_id(),
-						'subscription' => $subscription,
+						'subscription' => (string) $subscription,
 					]
 				);
 			} catch ( \RuntimeException $e ) {
@@ -50,7 +50,7 @@ class SubscriptionStatusListener implements HookProvider {
 					'Failed to schedule payment request for active subscription "{sid}": {message}',
 					[
 						'sid'          => $subscription->get_id(),
-						'subscription' => $subscription,
+						'subscription' => (string) $subscription,
 						'message'      => $e->getMessage(),
 					]
 				);
@@ -61,7 +61,7 @@ class SubscriptionStatusListener implements HookProvider {
 				'Cancelled subscription "{sid}".',
 				[
 					'sid'          => $subscription->get_id(),
-					'subscription' => $subscription,
+					'subscription' => (string) $subscription,
 				]
 			);
 		} else {
@@ -69,7 +69,7 @@ class SubscriptionStatusListener implements HookProvider {
 				'Nothing to do for subscription "{sid}".',
 				[
 					'sid'          => $subscription->get_id(),
-					'subscription' => $subscription,
+					'subscription' => (string) $subscription,
 				]
 			);
 		}
