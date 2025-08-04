@@ -102,7 +102,7 @@ return [
 			static function () {
 				return WC()->payment_gateways();
 			}
-		),
+		)->lazy(),
 
 	/* Validator::class => autowire() */
 	/* 	->constructorParameter( */

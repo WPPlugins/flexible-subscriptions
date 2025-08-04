@@ -34,6 +34,7 @@
 	"require": {
 		"php": ">=7.4|^8",
 		"psr/log": "^1.1.4",
+		"ocramius/proxy-manager": "^2.13",
 		"wpdesk/wp-wpdesk-helper-override": "^1.1.0"
 	},
 	"require-dev": {
@@ -83,6 +84,6 @@
 			"url": "https://gitlab.wpdesk.dev/api/v4/group/wpdesk/-/packages/composer/"
 		}
 	},
-	"version": "1.6.4",
+	"version": "1.6.5",
 	"type": "wordpress-plugin"
 }
