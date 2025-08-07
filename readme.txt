@@ -4,9 +4,9 @@ Tags: woocommerce subscriptions, subscription, recurring, reorder, subscriptions
 Author URL: https://wpdesk.net/
 Donate link: https://wpdesk.net/
 Requires at least: 6.3
-Tested up to: 6.9
+Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.6.5
+Stable tag: 1.6.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,9 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.6 - 2025-08-07 =
+* Added support for WooCommerce 10.1
 
 = 1.6.5 – 2025-08-04 =
 * Deferred time of loading payment gateways. Too soon load caused particular payment gateways to not be available.
