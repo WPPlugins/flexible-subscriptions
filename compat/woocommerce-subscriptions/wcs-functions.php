@@ -47,3 +47,15 @@ if ( ! function_exists( 'wcs_get_subscription' ) ) {
 		return $subscription_object->get_id() ? $subscription_object : null;
 	}
 }
+
+if ( ! function_exists( 'wcs_get_subscriptions' ) ) {
+	/**
+	 * Get all subscriptions.
+	 *
+	 * @return WC_Subscription[] Array of WC_Subscription objects.
+	 */
+	function wcs_get_subscriptions( $args ) {
+		$finder = new SubscriptionFinder();
+		return $finder->find_all_by( $args );
+	}
+}

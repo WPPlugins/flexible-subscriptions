@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.6.6
+Stable tag: 1.6.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,10 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.7 - 2025-08-12 =
+* Improved method of lazy loading payment gateways. Previous solution could cause website disruptions.
+* Improved compatibility with WooCommerce Stripe Gateway.
 
 = 1.6.6 - 2025-08-07 =
 * Added support for WooCommerce 10.1

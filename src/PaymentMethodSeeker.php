@@ -8,17 +8,14 @@ use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 
 class PaymentMethodSeeker {
 
-	/** @var \WC_Payment_Gateways */
-	private $gateways;
-
-	public function __construct( \WC_Payment_Gateways $gateways ) {
-		$this->gateways = $gateways;
-	}
+	private ?\WC_Payment_Gateways $gateways = null;
 
 	/**
 	 * Check if provided gateway is actually available for subscription.
 	 */
 	public function available_gateway( string $gateway_id ): ?\WC_Payment_Gateway {
+		$this->initialize();
+
 		foreach ( $this->gateways->get_available_payment_gateways() as $gateway ) {
 			if ( $gateway_id === $gateway->id ) {
 				return $gateway;
@@ -30,6 +27,8 @@ class PaymentMethodSeeker {
 
 	/** @return array<string, string> */
 	public function get_valid_payment_methods( Subscription $subscription ): array {
+		$this->initialize();
+
 		$valid_gateways = [ 'manual' => __( 'Manual Renewal', 'flexible-subscriptions' ) ];
 
 		foreach ( $this->gateways->get_available_payment_gateways() as $gateway_id => $gateway ) {
@@ -44,6 +43,8 @@ class PaymentMethodSeeker {
 	}
 
 	public function get_payment_gateway( string $gateway_id ): ?\WC_Payment_Gateway {
+		$this->initialize();
+
 		foreach ( $this->gateways->payment_gateways() as $gateway ) {
 			if ( $gateway_id === $gateway->id ) {
 				return $gateway;
@@ -51,5 +52,9 @@ class PaymentMethodSeeker {
 		}
 
 		return null;
+	}
+
+	private function initialize(): void {
+		$this->gateways = WC()->payment_gateways();
 	}
 }

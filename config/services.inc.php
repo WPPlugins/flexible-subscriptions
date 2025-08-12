@@ -96,13 +96,7 @@ return [
 	OrderAdditionalInfo::class              => autowire()
 		->constructorParameter( 'renderer', get( 'renderer.front' ) ),
 
-	PaymentMethodSeeker::class              => autowire()
-		->constructorParameter(
-			'gateways',
-			static function () {
-				return WC()->payment_gateways();
-			}
-		)->lazy(),
+	PaymentMethodSeeker::class              => autowire(),
 
 	/* Validator::class => autowire() */
 	/* 	->constructorParameter( */
