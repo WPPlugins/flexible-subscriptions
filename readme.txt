@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.6.7
+Stable tag: 1.6.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,11 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.8 - 2025-08-21 =
+* Restored Flexible Subscriptions admin pages.
+* Improved localization for payment dates and gateways.
+* Fixed issue with block checkout displaying error.
 
 = 1.6.7 - 2025-08-12 =
 * Improved method of lazy loading payment gateways. Previous solution could cause website disruptions.

@@ -157,6 +157,10 @@ class Subscription extends \WC_Order {
 			return $this->get_payment_gateway()->get_title();
 		}
 
+		if ( $this->is_manual() ) {
+			return __( 'Manual Renewal', 'flexible-subscriptions' );
+		}
+
 		return $this->get_payment_method_title();
 	}
 

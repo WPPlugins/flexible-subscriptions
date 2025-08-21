@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.6.7\n"
+"Project-Id-Version: Flexible Subscriptions 1.6.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-08-12T11:02:40+00:00\n"
+"POT-Creation-Date: 2025-08-21T12:54:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-subscriptions\n"
@@ -290,31 +290,31 @@ msgstr[1] ""
 msgid "Check user's subscriptions here."
 msgstr ""
 
-#: src/HookProvider/Admin/PluginLinks.php:30
+#: src/HookProvider/Admin/PluginLinks.php:32
 msgid "Start here"
 msgstr ""
 
-#: src/HookProvider/Admin/PluginLinks.php:31
+#: src/HookProvider/Admin/PluginLinks.php:33
 #: src/HookProvider/Admin/SettingsPage.php:31
 #: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:188
 msgid "Settings"
 msgstr ""
 
-#: src/HookProvider/Admin/PluginLinks.php:32
+#: src/HookProvider/Admin/PluginLinks.php:34
 msgid "https://wpdesk.link/sub-docs"
 msgstr ""
 
-#: src/HookProvider/Admin/PluginLinks.php:32
+#: src/HookProvider/Admin/PluginLinks.php:34
 #: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:184
 msgid "Docs"
 msgstr ""
 
-#: src/HookProvider/Admin/PluginLinks.php:33
+#: src/HookProvider/Admin/PluginLinks.php:35
 #: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:181
 msgid "Support"
 msgstr ""
 
-#: src/HookProvider/Admin/PluginLinks.php:34
+#: src/HookProvider/Admin/PluginLinks.php:36
 msgid "Add-on"
 msgstr ""
 
@@ -386,8 +386,8 @@ msgstr ""
 #: templates/myaccount/my-subscriptions.php:40
 #: templates/myaccount/payment-requests.php:22
 #: templates/myaccount/payment-requests.php:71
-#: templates/myaccount/related-subscriptions.php:20
-#: templates/myaccount/related-subscriptions.php:35
+#: templates/myaccount/related-subscriptions.php:21
+#: templates/myaccount/related-subscriptions.php:36
 #: templates/myaccount/view-subscription.php:25
 msgid "Status"
 msgstr ""
@@ -396,7 +396,7 @@ msgstr ""
 #: src/HookProvider/Product/SubscriptionProductType.php:25
 #: src/HookProvider/SubscriptionOrderType.php:29
 #: templates/myaccount/my-subscriptions.php:25
-#: templates/myaccount/related-subscriptions.php:19
+#: templates/myaccount/related-subscriptions.php:20
 msgid "Subscription"
 msgstr ""
 
@@ -709,6 +709,7 @@ msgid "Deactivate WooCommerce Subscriptions"
 msgstr ""
 
 #: src/PaymentMethodSeeker.php:32
+#: src/Subscription/Subscription.php:161
 msgid "Manual Renewal"
 msgstr ""
 
@@ -766,13 +767,13 @@ msgid "Payment status marked complete."
 msgstr ""
 
 #. translators: 1: old order status 2: new order status
-#: src/Subscription/Subscription.php:492
+#: src/Subscription/Subscription.php:496
 #, php-format
 msgid "Order status changed from %1$s to %2$s."
 msgstr ""
 
 #. translators: %s: new order status
-#: src/Subscription/Subscription.php:496
+#: src/Subscription/Subscription.php:500
 #, php-format
 msgid "Order status set to %s."
 msgstr ""
@@ -1052,7 +1053,7 @@ msgstr ""
 #: templates/admin/subscription/metabox/related-orders.php:80
 #: templates/myaccount/my-subscriptions.php:28
 #: templates/myaccount/payment-requests.php:23
-#: templates/myaccount/related-subscriptions.php:22
+#: templates/myaccount/related-subscriptions.php:23
 #: templates/myaccount/view-subscription.php:122
 msgctxt "table heading"
 msgid "Total"
@@ -1062,7 +1063,7 @@ msgstr ""
 #: templates/admin/subscription/metabox/related-orders.php:91
 #: templates/myaccount/my-subscriptions.php:38
 #: templates/myaccount/payment-requests.php:44
-#: templates/myaccount/related-subscriptions.php:32
+#: templates/myaccount/related-subscriptions.php:33
 #, php-format
 msgctxt "hash before order number"
 msgid "#%s"
@@ -1209,7 +1210,7 @@ msgid "Shipment every %s"
 msgstr ""
 
 #: templates/checkout/recurring-totals.php:35
-#: assets/blocks/index.js:170
+#: assets/blocks/index.js:171
 #: assets/dist/index.js:10
 msgid "Total due today"
 msgstr ""
@@ -1272,14 +1273,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/myaccount/my-subscriptions.php:27
-#: templates/myaccount/related-subscriptions.php:21
-#: templates/myaccount/related-subscriptions.php:38
+#: templates/myaccount/related-subscriptions.php:22
+#: templates/myaccount/related-subscriptions.php:39
 msgctxt "table heading"
 msgid "Next payment"
 msgstr ""
 
 #: templates/myaccount/my-subscriptions.php:37
-#: templates/myaccount/related-subscriptions.php:30
+#: templates/myaccount/related-subscriptions.php:31
 msgid "ID"
 msgstr ""
 
@@ -1290,14 +1291,14 @@ msgstr ""
 
 #: templates/myaccount/my-subscriptions.php:49
 #: templates/myaccount/payment-requests.php:74
-#: templates/myaccount/related-subscriptions.php:47
+#: templates/myaccount/related-subscriptions.php:42
 msgctxt "Used in data attribute. Escaped"
 msgid "Total"
 msgstr ""
 
 #: templates/myaccount/my-subscriptions.php:53
 #: templates/myaccount/payment-requests.php:103
-#: templates/myaccount/related-subscriptions.php:51
+#: templates/myaccount/related-subscriptions.php:46
 msgctxt "view a subscription"
 msgid "View"
 msgstr ""
@@ -1332,7 +1333,7 @@ msgctxt "pay for a subscription"
 msgid "Pay"
 msgstr ""
 
-#: templates/myaccount/related-subscriptions.php:13
+#: templates/myaccount/related-subscriptions.php:14
 msgid "Related subscriptions"
 msgstr ""
 
@@ -1780,7 +1781,7 @@ msgid "Free"
 msgstr ""
 
 #. translators: %s is the subscription price to pay immediately (e.g. "$10").
-#: assets/blocks/index.js:181
+#: assets/blocks/index.js:182
 #: assets/dist/index.js:13
 #, js-format
 msgid "%s due today"

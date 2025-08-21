@@ -4,6 +4,7 @@
  */
 
 use WPDesk\FlexibleSubscriptions\Subscription\Utils\Status;
+use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Format\Date\HumanFriendlyFormat;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -36,13 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php echo esc_html( Status::nice_name( $subscription->get_status() ) ); ?>
 				</td>
 				<td class="subscription-next-payment order-date woocommerce-orders-table__cell woocommerce-orders-table__cell-subscription-next-payment woocommerce-orders-table__cell-order-date" data-title="<?php echo esc_attr_x( 'Next payment', 'table heading', 'flexible-subscriptions' ); ?>">
-				<?php
-				if ( $current_period->getEndDate() ) {
-					echo esc_html( $current_period->getEndDate()->format( get_option( 'date_format' ) ) );
-				} else {
-					echo '-';
-				}
-				?>
+				<?php echo $current_period->getEndDate() ? esc_html( new HumanFriendlyFormat( $current_period->getEndDate() ) ) : '-'; ?>
 				</td>
 				<td class="subscription-total order-total woocommerce-orders-table__cell woocommerce-orders-table__cell-subscription-total woocommerce-orders-table__cell-order-total" data-title="<?php echo esc_attr_x( 'Total', 'Used in data attribute. Escaped', 'flexible-subscriptions' ); ?>">
 					<?php echo wp_kses_post( $subscription->get_formatted_order_total() ); ?>

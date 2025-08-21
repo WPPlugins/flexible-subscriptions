@@ -165,7 +165,8 @@ registerPlugin( 'flexible-subscriptions', {
 registerCheckoutFilters( 'flexible-subscriptions', {
 	totalLabel: ( originalLabel, { flexibleSubscriptions } ) => {
 		const { future_subscriptions: futureSubscriptions } =
-			flexibleSubscriptions;
+			flexibleSubscriptions || {};
+
 		return futureSubscriptions?.length > 0
 			? __( 'Total due today', 'flexible-subscriptions' )
 			: originalLabel;
