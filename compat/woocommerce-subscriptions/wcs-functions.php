@@ -59,3 +59,30 @@ if ( ! function_exists( 'wcs_get_subscriptions' ) ) {
 		return $finder->find_all_by( $args );
 	}
 }
+
+if ( ! function_exists( 'wcs_get_canonical_product_id' ) ) {
+	/**
+	 * Get the variation ID for variation items or the product ID for non-variation items.
+	 *
+	 * When acting on cart items or order items, Subscriptions often needs to use an item's canonical product ID. For
+	 * items representing a variation, that means the 'variation_id' value, if the item is not a variation, that means
+	 * the 'product_id value. This function helps save keystrokes on the idiom to check if an item is to a variation or not.
+	 *
+	 * @param array or object $item Either a cart item, order/subscription line item, or a product.
+	 */
+	function wcs_get_canonical_product_id( $item_or_product ) {
+		if ( $item_or_product instanceof \WC_Product ) {
+			return $item_or_product->get_id();
+		}
+
+		if ( $item_or_product instanceof \WC_Order_Item ) {
+			return ( $item_or_product->get_variation_id() ) ? $item_or_product->get_variation_id() : $item_or_product->get_product_id();
+		}
+
+		if ( is_array( $item_or_product ) ) {
+			return ( $item_or_product['variation_id'] ) ? $item_or_product['variation_id'] : $item_or_product['product_id'];
+		}
+
+		return 0;
+	}
+}

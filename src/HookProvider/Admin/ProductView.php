@@ -71,10 +71,6 @@ class ProductView implements HookProvider {
 	public function variable_pricing_fields( $loop, $_, $variation ): void {
 		$variation_product = wc_get_product( $variation );
 
-		if ( ! $variation_product instanceof SubscriptionProductVariation ) {
-			return;
-		}
-
 		$product_wrapper = new SubscriptionProductWrapper( $variation_product );
 		$this->renderer->output_render(
 			'product/variable-pricing-fields',
@@ -92,10 +88,6 @@ class ProductView implements HookProvider {
 	 */
 	public function variable_general_fields( $loop, $_, $variation ): void {
 		$variation_product = wc_get_product( $variation );
-
-		if ( ! $variation_product instanceof SubscriptionProductVariation ) {
-			return;
-		}
 
 		$product_wrapper = new SubscriptionProductWrapper( $variation_product );
 		$this->renderer->output_render(

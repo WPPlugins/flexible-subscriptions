@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.6.8\n"
+"Project-Id-Version: Flexible Subscriptions 1.6.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-08-21T12:54:02+00:00\n"
+"POT-Creation-Date: 2025-09-11T11:21:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-subscriptions\n"
@@ -63,6 +63,38 @@ msgstr ""
 #, php-format
 msgid "Subscription payment method changed from %1$s to %2$s by customer."
 msgstr ""
+
+#. translators: placeholder is number of days. (e.g. "Bill this every day / 4 days")
+#: compat/woocommerce-subscriptions/wcs-time-functions.php:18
+msgctxt "Subscription billing period."
+msgid "day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: placeholder is number of weeks. (e.g. "Bill this every week / 4 weeks")
+#: compat/woocommerce-subscriptions/wcs-time-functions.php:20
+msgctxt "Subscription billing period."
+msgid "week"
+msgid_plural "%s weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: placeholder is number of months. (e.g. "Bill this every month / 4 months")
+#: compat/woocommerce-subscriptions/wcs-time-functions.php:22
+msgctxt "Subscription billing period."
+msgid "month"
+msgid_plural "%s months"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: placeholder is number of years. (e.g. "Bill this every year / 4 years")
+#: compat/woocommerce-subscriptions/wcs-time-functions.php:24
+msgctxt "Subscription billing period."
+msgid "year"
+msgid_plural "%s years"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Admin/Settings/AccountTab.php:19
 msgid "Account endpoints"

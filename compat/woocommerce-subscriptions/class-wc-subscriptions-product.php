@@ -2,6 +2,7 @@
 
 use WPDesk\FlexibleSubscriptions\Product\SubscriptionProduct;
 use WPDesk\FlexibleSubscriptions\Product\SubscriptionProductWrapper;
+use WPDesk\FlexibleSubscriptions\Formatting\Price\ProductFullPrice;
 
 if ( class_exists( 'WC_Subscriptions_Product' ) ) {
 	return;
@@ -71,5 +72,55 @@ class WC_Subscriptions_Product {
 		}
 
 		return null;
+	}
+
+	/**
+	 * Returns a string representing the details of the subscription.
+	 *
+	 * For example "$20 per Month for 3 Months with a $10 sign-up fee".
+	 *
+	 * @param WC_Product|int $product A WC_Product object or ID of a WC_Product.
+	 * @param array $inclusions An associative array of flags to indicate how to calculate the price and what to include, values:
+	 *    'tax_calculation'     => false to ignore tax, 'include_tax' or 'exclude_tax' To indicate that tax should be added or excluded respectively
+	 *    'subscription_length' => true to include subscription's length (default) or false to exclude it
+	 *    'sign_up_fee'         => true to include subscription's sign up fee (default) or false to exclude it
+	 *    'price'               => string a price to short-circuit the price calculations and use in a string for the product
+	 * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
+	 */
+	public static function get_price_string( $product, $include = [] ) {
+		return (string) new ProductFullPrice( self::get_fsb_product_wrapper( $product ) );
+	}
+
+	/**
+	 * Returns the subscription interval for a product, if it's a subscription.
+	 *
+	 * @param mixed $product A WC_Product object or product ID
+	 * @return int An integer representing the subscription interval, or 1 if the product is not a subscription or there is no interval
+	 * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
+	 */
+	public static function get_interval( $product ) {
+		return self::get_fsb_product_wrapper( $product )->get_payment_interval() ?: 1;
+	}
+
+	/**
+	 * Returns the length of a subscription product, if it is a subscription.
+	 *
+	 * @param mixed $product A WC_Product object or product ID
+	 * @return int An integer representing the length of the subscription, or 0 if the product is not a subscription or the subscription continues for perpetuity
+	 * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
+	 */
+	public static function get_length( $product ) {
+		return self::get_fsb_product_wrapper( $product )->get_length() ?: 0;
+	}
+
+	/**
+	 * Returns the subscription period for a product, if it's a subscription.
+	 *
+	 * @param mixed $product A WC_Product object or product ID
+	 * @return string A string representation of the period, either Day, Week, Month or Year, or an empty string if product is not a subscription.
+	 * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
+	 */
+	public static function get_period( $product ) {
+		return self::get_fsb_product_wrapper( $product )->get_payment_period() ?: '';
 	}
 }

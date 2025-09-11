@@ -17,6 +17,7 @@ trait ProductTypeRenameTrait {
 		$rename = [
 			'subscription'           => 'fsb-subscription',
 			'subscription_variation' => 'fsb_subscription_variation',
+			'variable-subscription'  => 'fsb-variable-subscription',
 		];
 
 		return array_map( fn( $t ) => $rename[ $t ] ?? $t, (array) $type );

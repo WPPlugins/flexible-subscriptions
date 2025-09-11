@@ -24,16 +24,18 @@ require __DIR__ . '/class-wc-subscriptions.php';
 require __DIR__ . '/class-wcs-early-renewal-manager.php';
 require __DIR__ . '/class-wcs-retry-manager.php';
 require __DIR__ . '/class-wcs-retry-store.php';
+require __DIR__ . '/wcs-compatibility-functions.php';
 require __DIR__ . '/wcs-functions.php';
 require __DIR__ . '/wcs-order-functions.php';
 require __DIR__ . '/wcs-renewal-functions.php';
 require __DIR__ . '/wcs-resubscribe-functions.php';
 require __DIR__ . '/wcs-switch-functions.php';
+require __DIR__ . '/wcs-time-functions.php';
 require __DIR__ . '/wcs-user-functions.php';
 
 $fsb_subscription_candidates = $__fsb_compatibility_container->get( \WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidatesList::class );
 
-if ( ! class_exists( 'WC_Subscriptions_Cart' ) ) {
+if ( class_exists( 'WC_Subscriptions_Cart' ) ) {
 	WC_Subscriptions_Cart::initialize( $fsb_subscription_candidates );
 }
 
