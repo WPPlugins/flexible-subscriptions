@@ -113,7 +113,7 @@ class SubscriptionProductWrapper {
 	}
 
 	public function get_signup_fee() {
-		return $this->get_meta( '_fsb_subscription_sign_up_fee' );
+		return $this->get_meta( '_fsb_subscription_sign_up_fee', 0 );
 	}
 
 	public function set_singup_fee( $fee ): void {

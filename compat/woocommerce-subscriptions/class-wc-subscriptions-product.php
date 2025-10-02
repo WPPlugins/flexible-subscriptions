@@ -88,7 +88,7 @@ class WC_Subscriptions_Product {
 	 * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
 	 */
 	public static function get_price_string( $product, $include = [] ) {
-		return (string) new ProductFullPrice( self::get_fsb_product_wrapper( $product ) );
+		return (string) new ProductFullPrice( self::get_fsb_product_wrapper( $product ), $include );
 	}
 
 	/**
@@ -121,6 +121,18 @@ class WC_Subscriptions_Product {
 	 * @since 1.0.0 - Migrated from WooCommerce Subscriptions v1.0
 	 */
 	public static function get_period( $product ) {
-		return self::get_fsb_product_wrapper( $product )->get_payment_period() ?: '';
+		$period = self::get_fsb_product_wrapper( $product )->get_payment_period();
+
+		switch ( strtoupper( $period ) ) {
+			case 'D':
+				return 'day';
+			case 'W':
+				return 'week';
+			case 'Y':
+				return 'year';
+			case 'M':
+			default:
+				return 'month';
+		}
 	}
 }

@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.6.9
+Stable tag: 1.6.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -181,6 +181,9 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.10 - 2025-10-02 =
+* Improved WooCommerce Subscriptions compatibility for Custom Price extension.
 
 = 1.6.9 - 2025-09-11 =
 * Improved compatibility with Custom Price for WooCommerce.

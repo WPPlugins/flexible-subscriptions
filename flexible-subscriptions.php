@@ -3,15 +3,15 @@
  * Plugin Name: Flexible Subscriptions
  * Plugin URI: https://www.wpdesk.net/products/flexible-subscriptions/
  * Description: Flexible Subscriptions is a WooCommerce extension that allows you to create flexible subscription products.
- * Version: 1.6.9
+ * Version: 1.6.10
  * Author: WP Desk
  * Author URI: https://www.wpdesk.net/
  * Text Domain: flexible-subscriptions
  * Domain Path: /lang/
  * Requires at least: 6.4
  * Tested up to: 6.8
- * WC requires at least: 9.7
- * WC tested up to: 10.1
+ * WC requires at least: 9.8
+ * WC tested up to: 10.2
  * License: GPL v2 or later
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce

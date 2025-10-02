@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.6.9\n"
+"Project-Id-Version: Flexible Subscriptions 1.6.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-09-11T11:21:53+00:00\n"
+"POT-Creation-Date: 2025-10-02T07:43:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-subscriptions\n"
@@ -172,14 +172,14 @@ msgstr ""
 
 #. translators: 1$: recurring amount, 2$: subscription period (e.g. "month" or "3 months") (e.g. "$15 / month" or "$15 every 2nd month").
 #: src/Formatting/Price/CartTotals.php:48
-#: src/Formatting/Price/ProductFullPrice.php:34
+#: src/Formatting/Price/ProductFullPrice.php:46
 #, php-format
 msgid "%1$s every %2$s"
 msgstr ""
 
 #. translators: 1$: subscription string (e.g. "$10 up front then $5 on March 23rd every 3rd year"), 2$: length (e.g. "4 years").
 #: src/Formatting/Price/CartTotals.php:57
-#: src/Formatting/Price/ProductFullPrice.php:46
+#: src/Formatting/Price/ProductFullPrice.php:64
 #: src/Formatting/Price/VariableProductEnhancedPrice.php:45
 #, php-format
 msgid "%1$s for %2$s"
@@ -200,14 +200,14 @@ msgid "%1$s / %2$s"
 msgstr ""
 
 #. translators: 1$: subscription string (e.g. "$15 on March 15th every 3 years for 6 years"), 2$: trial length (e.g.: "with 4 months free trial").
-#: src/Formatting/Price/ProductFullPrice.php:56
+#: src/Formatting/Price/ProductFullPrice.php:74
 #: src/Formatting/Price/VariableProductEnhancedPrice.php:55
 #, php-format
 msgid "%1$s with %2$s free trial"
 msgstr ""
 
 #. translators: 1$: subscription string (e.g. "$15 on March 15th every 3 years for 6 years with 2 months free trial"), 2$: signup fee price (e.g. "and a $30 sign-up fee").
-#: src/Formatting/Price/ProductFullPrice.php:62
+#: src/Formatting/Price/ProductFullPrice.php:80
 #: src/Formatting/Price/VariableProductEnhancedPrice.php:61
 #, php-format
 msgid "%1$s and a %2$s sign-up fee"
