@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.6.10
+Stable tag: 1.6.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,10 @@ Yes. It's possible to extend the plugin options with new features. You can check
 
 Yes. You can use [Flexible Product Fields  – a free product field customizer for WooCommerce](https://wordpress.org/plugins/flexible-product-fields/).
 
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the Flexible Subscriptions plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/118f101c-cd17-4e11-8d26-30007df0f4a0). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
 == Screenshots ==
 
 1. Subscription settings.
@@ -181,6 +185,9 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.11 - 2025-10-09 =
+* Added Patchstack Vulnerability Disclosure Program.
 
 = 1.6.10 - 2025-10-02 =
 * Improved WooCommerce Subscriptions compatibility for Custom Price extension.
