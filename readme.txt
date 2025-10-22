@@ -1,12 +1,12 @@
 === Flexible Subscriptions ===
 Contributors: wpdesk,bartj
 Tags: woocommerce subscriptions, subscription, recurring, reorder, subscriptions
-Author URL: https://wpdesk.net/
-Donate link: https://wpdesk.net/
+Author URL: https://wpdesk.net/sk/flexible-subscriptions-rm-author
+Donate link: https://wpdesk.net/sk/flexible-subscriptions-rm-donate
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.6.11
+Stable tag: 1.6.12
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,7 @@ Do you want to sell subscriptions in WooCommerce? The **Flexible Subscriptions f
 
 You do not need a special subscription or recurring payments app for WooCommerce. The plugin is equipped with the above features so just need WordPress and WooCommerce to start using it.
 
-You may see all features in the [**plugin documentation**](https://wpdesk.net/docs/flexible-subscriptions-for-woocommerce/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs).
+You may see all features in the [**plugin documentation**](https://wpdesk.net/sk/flexible-subscriptions-rm-docs).
 
 ### What does Flexible Subscriptions for WooCommerce do?
 
@@ -74,13 +74,13 @@ In short, the plugin lets you sell subscriptions in WooCommerce. You may sell co
 
 ### Documentation
 
-[**The Flexible Subscriptions for WooCommerce plugin documentation**](https://wpdesk.net/docs/flexible-subscriptions-for-woocommerce/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs)
+[**The Flexible Subscriptions for WooCommerce plugin documentation**](https://wpdesk.net/sk/flexible-subscriptions-rm-docs)
 
 ### Help and support
 
 For support requests, please use the [**official plugin forums**](https://wordpress.org/support/plugin/flexible-subscriptions/) at WP.org.
 
-If you’re looking for faster support via email, we encourage you to [**purchase All Plugins Bundle**](https://wpdesk.net/products/all-plugins-bundle-1-site/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=bundle) to get more plugins and 1-on-1 priority email support.
+If you’re looking for faster support via email, we encourage you to [**purchase All Plugins Bundle**](https://wpdesk.net/sk/flexible-subscriptions-rm-bundle) to get more plugins and 1-on-1 priority email support.
 
 ### Is there a PRO version?
 
@@ -90,9 +90,9 @@ Core functionalities are free forever. However, we plan to create the plugin pai
 
 Currently, there are three paid add-ons for the Flexible Subscriptions plugin which come with new options.
 
-– [Flexible Subscriptions Recurring Shipping](https://wpdesk.net/products/flexible-subscriptions-recurring-shipping/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=recurring-shipping) – to manage shipping independently from the subscription's billing cycles
-– [Flexible Subscriptions Payment Retry](https://wpdesk.net/products/flexible-subscriptions-payment-retry/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=payment-retry) – allows automatic payment attempts and email notifications after a failed payment for subscriptions
-– [Flexible Subscriptions Stock Management](https://wpdesk.link/flexible-subscriptions-stock-readme) – to cancel subscriptions based on product stock (with email notifications)
+– [Flexible Subscriptions Recurring Shipping](https://wpdesk.net/sk/flexible-subscriptions-rm-recurring) – to manage shipping independently from the subscription's billing cycles
+– [Flexible Subscriptions Payment Retry](https://wpdesk.net/sk/flexible-subscriptions-rm-retry) – allows automatic payment attempts and email notifications after a failed payment for subscriptions
+– [Flexible Subscriptions Stock Management](https://wpdesk.net/sk/flexible-subscriptions-stock-readme) – to cancel subscriptions based on product stock (with email notifications)
 
 = Is it possible to add custom fields for subscriptions? =
 
@@ -100,7 +100,7 @@ Yes. You can use [Flexible Product Fields  – a free product field customizer f
 
 ### Help us improve Flexible Subscriptions!
 
-If you have any feature requests or ideas on how to improve the plugin, [**please send us your idea &rarr;**](https://wpdesk.net/get-support/?subject=Feature&utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=ideas)
+If you have any feature requests or ideas on how to improve the plugin, [**please send us your idea &rarr;**](https://wpdesk.net/sk/flexible-subscriptions-rm-support)
 
 == Installation ==
 
@@ -112,7 +112,7 @@ If you have any feature requests or ideas on how to improve the plugin, [**pleas
 
 == Data use policy ==
 
-Learn about [Use of Data Policy by WP Desk Plugins](https://wpdesk.net/terms-conditions/privacy-policy-use-of-data-collected-by-wp-desk-plugins/?utm_source=wporg&utm_medium=link&utm_campaign=data-use-policy)
+Learn about [Use of Data Policy by WP Desk Plugins](https://wpdesk.net/sk/flexible-subscriptions-rm-privacy)
 
 == Frequently Asked Questions ==
 
@@ -120,7 +120,7 @@ Learn about [Use of Data Policy by WP Desk Plugins](https://wpdesk.net/terms-con
 
 Not at all! It only takes a few minutes to activate the plugin and start selling subscriptions in WooCommerce. The plugin is based on WooCommerce products so you will set everything for a subscription on the product edit screen. If you encounter any problems, let us know.
 
-You can also read the [**plugin documentation**](https://wpdesk.net/docs/flexible-subscriptions-for-woocommerce/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs).
+You can also read the [**plugin documentation**](https://wpdesk.net/sk/flexible-subscriptions-rm-docs).
 
 = Do you provide support? =
 
@@ -140,19 +140,19 @@ Not at all! No coding skills are required. The plugin is simple and lets you sta
 
 = Where can I read more about Flexible Subscriptions for WooCommerce? =
 
-First, you may check out the [**documentation**](https://wpdesk.net/docs/flexible-subscriptions-for-woocommerce/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=docs). Then, you can also read some articles about the plugin on the [**WP Desk's blog**](https://wpdesk.net/?s=flexible-subscriptions&utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=blog).
+First, you may check out the [**documentation**](https://wpdesk.net/sk/flexible-subscriptions-rm-docs). Then, you can also read some articles about the plugin on the [**WP Desk's blog**](https://wpdesk.net/?s=flexible-subscriptions&utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=blog).
 
 You may check out the following article:
 
-– [Subscriptions and recurring payments in WooCommerce (free)](https://wpdesk.net/blog/subscriptions-recurring-payments/)
+– [Subscriptions and recurring payments in WooCommerce (free)](https://wpdesk.net/sk/flexible-subscriptions-rm-rec-docs/)
 
 = Are there any add-ons or PRO support? =
 
 Yes. It's possible to extend the plugin options with new features. You can check out the following add-ons that come with professional email support and updates.
 
-– [Flexible Subscriptions Recurring Shipping](https://wpdesk.net/products/flexible-subscriptions-recurring-shipping/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=recurring-shipping) – independent shipping cycles
-– [Flexible Subscriptions Payment Retry](https://wpdesk.net/products/flexible-subscriptions-payment-retry/?utm_source=wporg&utm_medium=readme&utm_campaign=flexible-subscriptions&utm_content=payment-retry) – automatic payment attempts and email notifications after failed payments
-– [Flexible Subscriptions Stock Management](https://wpdesk.link/flexible-subscriptions-stock-readme) – to cancel subscriptions automatically based on product stock with email notifications
+– [Flexible Subscriptions Recurring Shipping](https://wpdesk.net/sk/flexible-subscriptions-rm-recurring) – independent shipping cycles
+– [Flexible Subscriptions Payment Retry](https://wpdesk.net/sk/flexible-subscriptions-rm-retry) – automatic payment attempts and email notifications after failed payments
+– [Flexible Subscriptions Stock Management](https://wpdesk.net/sk/flexible-subscriptions-stock-readme) – to cancel subscriptions automatically based on product stock with email notifications
 
 = Is it possible to add custom fields for subscriptions? =
 
@@ -185,6 +185,9 @@ Please report security bugs found in the source code of the Flexible Subscriptio
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.12 - 2025-10-22 =
+* Changed plugin links
 
 = 1.6.11 - 2025-10-09 =
 * Added Patchstack Vulnerability Disclosure Program.

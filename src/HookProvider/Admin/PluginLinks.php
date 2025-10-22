@@ -26,12 +26,12 @@ class PluginLinks implements HookProvider {
 	 */
 	public function __invoke( $links ) {
 		$locale     = get_user_locale();
-		$add_on_url = $locale === 'pl_PL' ? 'https://www.wpdesk.pl/sklep/flexible-subscriptions-cykliczna-wysylka/?utm_source=wp-admin-plugins&utm_medium=quick-link&utm_campaign=flexible-subscriptions-addon-upgrade-link&utm_content=plugin-addon' : 'https://wpdesk.net/products/flexible-subscriptions-recurring-shipping/?utm_source=wp-admin-plugins&utm_medium=quick-link&utm_campaign=flexible-subscriptions-addon-upgrade-link&utm_content=plugin-addon';
+		$add_on_url = $locale === 'pl_PL' ? 'https://www.wpdesk.pl/sk/flexible-subscriptions-addon-pl' : 'https://wpdesk.net/sk/flexible-subscriptions-addon-en';
 		return array_merge(
 			[
 				'<a style="font-weight: bold; color: #007050" href="' . menu_page_url( 'wpdesk-marketing-flexible-subscriptions', false ) . '">' . \esc_html__( 'Start here', 'flexible-subscriptions' ) . '</a>',
 				'<a href="' . menu_page_url( 'fsb-settings', false ) . '">' . \esc_html__( 'Settings', 'flexible-subscriptions' ) . '</a>',
-				'<a target="_blank" href="' . __( 'https://wpdesk.link/sub-docs', 'flexible-subscriptions' ) . '">' . \esc_html__( 'Docs', 'flexible-subscriptions' ) . '</a>',
+				'<a target="_blank" href="' . __( 'https://wpdesk.net/sk/flexible-subscriptions-docs-en', 'flexible-subscriptions' ) . '">' . \esc_html__( 'Docs', 'flexible-subscriptions' ) . '</a>',
 				'<a target="_blank" href="https://wordpress.org/support/plugin/flexible-subscriptions/">' . \esc_html__( 'Support', 'flexible-subscriptions' ) . '</a>',
 				'<a style="font-weight: bold; color: #FF9743" target="_blank" href="' . $add_on_url . '">' . \esc_html__( 'Add-on', 'flexible-subscriptions' ) . ' &rarr;</a>',
 			],

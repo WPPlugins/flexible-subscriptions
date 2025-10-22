@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 return array (
   'Name' => 'Flexible Subscriptions',
-  'PluginURI' => 'https://www.wpdesk.net/products/flexible-subscriptions/',
-  'Version' => '1.6.11',
+  'PluginURI' => 'https://www.wpdesk.net/sk/flexible-subscriptions-plugin/',
+  'Version' => '1.6.12',
   'Author' => 'WP Desk',
-  'AuthorURI' => 'https://www.wpdesk.net/',
+  'AuthorURI' => 'https://www.wpdesk.net/sk/flexible-subscriptions-author/',
   'TextDomain' => 'flexible-subscriptions',
   'DomainPath' => '/lang/',
   'RequiresWP' => '6.4',
