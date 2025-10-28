@@ -191,6 +191,7 @@ class PaymentRequestProcessor implements HookProvider {
 
 		$subscription->record_payment_request( $payment_request );
 		$payment_request->add_meta_data( '_fsb_order_type', 'renewal', true );
+		$payment_request->add_meta_data( '_subscription_renewal', $subscription_id, false );
 		$this->logger->debug(
 			'Recorded recent payment request for subscription "{sid}"',
 			[

@@ -95,6 +95,7 @@ class ComposerStaticInitFlexibleSubscriptions
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\ProductView' => __DIR__ . '/../..' . '/src/HookProvider/Admin/ProductView.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\QueryEnhancement' => __DIR__ . '/../..' . '/src/HookProvider/Admin/QueryEnhancement.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\RelatedSubscription' => __DIR__ . '/../..' . '/src/HookProvider/Admin/RelatedSubscription.php',
+        'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\RenewalMetaBackfill' => __DIR__ . '/../..' . '/src/HookProvider/Admin/RenewalMetaBackfill.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\SettingsPage' => __DIR__ . '/../..' . '/src/HookProvider/Admin/SettingsPage.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\SubscriptionColumns' => __DIR__ . '/../..' . '/src/HookProvider/Admin/SubscriptionColumns.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\SubscriptionEditedMessages' => __DIR__ . '/../..' . '/src/HookProvider/Admin/SubscriptionEditedMessages.php',

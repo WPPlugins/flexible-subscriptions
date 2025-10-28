@@ -186,6 +186,10 @@ Please report security bugs found in the source code of the Flexible Subscriptio
 
 == Changelog ==
 
+= 1.6.x - 2025-10-xx =
+* Improved compatibility with various payment gateways.
+* Changed the display of subscription product periods to always show full time as is, eg. 'every 80 days'. Previously, the period was exchanged to month periods, but this was not intuitive to users.
+
 = 1.6.12 - 2025-10-22 =
 * Changed plugin links
 

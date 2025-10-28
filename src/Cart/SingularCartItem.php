@@ -46,6 +46,13 @@ class SingularCartItem {
 	private $line_tax;
 
 	/**
+	 * Store any additional cart item data provided by integrations so it can be restored later.
+	 *
+	 * @var array<string,mixed>
+	 */
+	private array $extra;
+
+	/**
 	 * @param float|int $quantity WC can pass quantity as float.
 	 * @param array<int,mixed> $line_tax_data
 	 * @param array<int,mixed> $variation
@@ -61,7 +68,8 @@ class SingularCartItem {
 		float $line_subtotal = 0,
 		float $line_subtotal_tax = 0,
 		float $line_total = 0,
-		float $line_tax = 0
+		float $line_tax = 0,
+		array $extra = []
 	) {
 		$this->key               = $key;
 		$this->product_id        = $product_id;
@@ -74,12 +82,29 @@ class SingularCartItem {
 		$this->line_subtotal_tax = $line_subtotal_tax;
 		$this->line_total        = $line_total;
 		$this->line_tax          = $line_tax;
+		$this->extra             = $extra;
 	}
 
 	/**
 	 * @param array<string,mixed> $cart_item
 	 */
 	public static function from_array( array $cart_item ): self {
+		$known_keys = [
+			'key',
+			'product_id',
+			'variation_id',
+			'variation',
+			'quantity',
+			'data_hash',
+			'line_tax_data',
+			'line_subtotal',
+			'line_subtotal_tax',
+			'line_total',
+			'line_tax',
+		];
+
+		$extra = array_diff_key( $cart_item, array_flip( $known_keys ) );
+
 		return new self(
 			$cart_item['key'],
 			$cart_item['product_id'],
@@ -91,12 +116,13 @@ class SingularCartItem {
 			$cart_item['line_subtotal'],
 			$cart_item['line_subtotal_tax'],
 			$cart_item['line_total'],
-			$cart_item['line_tax']
+			$cart_item['line_tax'],
+			$extra
 		);
 	}
 
 	public function to_array(): array {
-		return [
+		$cart_item = [
 			'key'               => $this->key,
 			'product_id'        => $this->product_id,
 			'variation_id'      => $this->variation_id,
@@ -110,6 +136,8 @@ class SingularCartItem {
 			'line_tax'          => $this->line_tax,
 			'data'              => $this->get_product()->get_original_product(),
 		];
+
+		return $cart_item + $this->extra;
 	}
 
 	public function get_product(): SubscriptionProductWrapper {

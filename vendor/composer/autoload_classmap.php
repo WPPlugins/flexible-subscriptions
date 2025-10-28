@@ -72,6 +72,7 @@ return array(
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\ProductView' => $baseDir . '/src/HookProvider/Admin/ProductView.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\QueryEnhancement' => $baseDir . '/src/HookProvider/Admin/QueryEnhancement.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\RelatedSubscription' => $baseDir . '/src/HookProvider/Admin/RelatedSubscription.php',
+    'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\RenewalMetaBackfill' => $baseDir . '/src/HookProvider/Admin/RenewalMetaBackfill.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\SettingsPage' => $baseDir . '/src/HookProvider/Admin/SettingsPage.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\SubscriptionColumns' => $baseDir . '/src/HookProvider/Admin/SubscriptionColumns.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Admin\\SubscriptionEditedMessages' => $baseDir . '/src/HookProvider/Admin/SubscriptionEditedMessages.php',

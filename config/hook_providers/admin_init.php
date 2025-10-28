@@ -9,6 +9,7 @@ return [
 	Admin\OrderColumns::class,
 	Admin\ProductView::class,
 	Admin\RelatedSubscription::class,
+	Admin\RenewalMetaBackfill::class,
 	Admin\SubscriptionColumns::class,
 	Admin\Subscription\PaymentRequestsMetaBox::class,
 	Admin\Subscription\ScheduleMetaBox::class,

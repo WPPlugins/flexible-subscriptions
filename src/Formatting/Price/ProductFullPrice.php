@@ -80,7 +80,11 @@ class ProductFullPrice implements Format {
 			$subscription_string = sprintf( __( '%1$s and a %2$s sign-up fee', 'flexible-subscriptions' ), $subscription_string, $sign_up_fee );
 		}
 
-		return $subscription_string;
+		return apply_filters(
+			'woocommerce_get_price_html',
+			$subscription_string,
+			$this->product->get_original_product()
+		);
 	}
 
 	private function get_price_to_display(): string {
