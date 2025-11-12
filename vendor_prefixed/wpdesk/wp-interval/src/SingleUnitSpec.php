@@ -20,6 +20,10 @@ class SingleUnitSpec implements IntervalSpec
         $this->length = $length;
         $this->unit = strtoupper($unit);
     }
+    public function get_unit(): string
+    {
+        return $this->unit;
+    }
     public function __toString(): string
     {
         return "P{$this->length}{$this->unit}";

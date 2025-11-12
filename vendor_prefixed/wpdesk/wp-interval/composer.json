@@ -33,7 +33,7 @@
         "translations-folder": "lang"
     },
     "scripts": {
-        "test": "phpunit",
+        "test": "phpunit -c phpunit-unit.xml",
         "check-style": "phpcs src tests",
         "fix-style": "phpcbf src tests"
     },
