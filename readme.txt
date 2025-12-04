@@ -4,9 +4,9 @@ Tags: woocommerce subscriptions, subscription, recurring, reorder, subscriptions
 Author URL: https://wpdesk.net/sk/flexible-subscriptions-rm-author
 Donate link: https://wpdesk.net/sk/flexible-subscriptions-rm-donate
 Requires at least: 6.3
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.6.13
+Stable tag: 1.6.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,6 +167,10 @@ Please report security bugs found in the source code of the Flexible Subscriptio
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.14 - 2025-12-03 =
+* Added support for WordPress 6.9
+* Added support for WooCommerce 10.4
 
 = 1.6.13 - 2025-11-12 =
 * Improved compatibility with various payment gateways.
