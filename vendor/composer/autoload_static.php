@@ -121,6 +121,7 @@ class ComposerStaticInitFlexibleSubscriptions
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Checkout\\OrderRelatedSubscriptionsDetails' => __DIR__ . '/../..' . '/src/HookProvider/Checkout/OrderRelatedSubscriptionsDetails.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Checkout\\SubscriptionCheckout' => __DIR__ . '/../..' . '/src/HookProvider/Checkout/SubscriptionCheckout.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Compatibility\\HookMapper' => __DIR__ . '/../..' . '/src/HookProvider/Compatibility/HookMapper.php',
+        'WPDesk\\FlexibleSubscriptions\\HookProvider\\Compatibility\\StatusHookMapper' => __DIR__ . '/../..' . '/src/HookProvider/Compatibility/StatusHookMapper.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Coupons\\RemoveIncompatibleCoupons' => __DIR__ . '/../..' . '/src/HookProvider/Coupons/RemoveIncompatibleCoupons.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Coupons\\SubscriptionCouponTypes' => __DIR__ . '/../..' . '/src/HookProvider/Coupons/SubscriptionCouponTypes.php',
         'WPDesk\\FlexibleSubscriptions\\HookProvider\\Email\\NewOrderSubscriptionInfo' => __DIR__ . '/../..' . '/src/HookProvider/Email/NewOrderSubscriptionInfo.php',

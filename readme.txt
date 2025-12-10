@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/sk/flexible-subscriptions-rm-donate
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.6.14
+Stable tag: 1.6.15
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,6 +167,10 @@ Please report security bugs found in the source code of the Flexible Subscriptio
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.6.15 - 2025-12-10 =
+* Fixed error with tax calculation rounding in block checkout.
+* Added status update hooks with finer granularity: `fsub/subscription/status/changed/from/{old_status}/to/{new_status}` and `fsub/subscription/status/changed/to/{new_status}`.
 
 = 1.6.14 - 2025-12-03 =
 * Added support for WordPress 6.9

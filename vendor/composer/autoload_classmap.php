@@ -98,6 +98,7 @@ return array(
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Checkout\\OrderRelatedSubscriptionsDetails' => $baseDir . '/src/HookProvider/Checkout/OrderRelatedSubscriptionsDetails.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Checkout\\SubscriptionCheckout' => $baseDir . '/src/HookProvider/Checkout/SubscriptionCheckout.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Compatibility\\HookMapper' => $baseDir . '/src/HookProvider/Compatibility/HookMapper.php',
+    'WPDesk\\FlexibleSubscriptions\\HookProvider\\Compatibility\\StatusHookMapper' => $baseDir . '/src/HookProvider/Compatibility/StatusHookMapper.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Coupons\\RemoveIncompatibleCoupons' => $baseDir . '/src/HookProvider/Coupons/RemoveIncompatibleCoupons.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Coupons\\SubscriptionCouponTypes' => $baseDir . '/src/HookProvider/Coupons/SubscriptionCouponTypes.php',
     'WPDesk\\FlexibleSubscriptions\\HookProvider\\Email\\NewOrderSubscriptionInfo' => $baseDir . '/src/HookProvider/Email/NewOrderSubscriptionInfo.php',

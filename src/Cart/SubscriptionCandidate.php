@@ -180,6 +180,10 @@ class SubscriptionCandidate {
 	}
 
 	public function get_subtotal(): float {
+		return (float) $this->cart->get_subtotal();
+	}
+
+	public function get_displayed_subtotal(): float {
 		return (float) $this->cart->get_displayed_subtotal();
 	}
 

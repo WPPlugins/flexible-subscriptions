@@ -490,8 +490,23 @@ class Subscription extends \WC_Order {
 		$this->status_transition = false;
 
 		if ( is_array( $status_transition ) ) {
+			$new_status      = $status_transition['to'] ?? '';
+			$previous_status = $status_transition['from'] ?? null;
+
+			do_action( 'fsub/subscription/status/updated', $this, $new_status, $previous_status );
+
+			if ( $new_status !== '' ) {
+				do_action( "fsub/subscription/status/updated/to/{$new_status}", $this, $previous_status );
+			}
+
+			if ( ! empty( $previous_status ) ) {
+				do_action( "fsub/subscription/status/updated/from/{$previous_status}", $this, $new_status );
+				if ( $new_status !== '' ) {
+					do_action( "fsub/subscription/status/updated/from/{$previous_status}/to/{$new_status}", $this );
+				}
+			}
+
 			if ( ! empty( $status_transition['from'] ) ) {
-				do_action( 'fsub/subscription/status/updated', $this, $status_transition['to'] );
 				/* translators: 1: old order status 2: new order status */
 				$transition_note = sprintf( __( 'Order status changed from %1$s to %2$s.', 'flexible-subscriptions' ), wc_get_order_status_name( $status_transition['from'] ), wc_get_order_status_name( $status_transition['to'] ) );
 				$this->add_order_note( trim( "{$status_transition['note']} {$transition_note}" ), 0, $status_transition['manual'] );

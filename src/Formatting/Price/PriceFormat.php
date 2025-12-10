@@ -37,7 +37,7 @@ class PriceFormat implements Format {
 		$value = 0.0;
 		switch ( $type ) {
 			case self::TYPE_SUBTOTAL:
-				$value = $candidate->get_subtotal();
+				$value = $candidate->get_displayed_subtotal();
 				break;
 			case self::TYPE_SHIPPING:
 				$value = $candidate->get_total();

@@ -50,6 +50,7 @@ return [
 	Checkout\OrderRelatedSubscriptionsDetails::class,
 	Checkout\SubscriptionCheckout::class,
 	Compatibility\HookMapper::class,
+	Compatibility\StatusHookMapper::class,
 	Coupons\SubscriptionCouponTypes::class,
 	Email\OrderAdditionalInfo::class,
 	Gateways\AvailableGateways::class,
