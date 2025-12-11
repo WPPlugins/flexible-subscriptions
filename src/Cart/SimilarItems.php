@@ -33,6 +33,8 @@ use WPDesk\FlexibleSubscriptions\Product\SubscriptionProductWrapper;
  */
 final class SimilarItems implements \IteratorAggregate {
 
+	use SubscriptionHashCalculatorTrait;
+
 	/** @var array<string, SingularCartItem[]> */
 	private array $items = [];
 
@@ -55,9 +57,5 @@ final class SimilarItems implements \IteratorAggregate {
 		$this->items[ $idx ][] = SingularCartItem::from_array( $cart_item );
 
 		return $cart_item['key'];
-	}
-
-	private function calculate_hash( SubscriptionProductWrapper $product ): string {
-		return md5( $product->get_billing_frequency() . $product->get_trial_duration() . $product->get_expiration() );
 	}
 }

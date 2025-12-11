@@ -2,7 +2,9 @@
 
 namespace WPDesk\FlexibleSubscriptions\Cart;
 
+use WPDesk\FlexibleSubscriptions\PaymentMethodSeeker;
 use WPDesk\FlexibleSubscriptions\Product\SubscriptionProductWrapper;
+use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 
 /**
@@ -31,7 +33,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
  * @method void calculate_totals()
  * @property-read float $tax_total
  */
-class SubscriptionCandidate {
+class SubscriptionCandidate implements SubscriptionCandidateInterface {
 
 	/** @var \WC_Cart */
 	private $cart;
@@ -287,5 +289,9 @@ class SubscriptionCandidate {
 		$this->expiration        = $product->get_expiration();
 
 		$this->initialized = true;
+	}
+
+	public function get_created_via(): string {
+		return 'checkout';
 	}
 }

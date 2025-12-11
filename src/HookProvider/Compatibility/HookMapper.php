@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Compatibility;
 
+use WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 
 /**
@@ -22,7 +23,9 @@ final class HookMapper implements HookProvider {
 	}
 
 	public function on_subscription_created( $subscription, $order, $candidate ): void {
-		do_action( 'woocommerce_checkout_subscription_created', $subscription, $order, $candidate->get_cart() );
+		$cart = $candidate instanceof SubscriptionCandidate ? $candidate->get_cart() : null;
+
+		do_action( 'woocommerce_checkout_subscription_created', $subscription, $order, $cart );
 	}
 
 	public function on_subscription_renewal_created( $payment_request, $subscription ): void {

@@ -18,6 +18,7 @@ use WPDesk\FlexibleSubscriptions\HookProvider\Subscription;
 use WPDesk\FlexibleSubscriptions\HookProvider\SubscriptionOrderType;
 use WPDesk\FlexibleSubscriptions\HookProvider\Telemetry;
 use WPDesk\FlexibleSubscriptions\HookProvider\WcQueryFix;
+use WPDesk\FlexibleSubscriptions\HookProvider\Api;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -71,4 +72,5 @@ return [
 	Subscription\SubscriptionStatusListener::class,
 	Telemetry\TelemetryData::class,
 	WcQueryFix::class,
+	Api\Order::class,
 ];
