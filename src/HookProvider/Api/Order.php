@@ -67,7 +67,7 @@ class Order implements HookProvider {
 
 		foreach ( $grouped_items as $group_hash => $items ) {
 			try {
-				$candidate    = new ApiSubscriptionCandidate( $order, $items );
+				$candidate = new ApiSubscriptionCandidate( $order, $items );
 
 				$subscription = $this->creator->build_subscription( $order, $candidate );
 

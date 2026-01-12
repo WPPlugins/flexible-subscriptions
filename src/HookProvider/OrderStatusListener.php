@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\HookProvider;
 
 use WC_Order;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionLifecycleManager;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
+use WPDesk\FlexibleSubscriptions\Subscription\TransitionContext;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LoggerInterface;
 
@@ -14,11 +16,14 @@ class OrderStatusListener implements HookProvider {
 
 	private SubscriptionFinder $finder;
 
+	private SubscriptionLifecycleManager $lifecycle;
+
 	private LoggerInterface $logger;
 
-	public function __construct( SubscriptionFinder $finder, LoggerInterface $logger ) {
-		$this->finder = $finder;
-		$this->logger = $logger;
+	public function __construct( SubscriptionFinder $finder, SubscriptionLifecycleManager $lifecycle, LoggerInterface $logger ) {
+		$this->finder    = $finder;
+		$this->lifecycle = $lifecycle;
+		$this->logger    = $logger;
 	}
 
 	public function hooks(): void {
@@ -68,7 +73,7 @@ class OrderStatusListener implements HookProvider {
 
 		foreach ( $subscriptions as $subscription ) {
 			if ( $subscription->is_pending_cancel() ) {
-				$subscription->cancel();
+				$this->lifecycle->transition( $subscription, 'cancelled', TransitionContext::system( 'order_refunded' ) );
 				$subscription->add_order_note(
 					wp_kses( sprintf( __( 'Subscription cancelled for refunded order %1$s#%2$s%3$s.', 'flexible-subscriptions' ), sprintf( '<a href="%s">', esc_url( $order->get_edit_order_url() ) ), $order->get_order_number(), '</a>' ), [ 'a' => [ 'href' => true ] ] )
 				);
@@ -88,6 +93,8 @@ class OrderStatusListener implements HookProvider {
 			return;
 		}
 
+		$was_active_before_payment = $subscription->has_status( 'active' );
+
 		if ( 'failed' === $old_status ) {
 			do_action( 'fsub/subscription/payment_request/updated_failing_payment_method', $subscription, $order );
 		}
@@ -106,7 +113,7 @@ class OrderStatusListener implements HookProvider {
 			]
 		);
 		if ( ! $subscription->has_status( 'active' ) ) {
-			$subscription->activate();
+			$this->lifecycle->transition( $subscription, 'active', TransitionContext::system( 'payment_request_paid' ) );
 			$this->logger->debug(
 				'Subscription "{sid}" sucesfully activated after submitted payment request "{oid}".',
 				[
@@ -135,6 +142,8 @@ class OrderStatusListener implements HookProvider {
 				]
 			);
 		}
+
+		$this->lifecycle->process_paid_renewal( $subscription, $order, $was_active_before_payment );
 	}
 
 	private function subscription_parent_status_changed( WC_Order $order, string $old_status, string $new_status ): void {
@@ -165,7 +174,7 @@ class OrderStatusListener implements HookProvider {
 		foreach ( $subscriptions as $subscription ) {
 			$this->logger->debug( 'Processing subscription "{sid}"...', [ 'sid' => $subscription->get_id() ] );
 			if ( ! $subscription->has_status( 'active' ) ) {
-				$subscription->activate();
+				$this->lifecycle->transition( $subscription, 'active', TransitionContext::system( 'initial_order_paid' ) );
 				$this->logger->debug(
 					'Subscription "{sid}" sucessfully activated.',
 					[

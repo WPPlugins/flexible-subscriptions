@@ -5,6 +5,7 @@
  */
 
 use WPDesk\FlexibleSubscriptions\Formatting\Price\PaymentRequestTotal;
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\Renewal;
 
 defined( 'ABSPATH' ) || exit;
 ?>
@@ -51,12 +52,10 @@ defined( 'ABSPATH' ) || exit;
 				</td>
 				<td class="order-status woocommerce-orders-table__cell woocommerce-orders-table__cell-order-status" data-title="<?php esc_attr_e( 'Relationship', 'flexible-subscriptions' ); ?>" style="white-space:nowrap;">
 				<?php
-				$subtype = $payment_request->get_meta( '_fsb_order_type' );
-				switch ( $subtype ) {
-					case 'renewal':
-					case '':
-						$subtype = __( 'Renewal', 'flexible-subscriptions' );
-						break;
+				$renewal = Renewal::from_order( $payment_request );
+				$subtype = $renewal instanceof Renewal ? __( 'Renewal', 'flexible-subscriptions' ) : $payment_request->get_meta( Renewal::META_ORDER_TYPE );
+				if ( $subtype === '' || $subtype === Renewal::ORDER_TYPE_VALUE ) {
+					$subtype = __( 'Renewal', 'flexible-subscriptions' );
 				}
 
 				echo esc_html(

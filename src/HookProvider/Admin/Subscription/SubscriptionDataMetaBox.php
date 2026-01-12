@@ -6,6 +6,7 @@ namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin\Subscription;
 use WPDesk\FlexibleSubscriptions\PaymentMethodSeeker;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionLifecycleManager;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Renderer\Renderer;
 
@@ -20,13 +21,17 @@ class SubscriptionDataMetaBox extends \WC_Meta_Box_Order_Data implements HookPro
 	/** @var Renderer */
 	private $renderer;
 
+	private SubscriptionLifecycleManager $lifecycle;
+
 	public function __construct(
 		SubscriptionFinder $finder,
 		PaymentMethodSeeker $payment_method_seeker,
+		SubscriptionLifecycleManager $lifecycle,
 		Renderer $renderer
 	) {
 		$this->finder                = $finder;
 		$this->payment_method_seeker = $payment_method_seeker;
+		$this->lifecycle             = $lifecycle;
 		$this->renderer              = $renderer;
 	}
 
@@ -83,6 +88,7 @@ class SubscriptionDataMetaBox extends \WC_Meta_Box_Order_Data implements HookPro
 			'subscription/metabox/details',
 			[
 				'subscription'        => $subscription,
+				'lifecycle'           => $this->lifecycle,
 				'billing_fields'      => self::$billing_fields,
 				'shipping_fields'     => self::$shipping_fields,
 				'payment_methods'     => $this->find_payment_methods( $subscription ),

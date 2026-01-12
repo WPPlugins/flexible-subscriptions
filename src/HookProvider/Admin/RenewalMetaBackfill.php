@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Admin;
 
 use WC_Order;
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\Renewal;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 
 /**
@@ -45,12 +46,12 @@ final class RenewalMetaBackfill implements HookProvider {
 				'meta_query' => [
 					'relation' => 'AND',
 					[
-						'key'     => '_fsb_order_type',
-						'value'   => 'renewal',
+						'key'     => Renewal::META_ORDER_TYPE,
+						'value'   => Renewal::ORDER_TYPE_VALUE,
 						'compare' => '=',
 					],
 					[
-						'key'     => '_subscription_renewal',
+						'key'     => Renewal::META_SUBSCRIPTION_ID,
 						'compare' => 'NOT EXISTS',
 					],
 				],
@@ -74,7 +75,7 @@ final class RenewalMetaBackfill implements HookProvider {
 				continue;
 			}
 
-			$order->add_meta_data( '_subscription_renewal', $subscription_id, false );
+			$order->add_meta_data( Renewal::META_SUBSCRIPTION_ID, $subscription_id, false );
 			$order->save();
 		}
 

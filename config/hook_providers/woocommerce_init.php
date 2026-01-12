@@ -68,6 +68,8 @@ return [
 	Product\VariationProductAid::class,
 	SubscriptionOrderType::class,
 	Subscription\PaymentRequestProcessor::class,
+	Subscription\LifecycleTransitionListener::class,
+	Subscription\AutorecoverPastDueSubscriptions::class,
 	Subscription\SubscriptionScheduledCancel::class,
 	Subscription\SubscriptionStatusListener::class,
 	Telemetry\TelemetryData::class,

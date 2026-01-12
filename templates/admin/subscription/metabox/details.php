@@ -2,6 +2,7 @@
 
 /**
  * @var Subscription $subscription
+ * @var \WPDesk\FlexibleSubscriptions\Subscription\SubscriptionLifecycleManager $lifecycle
  * @var array<string, mixed> $billing_fields
  * @var array<string, mixed> $shipping_fields
  * @var array<string, mixed> $payment_methods
@@ -80,7 +81,7 @@ $subscription_title = $subscription->get_data_store()->get_title( $subscription 
 						<?php
 						$statuses = Status::get_statuses();
 						foreach ( $statuses as $status => $status_name ) {
-							if ( $subscription->can_update_status( $status ) || $subscription->has_status( $status ) ) {
+							if ( $lifecycle->can_transition( $subscription, $status ) || $subscription->has_status( $status ) ) {
 								echo '<option value="' . esc_attr( $status ) . '" ' . selected( $status, 'wc-' . $subscription->get_status(), false ) . '>' . esc_html( $status_name ) . '</option>';
 							}
 						}

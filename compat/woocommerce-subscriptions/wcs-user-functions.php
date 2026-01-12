@@ -15,7 +15,7 @@ if ( ! function_exists( 'wcs_user_has_subscription' ) ) {
 	 * @return bool
 	 */
 	function wcs_user_has_subscription( $user_id = 0, $product_id = '', $status = 'any' ) {
-		$finder = new CastingSubscriptionFinder(new SubscriptionFinder(), \WC_Subscription::class);
+		$finder = new SubscriptionFinder();
 		if ( ! $user_id ) {
 			$user_id = get_current_user_id();
 		}

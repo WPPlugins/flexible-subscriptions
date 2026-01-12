@@ -7,6 +7,7 @@ namespace WPDesk\FlexibleSubscriptions\Integration;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\RequestPaymentStrategy;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinderInterface;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionUpdater;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Container\ContainerInterface;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Init\Plugin\Plugin;
 
@@ -36,5 +37,9 @@ final class FlexibleSubscriptions {
 
 	public function subscription_finder(): SubscriptionFinder {
 		return $this->container->get( SubscriptionFinderInterface::class );
+	}
+
+	public function subscription_updater(): SubscriptionUpdater {
+		return $this->container->get( SubscriptionUpdater::class );
 	}
 }

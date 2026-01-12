@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Subscription;
 
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionLifecycleManager;
+use WPDesk\FlexibleSubscriptions\Subscription\TransitionContext;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 
 /**
@@ -15,8 +17,11 @@ final class AutorecoverOnHoldSubscriptions implements HookProvider {
 
 	private SubscriptionFinder $finder;
 
-	public function __construct( SubscriptionFinder $finder ) {
-		$this->finder = $finder;
+	private SubscriptionLifecycleManager $lifecycle;
+
+	public function __construct( SubscriptionFinder $finder, SubscriptionLifecycleManager $lifecycle ) {
+		$this->finder    = $finder;
+		$this->lifecycle = $lifecycle;
 	}
 
 	public function hooks(): void {
@@ -54,7 +59,7 @@ final class AutorecoverOnHoldSubscriptions implements HookProvider {
 			}
 
 			if ( $payment_request->is_paid() ) {
-				$subscription->activate();
+				$this->lifecycle->transition( $subscription, 'active', TransitionContext::system( 'autorecover_on_hold' ) );
 				$subscription->add_order_note( __( 'Subscription reactivated because the last payment request was successful.', 'flexible-subscriptions' ) );
 			}
 		}

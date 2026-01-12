@@ -9,8 +9,11 @@ class SubscriptionUpdater {
 
 	private Schedule $schedule;
 
-	public function __construct( Schedule $schedule ) {
-		$this->schedule = $schedule;
+	private SubscriptionLifecycleManager $lifecycle;
+
+	public function __construct( Schedule $schedule, SubscriptionLifecycleManager $lifecycle ) {
+		$this->schedule  = $schedule;
+		$this->lifecycle = $lifecycle;
 	}
 
 	public function update_parent_relation( Subscription $subscription, int $parent_order_id ): void {
@@ -31,15 +34,7 @@ class SubscriptionUpdater {
 	}
 
 	public function handle_status_change( Subscription $subscription, string $new_status ): void {
-		$previous_status = $subscription->get_status();
-
-		if ( $previous_status !== $new_status ) {
-			$subscription->set_status( $new_status );
-
-			if ( in_array( $new_status, [ 'pending-cancel', 'cancelled' ], true ) && ! in_array( $previous_status, [ 'pending-cancel', 'cancelled' ], true ) ) {
-				$subscription->set_cancelled_date( new \DateTimeImmutable( 'now', new \DateTimeZone( 'UTC' ) ) );
-			}
-		}
+		$this->lifecycle->transition( $subscription, $new_status, TransitionContext::manual( 'admin_status_change' ) );
 	}
 
 	public function update_schedule( Subscription $subscription, int $interval, string $period ): void {
@@ -54,14 +49,14 @@ class SubscriptionUpdater {
 		$subscription->recalculate_periods();
 
 		$subscription->save();
-		$this->schedule->schedule_payment_request( $subscription );
+		$this->lifecycle->schedule_next_payment_request_or_transition( $subscription, TransitionContext::system( 'schedule_after_update' ) );
 	}
 
 	/**
 	 * Public reusable method to update dates and trigger recalculations/notes.
 	 *
 	 * @param Subscription        $subscription
-	 * @param DateTimeImmutable[] $new_dates
+	 * @param \DateTimeImmutable[] $new_dates
 	 */
 	public function process_date_updates( Subscription $subscription, array $new_dates ): void {
 		$labels = [
@@ -104,7 +99,7 @@ class SubscriptionUpdater {
 		) {
 			$subscription->recalculate_periods();
 			$subscription->save();
-			$this->schedule->schedule_payment_request( $subscription );
+			$this->lifecycle->schedule_next_payment_request_or_transition( $subscription, TransitionContext::system( 'schedule_after_date_recalc' ) );
 
 			$changed_dates['current_period_end'] = [
 				'label' => esc_html__( 'Next payment date', 'flexible-subscriptions' ),
@@ -113,7 +108,7 @@ class SubscriptionUpdater {
 		}
 
 		if ( array_key_exists( 'current_period_end', $changed_dates ) ) {
-			$this->schedule->schedule_payment_request( $subscription );
+			$this->lifecycle->schedule_next_payment_request_or_transition( $subscription, TransitionContext::system( 'schedule_after_date_update' ) );
 		}
 
 		if ( isset( $changed_dates['end_date'] ) ) {

@@ -14,7 +14,7 @@ if ( ! function_exists( 'wcs_order_contains_subscription' ) ) {
  * @since 1.0.0 - Migrated from WooCommerce Subscriptions v2.0
  */
 function wcs_order_contains_subscription( $order, $order_type = array( 'parent', 'resubscribe', 'switch' ) ) {
-	$finder = new CastingSubscriptionFinder(new SubscriptionFinder(), \WC_Subscription::class);
+	$finder = new SubscriptionFinder();
 	$order = wc_get_order( $order );
 
 	if ( ! $order instanceof \WC_Order ) {

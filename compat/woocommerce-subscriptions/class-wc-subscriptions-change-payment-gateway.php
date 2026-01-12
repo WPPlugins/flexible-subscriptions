@@ -6,6 +6,44 @@ class WC_Subscriptions_Change_Payment_Gateway {
 	public static $is_request_to_change_payment = false;
 
 	/**
+	 * Persist WCS-style payment meta on a subscription.
+	 *
+	 * WCS expects gateway-specific data to be stored as post meta on the subscription (e.g. Stripe stores
+	 * `_stripe_customer_id` and `_stripe_source_id`). Gateways provide this in a structured array under
+	 * the `post_meta` key.
+	 *
+	 * @param WC_Subscription $subscription
+	 * @param array           $payment_meta
+	 * @return void
+	 */
+	private static function set_payment_meta( WC_Subscription $subscription, array $payment_meta ): void {
+		foreach ( $payment_meta as $meta_table => $meta ) {
+			foreach ( $meta as $meta_key => $meta_data ) {
+				if ( isset( $meta_data['value'] ) ) {
+					switch ( $meta_table ) {
+						case 'user_meta':
+						case 'usermeta':
+							update_user_meta( $subscription->get_user_id(), $meta_key, $meta_data['value'] );
+							break;
+						case 'post_meta':
+						case 'postmeta':
+							$subscription->update_meta_data( $meta_key, $meta_data['value'] );
+							break;
+						case 'options':
+							update_option( $meta_key, $meta_data['value'] );
+							break;
+						default:
+							do_action( 'wcs_save_other_payment_meta', $subscription, $meta_table, $meta_key, $meta_data['value'] );
+					}
+				}
+			}
+		}
+
+		// Save the subscription to persist post meta changes.
+		$subscription->save();
+	}
+
+	/**
 	 * Update the recurring payment method on a subscription.
 	 * This now interacts with the underlying FSB Subscription object.
 	 *
@@ -33,15 +71,11 @@ class WC_Subscriptions_Change_Payment_Gateway {
 		$payment_meta_valid = true;
 		$validation_error   = null;
 		try {
-			$new_payment_method_meta = apply_filters( 'woocommerce_subscription_validate_payment_meta', $new_payment_method_meta, $subscription, $new_payment_method );
+			do_action( 'woocommerce_subscription_validate_payment_meta', $new_payment_method, $new_payment_method_meta, $subscription );
+			do_action( 'woocommerce_subscription_validate_payment_meta_' . $new_payment_method, $new_payment_method_meta, $subscription );
 		} catch ( Exception $e ) {
 			$payment_meta_valid = false;
 			$validation_error   = $e->getMessage();
-		}
-
-		if ( is_wp_error( $new_payment_method_meta ) ) {
-			$payment_meta_valid = false;
-			$validation_error   = $new_payment_method_meta->get_error_message();
 		}
 
 		if ( ! $payment_meta_valid ) {
@@ -50,6 +84,8 @@ class WC_Subscriptions_Change_Payment_Gateway {
 
 			return new \WP_Error( 'fsb_compat_payment_meta_invalid', $validation_error ?: __( 'Invalid payment method meta data.', 'flexible-subscriptions' ) );
 		}
+
+		self::set_payment_meta( $subscription, $new_payment_method_meta );
 
 		$subscription->add_order_note(
 			sprintf(

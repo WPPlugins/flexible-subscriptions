@@ -14,7 +14,7 @@ class Schedule {
 		$this->logger = $logger;
 	}
 
-	public function schedule_payment_request( Subscription $subscription ): void {
+	public function schedule_payment_request( Subscription $subscription ): ?SchedulePaymentRequestDecision {
 		if ( $this->is_scheduled_payment_request( $subscription ) ) {
 			$this->logger->debug( sprintf( 'Subscription #%d is already scheduled for payment request, unscheduling...', $subscription->get_id() ) );
 			as_unschedule_action(
@@ -28,15 +28,28 @@ class Schedule {
 
 		if ( $subscription->is_expired() ) {
 			$this->logger->debug( sprintf( 'Subscription #%d is already expired, not scheduling payment request.', $subscription->get_id() ) );
-			$subscription->update_status( 'expired' );
-			return;
+			return new SchedulePaymentRequestDecision( SchedulePaymentRequestDecision::TRANSITION_EXPIRED );
 		}
 
 		$period = $subscription->get_current_period();
 
 		if ( ! $period->getEndDate() instanceof \DateTimeInterface ) {
 			$this->logger->warning( sprintf( 'Subscription period is missing end date for subscription #%d. Cannot schedule payment request.', $subscription->get_id() ) );
-			return;
+			return null;
+		}
+
+		$now = new \DateTimeImmutable( 'now', new \DateTimeZone( 'UTC' ) );
+		if ( $period->getEndDate() <= $now ) {
+			$this->logger->warning(
+				'Aborting payment schedule for subscription #{id} because next payment date is in the past: "{stamp}".',
+				[
+					'id'           => $subscription->get_id(),
+					'subscription' => (string) $subscription,
+					'stamp'        => $period->getEndDate()->format( 'c' ),
+					'period'       => $period,
+				]
+			);
+			return null;
 		}
 
 		// Safeguard against zero-interval scheduling.
@@ -48,8 +61,10 @@ class Schedule {
 					'subscription' => (string) $subscription,
 				]
 			);
-			$subscription->update_status( 'on-hold', __( 'Subscription put on hold by the system due to a configuration error (zero-length billing interval). Please check the subscription settings.', 'flexible-subscriptions' ) );
-			return;
+			return new SchedulePaymentRequestDecision(
+				SchedulePaymentRequestDecision::TRANSITION_ON_HOLD,
+				__( 'Subscription put on hold by the system due to a configuration error (zero-length billing interval). Please check the subscription settings.', 'flexible-subscriptions' )
+			);
 		}
 
 		$this->logger->debug(
@@ -86,6 +101,8 @@ class Schedule {
 				]
 			);
 		}
+
+		return null;
 	}
 
 	public function is_scheduled_payment_request( Subscription $subscription ): bool {

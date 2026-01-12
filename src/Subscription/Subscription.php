@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\Subscription;
 
-use WPDesk\FlexibleSubscriptions\Subscription\Status\Deactivated;
-use WPDesk\FlexibleSubscriptions\Subscription\Status\Status;
-use WPDesk\FlexibleSubscriptions\Subscription\Status\Active;
-use WPDesk\FlexibleSubscriptions\Subscription\Status\Unknown;
 use WPDesk\FlexibleSubscriptions\Subscription\Utils\Status as UtilStatus;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\StringSpec;
 use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
@@ -39,14 +35,7 @@ class Subscription extends \WC_Order {
 	 */
 	protected $object_type = self::OBJECT_TYPE;
 
-	/**
-	 * Internal status, mostly handling switching subscription state and
-	 * calling appropiate mutators. Status class may differ from saved
-	 * subscription status (e.g. Unpaid status covers pending and
-	 * on-hold), as here we cover business logic for transitions, while
-	 * status string mainly represents information prepared for user.
-	 */
-	private Status $status;
+	private int $lifecycle_transition_depth = 0;
 
 	/**
 	 * Extra data for this object. Name value pairs (name + default value). Used to add additional information to parent.
@@ -76,7 +65,6 @@ class Subscription extends \WC_Order {
 	];
 
 	public function __construct( $order = 0 ) {
-		$this->status = new Unknown( $this );
 		parent::__construct( $order );
 	}
 
@@ -103,7 +91,9 @@ class Subscription extends \WC_Order {
 	}
 
 	/**
-	 * Check if a the subscription can be changed to a new status or date
+	 * Check if the subscription can be changed to a new status.
+	 *
+	 * @deprecated 1.7.0 Use SubscriptionLifecycleManager::can_transition().
 	 */
 	public function can_be_updated_to( string $new_status ): bool {
 		return true;
@@ -116,6 +106,8 @@ class Subscription extends \WC_Order {
 	/**
 	 * TODO: is this really necessary or this should be handled with some
 	 * service?
+	 *
+	 * @deprecated 1.7.0 Not part of the public API. Implement a dedicated workflow or service instead.
 	 */
 	public function can_change_payment_method(): bool {
 		return $this->has_payment_gateway() && false;
@@ -140,7 +132,11 @@ class Subscription extends \WC_Order {
 
 		// $this->update_status() only calls save if the status has changed.
 		if ( ! $this->is_active() ) {
-			$this->status->activate();
+			$request = new LifecycleTransitionRequest( $this, 'active', TransitionContext::system( 'payment_complete' ) );
+			do_action( 'fsub/_internal/subscription/lifecycle/transition', $request );
+			if ( ! $request->handled ) {
+				$this->update_status( 'active' );
+			}
 		} else {
 			$this->save();
 		}
@@ -353,7 +349,7 @@ class Subscription extends \WC_Order {
 	}
 
 	public function is_pending_cancel(): bool {
-		return $this->status instanceof Deactivated;
+		return $this->has_status( 'pending-cancel' );
 	}
 
 	/**
@@ -411,22 +407,53 @@ class Subscription extends \WC_Order {
 
 	// TODO: sub pending cancellation is still active
 	public function is_active(): bool {
-		return $this->status instanceof Active;
+		return $this->has_status( 'active' );
 	}
 
-	public function can_update_status( string $status ): bool {
-		if ( str_starts_with( $status, 'wc-' ) ) {
-			$status = substr( $status, 3 );
-		}
-		return $this->status->can_switch( $status );
+	/** @internal */
+	public function begin_lifecycle_transition(): void {
+		++$this->lifecycle_transition_depth;
 	}
 
+	/** @internal */
+	public function end_lifecycle_transition(): void {
+		$this->lifecycle_transition_depth = max( 0, $this->lifecycle_transition_depth - 1 );
+	}
+
+	/** @internal */
+	public function is_lifecycle_transition_in_progress(): bool {
+		return $this->lifecycle_transition_depth > 0;
+	}
+
+	/**
+	 * @deprecated 1.7.0 Use SubscriptionLifecycleManager::transition( $subscription, 'active', ... ).
+	 */
 	public function activate(): void {
-		$this->status->activate();
+		$request = new LifecycleTransitionRequest( $this, 'active', TransitionContext::system( 'activate' ) );
+		do_action( 'fsub/_internal/subscription/lifecycle/transition', $request );
+		if ( ! $request->handled ) {
+			$this->update_status( 'active' );
+		}
 	}
 
+	/**
+	 * @deprecated 1.7.0 Use SubscriptionLifecycleManager::transition( $subscription, 'pending-cancel', ... ).
+	 */
 	public function cancel(): void {
-		$this->status->cancel();
+		if ( $this->has_status( 'pending' ) && $this->is_during_first_cycle() ) {
+			$request = new LifecycleTransitionRequest( $this, 'cancelled', TransitionContext::manual( 'cancel' ) );
+			do_action( 'fsub/_internal/subscription/lifecycle/transition', $request );
+			if ( ! $request->handled ) {
+				$this->update_status( 'cancelled' );
+			}
+			return;
+		}
+
+		$request = new LifecycleTransitionRequest( $this, 'pending-cancel', TransitionContext::manual( 'cancel' ) );
+		do_action( 'fsub/_internal/subscription/lifecycle/transition', $request );
+		if ( ! $request->handled ) {
+			$this->update_status( 'pending-cancel' );
+		}
 	}
 
 	/**
@@ -467,12 +494,6 @@ class Subscription extends \WC_Order {
 
 		if ( str_starts_with( $new_status, 'wc-' ) ) {
 			$new_status = substr( $new_status, 3 );
-		}
-
-		$previous_status = $this->get_status();
-
-		if ( ! empty( $previous_status ) && $previous_status !== $new_status ) {
-			$this->status->switch_to( $new_status );
 		}
 
 		$this->set_status( $new_status, $note, $manual );
@@ -531,12 +552,6 @@ class Subscription extends \WC_Order {
 	public function set_status( $new_status, $note = '', $manual_update = false ) {
 		$result = parent::set_status( $new_status, $note, $manual_update );
 
-		if ( str_starts_with( $new_status, 'wc-' ) ) {
-			$new_status = substr( $new_status, 3 );
-		}
-
-		$this->status = $this->status->with_status( $new_status );
-
 		return $result;
 	}
 
@@ -580,6 +595,47 @@ class Subscription extends \WC_Order {
 			}
 			$this->set_end_date( $end_date );
 		}
+	}
+
+	/**
+	 * Advance the current billing period by one billing interval.
+	 *
+	 * This method intentionally does not modify {@see self::get_end_date()} or trial dates.
+	 * It is meant to be used after a successful renewal payment, even if the subscription
+	 * status did not transition through an "unpaid" state.
+	 */
+	public function advance_billing_period(): bool {
+		$current_end = $this->get_current_period_end();
+		if ( ! $current_end instanceof \DateTimeInterface ) {
+			return false;
+		}
+
+		if ( $current_end instanceof \DateTimeImmutable ) {
+			$current_end_utc = $current_end;
+		} elseif ( $current_end instanceof \DateTime ) {
+			$current_end_utc = \DateTimeImmutable::createFromMutable( $current_end );
+		} else {
+			$current_end_utc = new \DateTimeImmutable( $current_end->format( 'Y-m-d H:i:s' ), $current_end->getTimezone() );
+		}
+
+		$current_end_utc = $current_end_utc->setTimezone( new \DateTimeZone( 'UTC' ) );
+		$new_start       = $current_end_utc;
+		$new_end         = $new_start->add( $this->get_billing_frequency() );
+
+		$this->set_current_period_start( $new_start );
+		$this->set_current_period_end( $new_end );
+
+		return true;
+	}
+
+	public function get_billing_cycle(): int {
+		$cycle = (int) $this->get_meta( '_fsb_billing_cycle', true );
+		return $cycle > 0 ? $cycle : 1;
+	}
+
+	public function set_billing_cycle( int $cycle ): void {
+		$cycle = max( 1, $cycle );
+		$this->update_meta_data( '_fsb_billing_cycle', (string) $cycle );
 	}
 
 	public function has_trial(): bool {

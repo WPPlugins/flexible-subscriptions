@@ -1,5 +1,6 @@
 <?php
 
+use WPDesk\FlexibleSubscriptions\Compatibility\CastingSubscriptionFinder;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
 
@@ -55,7 +56,7 @@ if ( ! function_exists( 'wcs_get_subscriptions' ) ) {
 	 * @return WC_Subscription[] Array of WC_Subscription objects.
 	 */
 	function wcs_get_subscriptions( $args ) {
-		$finder = new SubscriptionFinder();
+		$finder = new CastingSubscriptionFinder(new SubscriptionFinder(), WC_Subscription::class);
 		return $finder->find_all_by( $args );
 	}
 }

@@ -6,6 +6,8 @@ namespace WPDesk\FlexibleSubscriptions\HookProvider\Account;
 
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionLifecycleManager;
+use WPDesk\FlexibleSubscriptions\Subscription\TransitionContext;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LoggerInterface;
 
@@ -13,11 +15,14 @@ class CustomerActionsController implements HookProvider {
 
 	private SubscriptionFinder $finder;
 
+	private SubscriptionLifecycleManager $lifecycle;
+
 	private LoggerInterface $logger;
 
-	public function __construct( SubscriptionFinder $finder, LoggerInterface $logger ) {
-		$this->finder = $finder;
-		$this->logger = $logger;
+	public function __construct( SubscriptionFinder $finder, SubscriptionLifecycleManager $lifecycle, LoggerInterface $logger ) {
+		$this->finder    = $finder;
+		$this->lifecycle = $lifecycle;
+		$this->logger    = $logger;
 	}
 
 	public function hooks(): void {
@@ -64,11 +69,9 @@ class CustomerActionsController implements HookProvider {
 			]
 		);
 
-		$subscription->cancel();
+		$this->lifecycle->transition( $subscription, 'pending-cancel', TransitionContext::manual( 'customer_cancel' ) );
 
 		$subscription->add_order_note( __( 'Subscription cancelled by customer.', 'flexible-subscriptions' ), 0, true );
-
-		$subscription->save();
 
 		$this->logger->debug( 'Subscription cancelled succesfully. Redirecting to subscription\'s page.' );
 

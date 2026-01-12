@@ -18,7 +18,10 @@ use WPDesk\FlexibleSubscriptions\HookProvider\Product\AddToCartTemplate;
 use WPDesk\FlexibleSubscriptions\PaymentMethodSeeker;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\AutomaticRequest;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\CompositePaymentRequest;
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\Lock\RenewalLock;
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\Lock\WpOptionsRenewalLock;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\ManualRenewal;
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\RenewalFactory;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\RequestPaymentStrategy;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\ZeroTotalRequest;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
@@ -117,6 +120,8 @@ return [
 			]
 		),
 
+	RenewalLock::class                      => autowire( WpOptionsRenewalLock::class ),
+
 	ClockInterface::class                   => autowire( RequestTimeClock::class ),
 
 	QueryEnhancement::class                 => autowire( QueryEnhancement::class )
@@ -138,4 +143,5 @@ return [
 		),
 
 	SubscriptionFinderInterface::class      => autowire( SubscriptionFinder::class ),
+	RenewalFactory::class => autowire(),
 ];

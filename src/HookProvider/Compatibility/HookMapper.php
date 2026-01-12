@@ -4,13 +4,22 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Compatibility;
 
+use WC_Subscription;
 use WPDesk\FlexibleSubscriptions\Cart\SubscriptionCandidate;
+use WPDesk\FlexibleSubscriptions\Compatibility\Caster;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 
 /**
  * Map Flexible Subscriptions hooks to mirrored WooCommerce Subscriptions hooks for compatibility with external plugins.
  */
 final class HookMapper implements HookProvider {
+
+	private Caster $caster;
+
+	public function __construct( Caster $caster ) {
+		$this->caster = $caster;
+	}
+
 	public function hooks(): void {
 		add_action( 'fsub/subscription/new', [ $this, 'on_subscription_created' ], 10, 3 );
 		add_action( 'fsub/subscription_renewal/created', [ $this, 'on_subscription_renewal_created' ], 10, 2 );
@@ -25,12 +34,12 @@ final class HookMapper implements HookProvider {
 	public function on_subscription_created( $subscription, $order, $candidate ): void {
 		$cart = $candidate instanceof SubscriptionCandidate ? $candidate->get_cart() : null;
 
-		do_action( 'woocommerce_checkout_subscription_created', $subscription, $order, $cart );
+		do_action( 'woocommerce_checkout_subscription_created', $this->caster->cast_to( \WC_Subscription::class, $subscription ), $order, $cart );
 	}
 
 	public function on_subscription_renewal_created( $payment_request, $subscription ): void {
 		// TODO: only run if WCS compatibility loaded.
-		apply_filters( 'wcs_renewal_order_created', $payment_request, $subscription );
+		apply_filters( 'wcs_renewal_order_created', $payment_request, $this->caster->cast_to( WC_Subscription::class, $subscription ) );
 	}
 
 	public function on_scheduled_payment( $payment_request ): void {
@@ -40,7 +49,7 @@ final class HookMapper implements HookProvider {
 	public function on_updated_failing_payment_method( $subscription, $order ): void {
 		$gateway_id = $order->get_payment_method();
 		if ( $gateway_id ) {
-			do_action( 'woocommerce_subscription_failing_payment_method_updated_' . $gateway_id, $subscription, $order );
+			do_action( 'woocommerce_subscription_failing_payment_method_updated_' . $gateway_id, $this->caster->cast_to( WC_Subscription::class, $subscription ), $order );
 		}
 	}
 
@@ -51,25 +60,25 @@ final class HookMapper implements HookProvider {
 	 * @return array
 	 */
 	public function add_payment_meta( $payment_meta, $subscription ) {
-		return apply_filters( 'woocommerce_subscription_payment_meta', $payment_meta, $subscription );
+		return apply_filters( 'woocommerce_subscription_payment_meta', $payment_meta, $this->caster->cast_to( WC_Subscription::class, $subscription ) );
 	}
 
 	/**
 	 * @param array        $post_data
 	 * @param Subscription $subscription
-	 * @param string       $payment_mehtod
+	 * @param string       $payment_method
 	 */
 	public function validate_payment_meta( $post_data, $subscription, $payment_method ): void {
 		do_action(
 			'woocommerce_subscription_validate_payment_meta',
 			$payment_method,
 			$post_data,
-			$subscription
+			$this->caster->cast_to( WC_Subscription::class, $subscription )
 		);
 		do_action(
 			'woocommerce_subscription_validate_payment_meta_' . $payment_method,
 			$post_data,
-			$subscription
+			$this->caster->cast_to( WC_Subscription::class, $subscription )
 		);
 	}
 

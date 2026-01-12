@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace WPDesk\FlexibleSubscriptions\HookProvider\Subscription;
 
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\InFlightRenewalOrderFinder;
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\Renewal;
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\RenewalFactory;
 use WPDesk\FlexibleSubscriptions\Subscription\Renewal\RequestPaymentStrategy;
+use WPDesk\FlexibleSubscriptions\Subscription\Renewal\Lock\RenewalLock;
+use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionLifecycleManager;
 use WPDesk\FlexibleSubscriptions\Subscription\Subscription;
 use WPDesk\FlexibleSubscriptions\Subscription\SubscriptionFinder;
+use WPDesk\FlexibleSubscriptions\Subscription\TransitionContext;
 use WPDesk\FlexibleSubscriptions\Utils\HookProvider;
 use WPDesk\FlexibleSubscriptions\Vendor\Psr\Log\LoggerInterface;
-use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\OrderDataTransfer\OrderDataTransfer;
 
 /**
- * Process subscription payment request from schedule.
+ * Process subscription renewal from schedule.
  *
  * @see Schedule::schedule_payment_request()
  */
@@ -22,18 +27,35 @@ class PaymentRequestProcessor implements HookProvider {
 
 	private RequestPaymentStrategy $renewal_strategy;
 
+	private SubscriptionLifecycleManager $lifecycle;
+
 	private LoggerInterface $logger;
 
-	private OrderDataTransfer $order_transfer;
+	private RenewalFactory $renewal_factory;
 
-	public function __construct( SubscriptionFinder $finder, RequestPaymentStrategy $renewal_strategy, OrderDataTransfer $order_transfer, LoggerInterface $logger ) {
+	private RenewalLock $renewal_lock;
+
+	private InFlightRenewalOrderFinder $in_flight_finder;
+
+	public function __construct(
+		SubscriptionFinder $finder,
+		RequestPaymentStrategy $renewal_strategy,
+		SubscriptionLifecycleManager $lifecycle,
+		RenewalFactory $renewal_factory,
+		RenewalLock $renewal_lock,
+		InFlightRenewalOrderFinder $in_flight_finder,
+		LoggerInterface $logger
+	) {
 		$this->finder           = $finder;
 		$this->renewal_strategy = $renewal_strategy;
+		$this->lifecycle        = $lifecycle;
 		$this->logger           = $logger;
-		$this->order_transfer   = $order_transfer;
+		$this->renewal_factory  = $renewal_factory;
+		$this->renewal_lock     = $renewal_lock;
+		$this->in_flight_finder = $in_flight_finder;
 	}
 	public function hooks(): void {
-		// Hook early to create new payment request.
+		// Hook early to create new renewal.
 		add_action( 'fsub/subscription/payment_request/process', $this, 1, 1 );
 	}
 
@@ -44,7 +66,7 @@ class PaymentRequestProcessor implements HookProvider {
 		} catch ( \Throwable $e ) {
 			$error_message = $e->getMessage();
 			$this->logger->critical(
-				'Error processing payment request for subscription "{sid}": {message}',
+				'Error processing renewal for subscription "{sid}": {message}',
 				[
 					'sid'     => $subscription_id,
 					'message' => $error_message,
@@ -69,18 +91,18 @@ class PaymentRequestProcessor implements HookProvider {
 		$subscription = $this->finder->find( $subscription_id );
 
 		if ( ! $subscription instanceof Subscription ) {
-			$this->logger->warning( 'Subscription "{sid}" not found, while processing payment request.', [ 'sid' => $subscription_id ] );
+			$this->logger->warning( 'Subscription "{sid}" not found, while processing renewal.', [ 'sid' => $subscription_id ] );
 			return;
 		}
 
 		if ( ! $subscription->is_active() ) {
-			$this->logger->warning( 'Subscription "{sid}" is not active, while processing payment request. Skipping the process...', [ 'sid' => $subscription_id ] );
+			$this->logger->warning( 'Subscription "{sid}" is not active, while processing renewal. Skipping the process...', [ 'sid' => $subscription_id ] );
 			return;
 		}
 
 		if ( $subscription->is_expired() ) {
-			$this->logger->warning( 'Subscription "{sid}" is expired, while processing payment request. Skipping the process...', [ 'sid' => $subscription_id ] );
-			$subscription->update_status( 'expired' );
+			$this->logger->warning( 'Subscription "{sid}" is expired, while processing renewal. Skipping the process...', [ 'sid' => $subscription_id ] );
+			$this->lifecycle->transition( $subscription, 'expired', TransitionContext::system( 'renewal_expired' ) );
 			return;
 		}
 
@@ -88,7 +110,7 @@ class PaymentRequestProcessor implements HookProvider {
 
 		if ( ! $can_renew ) {
 			$this->logger->warning(
-				'Creating a new payment request for subscription {sid} have been prevented by external integration',
+				'Creating a new renewal for subscription {sid} have been prevented by external integration',
 				[
 					'sid' => $subscription_id,
 				]
@@ -105,114 +127,134 @@ class PaymentRequestProcessor implements HookProvider {
 		 */
 		$status = apply_filters( 'fsub/subscription/status_awaiting', 'on-hold', $subscription );
 
-		$this->logger->debug(
-			'Changing subscription "{sid}" status to "{status}"...',
-			[
-				'sid'          => $subscription_id,
-				'subscription' => (string) $subscription,
-				'status'       => $status,
-			]
-		);
-		$subscription->update_status( $status );
-		$this->logger->debug(
-			'Subscription "{sid}" status changed to "{status}".',
-			[
-				'sid'          => $subscription_id,
-				'subscription' => (string) $subscription,
-				'status'       => $status,
-			]
-		);
-
-		$this->logger->debug(
-			'Creating a new payment request for subscription "{sid}"...',
-			[
-				'sid'          => $subscription_id,
-				'subscription' => (string) $subscription,
-			]
-		);
-		$payment_request = wc_create_order(
-			[
-				'customer_id'   => $subscription->get_user_id(),
-				'customer_note' => $subscription->get_customer_note(),
-				'created_via'   => 'subscription',
-				'parent'        => $subscription->get_id(),
-			]
-		);
-
-		assert( $payment_request instanceof \WC_Order );
-
-		$this->order_transfer->copy( $subscription, $payment_request );
-
-		if ( ! $subscription->is_manual() ) {
-			$payment_request->set_payment_method( $subscription->get_payment_method() );
-			$payment_request->set_payment_method_title( $subscription->get_payment_method_title() );
+		$lock_owner = $this->renewal_lock->acquire( $subscription_id, 600 );
+		if ( $lock_owner === null ) {
+			$this->logger->warning( 'Failed to acquire renewal lock for subscription "{sid}". Skipping renewal processing...', [ 'sid' => $subscription_id ] );
+			return;
 		}
 
-		$this->logger->debug(
-			'Choosing a renewal strategy for a new payment request coming from subscription "{sid}"...',
-			[
-				'sid'               => $subscription_id,
-				'subscription'      => (string) $subscription,
-				'payment_request'   => $payment_request,
-			]
-		);
-		if ( $this->renewal_strategy->supports( $subscription, $payment_request ) ) {
-			$this->renewal_strategy->request_payment( $payment_request );
+		try {
+			// Re-fetch fresh subscription while holding the lock.
+			$subscription = $this->finder->find( $subscription_id );
+			if ( ! $subscription instanceof Subscription ) {
+				return;
+			}
+
 			$this->logger->debug(
-				'Payment request for subscription "{sid}" handled by renewal strategy',
+				'Changing subscription "{sid}" status to "{status}"...',
 				[
-					'sid'              => $subscription_id,
-					'subscription'     => (string) $subscription,
-					'payment_request'  => $payment_request,
+					'sid'          => $subscription_id,
+					'subscription' => (string) $subscription,
+					'status'       => $status,
 				]
 			);
-		} else {
+			$this->lifecycle->transition( $subscription, $status, TransitionContext::system( 'renewal_awaiting' ) );
 			$this->logger->debug(
-				'No renewal strategy could handle a new payment request coming from subscription "{sid}".',
+				'Subscription "{sid}" status changed to "{status}".',
 				[
-					'sid'                   => $subscription_id,
-					'subscription'          => (string) $subscription,
-					'payment_request'       => $payment_request,
+					'sid'          => $subscription_id,
+					'subscription' => (string) $subscription,
+					'status'       => $status,
 				]
 			);
+
+			$billing_cycle = $subscription->get_billing_cycle();
+
+			$created_new = false;
+			$renewal     = $this->in_flight_finder->find( $subscription, $billing_cycle );
+			if ( $renewal instanceof Renewal ) {
+				$this->logger->info(
+					'Reusing in-flight renewal order "{oid}" for subscription "{sid}" (cycle "{cycle}").',
+					[
+						'oid'   => $renewal->get_id(),
+						'sid'   => $subscription_id,
+						'cycle' => $billing_cycle,
+					]
+				);
+			} else {
+				$created_new = true;
+				$this->logger->debug(
+					'Creating a new renewal for subscription "{sid}"...',
+					[
+						'sid'          => $subscription_id,
+						'subscription' => (string) $subscription,
+					]
+				);
+				$renewal = $this->renewal_factory->create_for( $subscription );
+			}
+
+			$this->logger->debug(
+				'Choosing a renewal strategy for renewal coming from subscription "{sid}"...',
+				[
+					'sid'          => $subscription_id,
+					'subscription' => (string) $subscription,
+					'renewal'      => $renewal->get_id(),
+				]
+			);
+			if ( $this->renewal_strategy->supports( $subscription, $renewal->get_order() ) ) {
+				$this->renewal_strategy->request_payment( $renewal->get_order() );
+				$this->logger->debug(
+					'Renewal for subscription "{sid}" handled by renewal strategy',
+					[
+						'sid'          => $subscription_id,
+						'subscription' => (string) $subscription,
+						'renewal'      => $renewal->get_id(),
+					]
+				);
+			} else {
+				$this->logger->debug(
+					'No renewal strategy could handle a renewal coming from subscription "{sid}".',
+					[
+						'sid'          => $subscription_id,
+						'subscription' => (string) $subscription,
+						'renewal'      => $renewal->get_id(),
+					]
+				);
+			}
+
+			$this->logger->debug(
+				'Recording recent renewal for subscription "{sid}"',
+				[
+					'sid'          => $subscription_id,
+					'subscription' => (string) $subscription,
+					'renewal'      => $renewal->get_id(),
+				]
+			);
+
+			// Fetch fresh subscription, we might have changed it in the meantime.
+			$subscription = $this->finder->find( $subscription_id );
+			if ( ! $subscription instanceof Subscription ) {
+				return;
+			}
+
+			$subscription->record_payment_request( $renewal->get_order() );
+
+			$this->logger->debug(
+				'Recorded recent renewal for subscription "{sid}"',
+				[
+					'sid'          => $subscription_id,
+					'subscription' => (string) $subscription,
+					'renewal'      => $renewal->get_id(),
+				]
+			);
+
+			$subscription->save();
+			$renewal->save();
+
+			$this->logger->debug(
+				'Processed renewal "{rid}" for subscription "{sid}"',
+				[
+					'rid'          => $renewal->get_id(),
+					'sid'          => $subscription_id,
+					'subscription' => (string) $subscription,
+				]
+			);
+
+			if ( $created_new ) {
+				do_action( 'fsub/subscription_renewal/created', $renewal->get_order(), $subscription );
+			}
+		} finally {
+			$this->renewal_lock->release( $subscription_id, $lock_owner );
 		}
-
-		$this->logger->debug(
-			'Recording recent payment request for subscription "{sid}"',
-			[
-				'sid'             => $subscription_id,
-				'subscription'    => (string) $subscription,
-				'payment_request' => $payment_request,
-			]
-		);
-
-		// Fetch fresh subscription, we might have changed it in the meantime.
-		$subscription = $this->finder->find( $subscription_id );
-
-		$subscription->record_payment_request( $payment_request );
-		$payment_request->add_meta_data( '_fsb_order_type', 'renewal', true );
-		$payment_request->add_meta_data( '_subscription_renewal', $subscription_id, false );
-		$this->logger->debug(
-			'Recorded recent payment request for subscription "{sid}"',
-			[
-				'sid'             => $subscription_id,
-				'subscription'    => (string) $subscription,
-				'payment_request' => $payment_request,
-			]
-		);
-
-		$subscription->save();
-		$payment_request->save();
-		$this->logger->debug(
-			'Created a new payment request "{prid}" for subscription "{sid}"',
-			[
-				'prid'               => $payment_request->get_id(),
-				'sid'                => $subscription_id,
-				'subscription'       => (string) $subscription,
-				'payment_request'    => $payment_request,
-			]
-		);
-
-		do_action( 'fsub/subscription_renewal/created', $payment_request, $subscription );
 	}
 }

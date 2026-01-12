@@ -124,8 +124,9 @@ class PostMetaStore extends \WC_Order_Data_Store_CPT implements \WC_Object_Data_
 
 		foreach ( $meta_key_to_props as $meta_key => $prop ) {
 			if ( str_ends_with( $meta_key, '_utc' ) ) {
-				if ( array_key_exists( $prop . '_utc', $changed_props ) ) {
+				if ( array_key_exists( $prop . '_utc', $changed_props ) || array_key_exists( $prop, $changed_props ) ) {
 					$props_to_update[ $meta_key ] = $prop;
+					continue;
 				}
 			}
 
