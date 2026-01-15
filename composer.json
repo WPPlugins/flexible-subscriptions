@@ -38,7 +38,7 @@
 	},
 	"require-dev": {
 		"brain/monkey": "^2",
-		"php-di/php-di": "^6.3",
+		"wpdesk/php-di": "^6.3",
 		"phpunit/phpunit": "<10",
 		"woocommerce/action-scheduler": "*",
 		"wpdesk/order-data-transfer": "^1.0",
@@ -83,6 +83,6 @@
 			"url": "https://gitlab.wpdesk.dev/api/v4/group/wpdesk/-/packages/composer/"
 		}
 	},
-	"version": "1.7.1",
+	"version": "1.7.2",
 	"type": "wordpress-plugin"
 }

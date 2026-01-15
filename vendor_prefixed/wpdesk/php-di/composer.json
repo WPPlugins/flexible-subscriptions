@@ -1,5 +1,5 @@
 {
-    "name": "php-di\/php-di",
+    "name": "wpdesk\/php-di",
     "type": "library",
     "description": "The dependency injection container for humans",
     "keywords": [
@@ -49,6 +49,9 @@
     },
     "provide": {
         "psr\/container-implementation": "^1.0"
+    },
+    "replace": {
+        "php-di\/php-di": "self.version"
     },
     "suggest": {
         "doctrine\/annotations": "Install it if you want to use annotations (version ~1.2)",

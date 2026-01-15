@@ -11,7 +11,7 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\View\Resolver\Exception\CanNotRes
  */
 class NullResolver implements Resolver
 {
-    public function resolve($name, Renderer $renderer = null)
+    public function resolve($name, ?Renderer $renderer = null)
     {
         throw new CanNotResolve('Null Cannot resolve');
     }

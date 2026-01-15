@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/sk/flexible-subscriptions-rm-donate
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,7 @@ Extend the free core plugin with optional premium add-ons:
 – [Flexible Subscriptions Payment Retry](https://wpdesk.net/sk/flexible-subscriptions-rm-retry) – automatic retries and email notifications after failed payments
 – [Flexible Subscriptions Stock Management](https://wpdesk.net/sk/flexible-subscriptions-stock-readme) – cancel subscriptions based on product stock
 – [Flexible Subscriptions One-Time Payment](https://wpdesk.net/sk/one-time-payment-readme) – enable subscriptions only for selected product variations (size, version, or flavor)
+- [Flexible Subscriptions - API Integration](https://wpdesk.net/sk/fsb-api-integration) - manage subscriptions from your own systems with direct JSON access to data, orders, and notes
 
 ### 🛠 Easy setup – no coding required
 
@@ -127,15 +128,6 @@ You may check out the following article:
 
 – [Subscriptions and recurring payments in WooCommerce (free)](https://wpdesk.net/sk/flexible-subscriptions-rm-rec-docs/)
 
-= Are there any add-ons or PRO support? =
-
-Yes. It's possible to extend the plugin options with new features. You can check out the following add-ons that come with professional email support and updates.
-
-– [Flexible Subscriptions Recurring Shipping](https://wpdesk.net/sk/flexible-subscriptions-rm-recurring) – manage shipping separately from billing cycles
-– [Flexible Subscriptions Payment Retry](https://wpdesk.net/sk/flexible-subscriptions-rm-retry) – automatic retries and email notifications after failed payments
-– [Flexible Subscriptions Stock Management](https://wpdesk.net/sk/flexible-subscriptions-stock-readme) – cancel subscriptions based on product stock
-– [Flexible Subscriptions One-Time Payment](https://wpdesk.net/sk/one-time-payment-readme) – enable subscriptions only for selected product variations (size, version, or flavor)
-
 = Is it possible to add custom fields for subscriptions? =
 
 Yes. You can use [Flexible Product Fields  – a free product field customizer for WooCommerce](https://wordpress.org/plugins/flexible-product-fields/).
@@ -167,6 +159,11 @@ Please report security bugs found in the source code of the Flexible Subscriptio
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.7.2 - 2026-01-15 =
+* Fixed critical regression introduced in rare cases, when payment gateways and external plugins try to query multiple subscriptions with `wcs_get_subscriptions` function.
+* Fixed issues in HPOS environments with comparing internal date structures during database writes.
+* Improved compatibility with recent PHP versions >= 8.4.
 
 = 1.7.1 - 2026-01-12 =
 * Improved handling of payment gateways, ensuring compatibility with PayPal, Stripe and other major gateways.

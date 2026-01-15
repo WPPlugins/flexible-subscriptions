@@ -19,4 +19,6 @@ interface SubscriptionFinderInterface {
 	public function find_by_payment_request( int $payment_request_id ): ?Subscription;
 
 	public function count_by_customer( int $customer_id ): int;
+
+	public function find_all_by( array $criteria ): iterable;
 }

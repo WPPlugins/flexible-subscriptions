@@ -160,6 +160,20 @@ class Subscription extends \WC_Order {
 		return $this->get_payment_method_title();
 	}
 
+	#[\Override]
+	public function get_base_data() {
+		$data = parent::get_base_data();
+
+		// HPOS uses ArrayUtil with loose comparison; DateInterval objects trigger a fatal on comparison.
+		foreach ( [ 'billing_frequency', 'trial_interval', 'expiration_interval' ] as $key ) {
+			if ( isset( $data[ $key ] ) && $data[ $key ] instanceof \DateInterval ) {
+				$data[ $key ] = (string) $data[ $key ];
+			}
+		}
+
+		return $data;
+	}
+
 	/** @internal */
 	public function set_start_date( $start_date ): void {
 		$this->set_date_prop( 'start_date_utc', $start_date );

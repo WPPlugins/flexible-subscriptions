@@ -70,4 +70,12 @@ class CastingSubscriptionFinder implements SubscriptionFinderInterface {
 	public function count_by_customer( int $customer_id ): int {
 		return $this->finder->count_by_customer( $customer_id );
 	}
+
+	public function find_all_by( array $criteria ): iterable {
+		$subscriptions = $this->finder->find_all_by( $criteria );
+		return array_map(
+			fn ( $subscription ) => $this->caster->cast_to( $this->target_class, $subscription ),
+			$subscriptions
+		);
+	}
 }
