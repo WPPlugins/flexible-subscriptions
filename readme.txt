@@ -6,7 +6,7 @@ Donate link: https://wpdesk.net/sk/flexible-subscriptions-rm-donate
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.7.2
+Stable tag: 1.7.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -159,6 +159,9 @@ Please report security bugs found in the source code of the Flexible Subscriptio
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.7.3 - 2026-01-21 =
+* Added support for WooCommerce 10.5
 
 = 1.7.2 - 2026-01-15 =
 * Fixed critical regression introduced in rare cases, when payment gateways and external plugins try to query multiple subscriptions with `wcs_get_subscriptions` function.

@@ -5,15 +5,15 @@ declare(strict_types=1);
 return array (
   'Name' => 'Flexible Subscriptions',
   'PluginURI' => 'https://www.wpdesk.net/sk/flexible-subscriptions-plugin/',
-  'Version' => '1.7.2',
+  'Version' => '1.7.3',
   'Author' => 'WP Desk',
   'AuthorURI' => 'https://www.wpdesk.net/sk/flexible-subscriptions-author/',
   'TextDomain' => 'flexible-subscriptions',
   'DomainPath' => '/lang/',
   'RequiresWP' => '6.4',
-  'RequiresWC' => '10.0',
+  'RequiresWC' => '10.1',
   'RequiresPHP' => '7.4',
   'TestedWP' => '6.9',
-  'TestedWC' => '10.4',
+  'TestedWC' => '10.5',
   'RequiresPlugins' => 'woocommerce',
 );
