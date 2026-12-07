@@ -36,6 +36,8 @@ final class ProcessPaidRenewal {
 	}
 
 	public function execute( Renewal $renewal, ?string $old_status = null ): void {
+		$original_renewal = $renewal;
+
 		if ( $renewal->needs_payment() || $renewal->is_paid() === false ) {
 			return;
 		}
@@ -45,8 +47,17 @@ final class ProcessPaidRenewal {
 			return;
 		}
 
-		if ( $old_status === 'failed' ) {
-			do_action( 'fsub/subscription/payment_request/updated_failing_payment_method', $subscription, $renewal );
+		if ( $subscription->is_finalized() && ! $subscription->is_pending_cancel() ) {
+			$this->logger->warning(
+				'billing.renewal.process_paid.skipped',
+				[
+					'subscription_id'    => $subscription->get_id(),
+					'renewal_id'         => $renewal->get_id(),
+					'payment_request_id' => $renewal->get_id(),
+					'skip_reason'        => LifecycleSkipReason::SUBSCRIPTION_FINALIZED,
+				]
+			);
+			return;
 		}
 
 		if ( $subscription->get_recent_payment_request_id() !== $renewal->get_id() ) {
@@ -90,6 +101,21 @@ final class ProcessPaidRenewal {
 		}
 
 		try {
+			$renewal_and_subscription = $this->refresh_renewal_and_subscription( $renewal );
+			if ( $renewal_and_subscription === null ) {
+				return;
+			}
+			[ $renewal, $subscription ] = $renewal_and_subscription;
+
+			$payment_method_changed = $subscription->get_payment_method() !== $renewal->get_payment_method();
+			if ( ! $subscription->is_manual() && ( $old_status === 'failed' || $payment_method_changed ) ) {
+				$renewal_order = $renewal->get_order();
+				$subscription->set_payment_method( $renewal->get_payment_method() );
+				$subscription->set_payment_method_title( $renewal_order->get_payment_method_title() );
+				$this->repository->save( $subscription );
+				do_action( 'fsub/subscription/payment_request/updated_failing_payment_method', $subscription, $renewal );
+			}
+
 			$next_period = $this->billing_calculator->calculate_next_period( $subscription->get_current_period_end(), $subscription->get_billing_frequency() );
 			$advanced    = $subscription->advance_billing_period( $next_period );
 			if ( ! $advanced ) {
@@ -107,6 +133,7 @@ final class ProcessPaidRenewal {
 
 			$renewal->mark_period_advanced();
 			$renewal->save();
+			$original_renewal->mark_period_advanced();
 
 			$this->repository->save( $subscription );
 			$current_period_end = $subscription->get_current_period_end();
@@ -134,5 +161,25 @@ final class ProcessPaidRenewal {
 		} finally {
 			$this->renewal_lock->release( $subscription->get_id(), $lock_owner );
 		}
+	}
+
+	/** @return array{Renewal, Subscription}|null */
+	private function refresh_renewal_and_subscription( Renewal $renewal ): ?array {
+		$fresh_order = wc_get_order( $renewal->get_id() );
+		if ( ! $fresh_order instanceof \WC_Order ) {
+			return null;
+		}
+
+		$renewal = Renewal::from_order( $fresh_order );
+		if ( ! $renewal instanceof Renewal || $renewal->is_period_advanced() ) {
+			return null;
+		}
+
+		$subscription = $this->repository->find( $renewal->get_subscription_id() );
+		if ( ! $subscription instanceof Subscription || ( $subscription->is_finalized() && ! $subscription->is_pending_cancel() ) || $subscription->get_recent_payment_request_id() !== $renewal->get_id() ) {
+			return null;
+		}
+
+		return [ $renewal, $subscription ];
 	}
 }

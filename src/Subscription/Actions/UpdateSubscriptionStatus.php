@@ -45,8 +45,15 @@ final class UpdateSubscriptionStatus {
 
 		switch ( $to ) {
 			case 'active':
-				$period = $this->period_calculator->calculate_activation_period( $subscription, $this->clock->now() );
-				$subscription->activate( $period, $context );
+				$now = $this->clock->now();
+				if ( $subscription->is_pending_cancel() ) {
+					if ( ! $subscription->reactivate_pending_cancellation( $now, $context ) ) {
+						return false;
+					}
+				} else {
+					$period = $this->period_calculator->calculate_activation_period( $subscription, $now );
+					$subscription->activate( $period, $context );
+				}
 				break;
 			case 'on-hold':
 				$subscription->pause( $context );

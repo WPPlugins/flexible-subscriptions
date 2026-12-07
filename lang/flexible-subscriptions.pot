@@ -2,20 +2,20 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexible Subscriptions 1.7.14\n"
+"Project-Id-Version: Flexible Subscriptions 1.8.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexible-subscriptions\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-19T09:25:09+00:00\n"
+"POT-Creation-Date: 2026-12-07T02:15:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexible-subscriptions\n"
 
 #. Plugin Name of the plugin
-#: flexible-subscriptions.php
+#: flexible-subscriptions.php:3
 #: src/HookProvider/Admin/Menu.php:16
 #: src/HookProvider/Admin/Menu.php:17
 #: templates/admin/forms/settings.php:12
@@ -23,22 +23,22 @@ msgid "Flexible Subscriptions"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: flexible-subscriptions.php
+#: flexible-subscriptions.php:4
 msgid "https://www.wpdesk.net/sk/flexible-subscriptions-plugin/"
 msgstr ""
 
 #. Description of the plugin
-#: flexible-subscriptions.php
+#: flexible-subscriptions.php:5
 msgid "Flexible Subscriptions is a WooCommerce extension that allows you to create flexible subscription products."
 msgstr ""
 
 #. Author of the plugin
-#: flexible-subscriptions.php
+#: flexible-subscriptions.php:7
 msgid "WP Desk"
 msgstr ""
 
 #. Author URI of the plugin
-#: flexible-subscriptions.php
+#: flexible-subscriptions.php:8
 msgid "https://www.wpdesk.net/sk/flexible-subscriptions-author/"
 msgstr ""
 
@@ -106,8 +106,40 @@ msgid ""
 ""
 msgstr ""
 
+#: src/Admin/Settings/PaymentsTab.php:25
+msgid "Zero initial payment"
+msgstr ""
+
+#: src/Admin/Settings/PaymentsTab.php:26
+msgid "Require a payment method when the initial subscription order total is zero"
+msgstr ""
+
+#: src/Admin/Settings/PaymentsTab.php:27
+msgid "Allows a supported payment gateway to save the payment method for automatic renewals when a future subscription payment is due."
+msgstr ""
+
+#: src/Admin/Settings/PaymentsTab.php:31
+msgid "Manual payments"
+msgstr ""
+
+#: src/Admin/Settings/PaymentsTab.php:32
+msgid "Allow payment methods that require manual subscription renewals"
+msgstr ""
+
+#: src/Admin/Settings/PaymentsTab.php:33
+msgid "When disabled, only payment gateways supporting automatic subscription renewals are available during checkout."
+msgstr ""
+
+#: src/Admin/Settings/PaymentsTab.php:36
+msgid "Payment options"
+msgstr ""
+
+#: src/Admin/Settings/PaymentsTab.php:37
+msgid "Configure how payment methods are collected and which gateways can be used for subscriptions."
+msgstr ""
+
 #: src/Admin/Settings/ProductsTab.php:21
-#: src/Admin/SettingsForm.php:36
+#: src/Admin/SettingsForm.php:37
 msgid "Products"
 msgstr ""
 
@@ -134,11 +166,15 @@ msgstr ""
 msgid "At your store, buttons are labeled with regular products in mind (i.e. \"Add to cart\", \"Place order\"). By default, a subscription changes this to more appropiate labels, like \"Sign up now\" or \"Subscribe now\". You can customise the button text for subscriptions here."
 msgstr ""
 
-#: src/Admin/SettingsForm.php:39
+#: src/Admin/SettingsForm.php:40
+msgid "Payments"
+msgstr ""
+
+#: src/Admin/SettingsForm.php:43
 msgid "Account"
 msgstr ""
 
-#: src/Admin/SettingsForm.php:50
+#: src/Admin/SettingsForm.php:54
 msgid "Save changes"
 msgstr ""
 
@@ -328,7 +364,6 @@ msgstr ""
 
 #: src/HookProvider/Admin/PluginLinks.php:33
 #: src/HookProvider/Admin/SettingsPage.php:31
-#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:188
 msgid "Settings"
 msgstr ""
 
@@ -337,12 +372,10 @@ msgid "https://wpdesk.net/sk/flexible-subscriptions-docs-en"
 msgstr ""
 
 #: src/HookProvider/Admin/PluginLinks.php:34
-#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:184
 msgid "Docs"
 msgstr ""
 
 #: src/HookProvider/Admin/PluginLinks.php:35
-#: vendor_prefixed/wpdesk/wp-builder/src/Plugin/AbstractPlugin.php:181
 msgid "Support"
 msgstr ""
 
@@ -381,6 +414,28 @@ msgstr ""
 msgid "Subscription misconfiguration: The billing frequency for this subscription is not set. This will likely cause errors with subscription functionality. Please edit the subscription and set the billing frequency to resolve this issue."
 msgstr ""
 
+#. translators: %s: subscription status
+#: src/HookProvider/Admin/Subscription/SubscriptionsList.php:58
+#, php-format
+msgid "Change status to %s"
+msgstr ""
+
+#. translators: %d: number of subscriptions
+#: src/HookProvider/Admin/Subscription/SubscriptionsList.php:122
+#, php-format
+msgid "%d subscription status changed."
+msgid_plural "%d subscription statuses changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of subscriptions, 2: current status, 3: requested status
+#: src/HookProvider/Admin/Subscription/SubscriptionsList.php:137
+#, php-format
+msgid "%1$d subscription could not be changed from %2$s to %3$s."
+msgid_plural "%1$d subscriptions could not be changed from %2$s to %3$s."
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/HookProvider/Admin/SubscriptionColumns.php:62
 #: templates/admin/subscription/metabox/related-orders.php:81
 #: templates/myaccount/my-subscriptions.php:26
@@ -406,7 +461,7 @@ msgid "Items"
 msgstr ""
 
 #: src/HookProvider/Admin/SubscriptionColumns.php:65
-#: assets/blocks/index.js:157
+#: assets/blocks/index.js:170
 #: assets/dist/index.js:10
 msgid "Total"
 msgstr ""
@@ -482,7 +537,7 @@ msgstr ""
 #. translators: placeholder is the display name of a payment gateway a subscription was paid by.
 #: src/HookProvider/Admin/SubscriptionColumns.php:286
 #: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:19
-#: assets/blocks/index.js:135
+#: assets/blocks/index.js:148
 #: assets/dist/index.js:10
 #, php-format,js-format
 msgid "Via %s"
@@ -541,43 +596,43 @@ msgstr ""
 msgid "This product is not a type of subscription product and therefore cannot be added to a subscription."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:87
+#: src/HookProvider/Blocks/ExtendStoreApi.php:91
 msgid "Billing period for the subscription."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:92
+#: src/HookProvider/Blocks/ExtendStoreApi.php:96
 msgid "The number of billing periods between subscription renewals."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:97
+#: src/HookProvider/Blocks/ExtendStoreApi.php:101
 msgid "Subscription Product trial length."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:102
+#: src/HookProvider/Blocks/ExtendStoreApi.php:106
 msgid "Subscription Product trial period."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:107
+#: src/HookProvider/Blocks/ExtendStoreApi.php:111
 msgid "Subscription Product sign-up fee."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:170
+#: src/HookProvider/Blocks/ExtendStoreApi.php:174
 msgid "A list of recurring totals for subscriptions in the cart."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:178
+#: src/HookProvider/Blocks/ExtendStoreApi.php:182
 msgid "Localized first renewal date for the subscription."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:183
+#: src/HookProvider/Blocks/ExtendStoreApi.php:187
 msgid "Human-readable billing frequency for the subscription."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:188
+#: src/HookProvider/Blocks/ExtendStoreApi.php:192
 msgid "Human-readable expiration for the subscription."
 msgstr ""
 
-#: src/HookProvider/Blocks/ExtendStoreApi.php:194
+#: src/HookProvider/Blocks/ExtendStoreApi.php:198
 msgid "Recurring shipping packages with rates."
 msgstr ""
 
@@ -585,29 +640,29 @@ msgstr ""
 msgid "Initial Shipment"
 msgstr ""
 
-#: src/HookProvider/Coupons/SubscriptionCouponTypes.php:81
+#: src/HookProvider/Coupons/SubscriptionCouponTypes.php:94
 msgid "Sign Up Fee Discount"
 msgstr ""
 
-#: src/HookProvider/Coupons/SubscriptionCouponTypes.php:82
+#: src/HookProvider/Coupons/SubscriptionCouponTypes.php:95
 msgid "Sign Up Fee % Discount"
 msgstr ""
 
-#: src/HookProvider/Coupons/SubscriptionCouponTypes.php:83
+#: src/HookProvider/Coupons/SubscriptionCouponTypes.php:96
 msgid "Recurring Product Discount"
 msgstr ""
 
-#: src/HookProvider/Coupons/SubscriptionCouponTypes.php:84
+#: src/HookProvider/Coupons/SubscriptionCouponTypes.php:97
 msgid "Recurring Product % Discount"
 msgstr ""
 
 #. translators: 1-2: opening/closing tags - link to documentation.
-#: src/HookProvider/Gateways/AvailableGateways.php:61
+#: src/HookProvider/Gateways/AvailableGateways.php:93
 #, php-format
 msgid "Sorry, it seems there are no available payment methods which support subscriptions. Please see %1$sEnabling Payment Gateways for Subscriptions%2$s if you require assistance."
 msgstr ""
 
-#: src/HookProvider/Gateways/AvailableGateways.php:63
+#: src/HookProvider/Gateways/AvailableGateways.php:95
 msgid "Sorry, it seems there are no available payment methods which support subscriptions. Please contact us if you require assistance or wish to make alternate arrangements."
 msgstr ""
 
@@ -705,16 +760,16 @@ msgstr ""
 msgid "This is where subscriptions are stored."
 msgstr ""
 
-#: src/HookProvider/WooCommerceSubscriptionsDetector.php:35
+#: src/HookProvider/WooCommerceSubscriptionsDetector.php:33
 msgid "We have detected that you currently use WooCommerce Subscriptions. Unfortunately, you cannot use Flexible Subscriptions along the other plugin. Flexible Subscriptions will not be active, until you deactivate WooCommerce Subscriptions."
 msgstr ""
 
-#: src/HookProvider/WooCommerceSubscriptionsDetector.php:43
+#: src/HookProvider/WooCommerceSubscriptionsDetector.php:41
 msgid "Deactivate WooCommerce Subscriptions"
 msgstr ""
 
 #: src/PaymentMethodSeeker.php:32
-#: src/Subscription/Subscription.php:606
+#: src/Subscription/Subscription.php:704
 msgid "Manual Renewal"
 msgstr ""
 
@@ -775,23 +830,23 @@ msgstr ""
 msgid "Shipment every %s"
 msgstr ""
 
-#: src/Subscription/Renewal/ManualRenewal.php:13
+#: src/Subscription/Renewal/ManualRenewal.php:20
 msgid "Manual renewal order awaiting customer payment."
 msgstr ""
 
 #. translators: 1: old order status 2: new order status
-#: src/Subscription/Subscription.php:455
+#: src/Subscription/Subscription.php:553
 #, php-format
 msgid "Order status changed from %1$s to %2$s."
 msgstr ""
 
 #. translators: %s: new order status
-#: src/Subscription/Subscription.php:459
+#: src/Subscription/Subscription.php:557
 #, php-format
 msgid "Order status set to %s."
 msgstr ""
 
-#: src/Subscription/Subscription.php:572
+#: src/Subscription/Subscription.php:670
 msgid "Payment status marked complete."
 msgstr ""
 
@@ -1073,7 +1128,7 @@ msgstr ""
 #: templates/checkout/recurring-item-totals/shipping/no-shipping.php:5
 #: templates/checkout/recurring-item-totals/shipping/not-selected.php:5
 #: templates/checkout/recurring-item-totals/shipping/shipping-cost.php:16
-#: assets/blocks/index.js:131
+#: assets/blocks/index.js:144
 #: assets/dist/index.js:10
 msgid "Shipping"
 msgstr ""
@@ -1232,12 +1287,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/checkout/recurring-item-details.php:12
-#: assets/blocks/index.js:121
+#: assets/blocks/index.js:124
 #: assets/dist/index.js:10
 msgid "Details"
 msgstr ""
 
 #: templates/checkout/recurring-item-totals/discount.php:21
+#: assets/blocks/index.js:134
+#: assets/dist/index.js:10
 msgid "Discount"
 msgstr ""
 
@@ -1266,7 +1323,7 @@ msgid "Recurring shipping"
 msgstr ""
 
 #: templates/checkout/recurring-totals.php:35
-#: assets/blocks/index.js:335
+#: assets/blocks/index.js:348
 #: assets/dist/index.js:10
 msgid "Total due today"
 msgstr ""
@@ -1660,145 +1717,145 @@ msgstr ""
 msgid "Can not enable WP Desk Debug log! Cannot create file %s!"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/class-wpdesk-tracker.php:164
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/class-wpdesk-tracker.php:194
 msgid "Submit &amp; Deactivate"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/OptOut.php:42
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/OptOut.php:41
 #, php-format
 msgid "You successfully opted out of collecting usage data by %1$s. If you change your mind, you can always opt in later in the plugin's quick links."
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/PluginActionLinks.php:70
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:41
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/PluginActionLinks.php:69
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:43
 msgid "Enable usage tracking"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/PluginActionLinks.php:75
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/PluginActionLinks.php:74
 msgid "Disable usage tracking"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:23
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:15
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:19
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:23
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:19
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:21
 #, php-format
 msgid "Hey %s,"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:26
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:18
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:26
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:22
 msgid "Please help us improve our plugins! If you opt-in, we will collect some non-sensitive data and usage information anonymously. If you skip this, that's okay! All plugins will work just fine."
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:35
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:27
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:35
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:31
 msgid "Allow & Continue &rarr;"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:40
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:32
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:40
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:36
 msgid "Skip"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:47
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:39
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:47
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:43
 msgid "What permissions are being granted?"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:56
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:48
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:56
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:52
 msgid "Your Site Overview"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:59
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:51
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:59
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:55
 msgid "WP version, PHP info"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:67
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:59
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:67
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:63
 msgid "Plugin Usage"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:70
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:70
 #, php-format
 msgid "Current settings and usage information of %1$s plugins"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:78
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:70
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:78
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:74
 msgid "Your Store Overview"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:81
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:73
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:81
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:77
 msgid "Anonymized and non-sensitive store usage information"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/PSR/WPDesk/Tracker/views/tracker-connect.php:91
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:83
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:27
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/Tracker/views/tracker-connect.php:91
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:87
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:29
 msgid "Find out more &raquo;"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:62
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-connect.php:66
 msgid "Current settings and usage information of WP Desk plugins"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:11
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:12
 #, php-format
 msgid "You are deactivating %s plugin."
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:19
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:20
 msgid " If you have a moment, please let us know why you are deactivating plugin (anonymous feedback):"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:28
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:29
 msgid "The plugin suddenly stopped working"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:38
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:39
 msgid "The plugin broke my site"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:48
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:49
 msgid "I found a better plugin"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:53
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:54
 msgid "What's the plugin's name?"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:63
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:64
 msgid "I only needed the plugin for a short period"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:73
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:74
 msgid "I no longer need the plugin"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:83
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:84
 msgid "It's a temporary deactivation. I'm just debugging an issue."
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:93
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:94
 msgid "Other"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:98
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:99
 msgid "Kindly tell us the reason so we can improve"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:107
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:108
 msgid "Cancel"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:110
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-deactivate.php:111
 msgid "Skip &amp; Deactivate"
 msgstr ""
 
-#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:22
+#: vendor_prefixed/wpdesk/wp-wpdesk-tracker/src/views/tracker-notice.php:24
 msgid "We need your help to improve <strong>WP Desk plugins</strong>, so they are more useful for you and the rest of <strong>30,000+ users</strong>. By collecting data on how you use our plugins, you will help us a lot. We will not collect any sensitive data, so you can feel safe."
 msgstr ""
 
@@ -1887,13 +1944,13 @@ msgstr ""
 msgid "First renewal: %s"
 msgstr ""
 
-#: assets/blocks/index.js:104
+#: assets/blocks/index.js:107
 #: assets/dist/index.js:10
 msgid "Free"
 msgstr ""
 
 #. translators: %s is the subscription price to pay immediately (e.g. "$10").
-#: assets/blocks/index.js:346
+#: assets/blocks/index.js:359
 #: assets/dist/index.js:13
 #, js-format
 msgid "%s due today"

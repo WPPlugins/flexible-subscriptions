@@ -39,8 +39,16 @@ final class ActivateSubscription {
 
 		foreach ( $subscriptions as $subscription ) {
 			if ( ! $subscription->has_status( 'active' ) ) {
-				$period = $this->calculator->calculate_activation_period( $subscription, $this->clock->now() );
-				$subscription->activate( $period, TransitionContext::system( 'initial_order_paid' ) );
+				$now     = $this->clock->now();
+				$context = TransitionContext::system( 'initial_order_paid' );
+				if ( $subscription->is_pending_cancel() ) {
+					if ( ! $subscription->reactivate_pending_cancellation( $now, $context ) ) {
+						continue;
+					}
+				} else {
+					$period = $this->calculator->calculate_activation_period( $subscription, $now );
+					$subscription->activate( $period, $context );
+				}
 				$this->repository->save( $subscription );
 
 				$this->logger->debug(

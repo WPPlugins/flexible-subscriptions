@@ -1,12 +1,12 @@
 === Flexible Subscriptions ===
-Contributors: wpdesk,bartj
-Tags: woocommerce subscriptions, subscription, recurring, reorder, subscriptions
+Contributors: wpdesk,bartj, mdworowy
+Tags: subscriptions, woocommerce, recurring payments, subscription management, recurring revenue
 Author URL: https://wpdesk.net/sk/flexible-subscriptions-rm-author
 Donate link: https://wpdesk.net/sk/flexible-subscriptions-rm-donate
 Requires at least: 6.3
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.14
+Stable tag: 1.8.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -160,6 +160,77 @@ Please report security bugs found in the source code of the Flexible Subscriptio
 19. Support tab with quick instructions about the plugin.
 
 == Changelog ==
+
+= 1.8.13 - 2026-12-07 =
+* Added support for WooCommerce 11.4
+
+= 1.8.12 - 2026-12-03 =
+* Fixed subscription reactivation so undoing a pending cancellation preserves the paid billing period and next payment date.
+* Fixed restoration of subscription end dates and scheduled actions when undoing a pending cancellation.
+* Prevented undoing a pending cancellation once the paid period or cancellation deadline has passed.
+
+= 1.8.11 - 2026-11-21 =
+* Added support for WordPress 7.2
+
+= 1.8.10 - 2026-11-17 =
+* Fixed subscription search in admin view.
+
+= 1.8.9 - 2026-10-22 =
+* Fixed subscription variations inheriting the one-time shipping setting from their parent product.
+
+= 1.8.8 - 2026-10-15 =
+* Fixed display of subscription renewal prices in the block checkout when using coupons with taxes enabled in store.
+
+= 1.8.7 - 2026-10-12 =
+* Fixed support for "Limit coupon usage to X items" in WooCommerce coupons for subscription products.
+
+= 1.8.6 - 2026-10-07 =
+* Added support for WooCommerce 11.2
+
+= 1.8.5 - 2026-09-10 =
+* Added bulk subscription status changes to the admin subscription list.
+* Fixed subscription reactivation after paying a renewal for a subscription pending cancellation.
+* Fixed payment method synchronization after paying a failed automatic renewal with a new method.
+* Fixed WooCommerce Subscriptions compatibility when handling failed payments.
+
+= 1.8.4 - 2026-08-28 =
+* Fixed a renewal payment being able to advance its billing period more than once.
+* Fixed PHP 7.4 compatibility when creating subscriptions.
+
+= 1.8.3 - 2026-08-19 =
+* Added support for WordPress 7.1
+* Added support for WooCommerce 11.1
+
+= 1.8.2 - 2026-08-11 =
+* Fixed a critical cart error when using WooCommerce Tax with subscription products.
+* Fixed security vulnerabilities.
+
+= 1.8.1 - 2026-08-05 =
+* Added support for WooCommerce 11.0
+
+= 1.8.0 - 2026-08-03 =
+* Added payment settings for requiring a payment method when the initial subscription order total is zero and allowing manual renewal payment methods.
+* Improved subscription payment gateway filtering in both classic and block checkout.
+* Fixed legacy renewal orders being able to reactivate finalized subscriptions.
+
+= 1.7.19 - 2026-07-21 =
+* Fixed missing shipping information on subscription renewal orders.
+
+= 1.7.18 - 2026-06-24 =
+* Fixed fatal error caused by incomplete subscription status update hook payloads during payment retry flows.
+* Fixed past-due subscription recovery for legacy renewal orders missing renewal metadata.
+* Added backfill for historical renewal order metadata used by subscription recovery.
+* Improved recovery flow to restore the next payment schedule after a recovered renewal without automatically charging multiple missed periods.
+
+= 1.7.17 - 2026-06-21 =
+* Added support for WooCommerce 10.9
+
+= 1.7.16 - 2026-06-09 =
+* Fixed deprecated warnings
+
+= 1.7.15 - 2026-06-01 =
+* Fixed change the subscription to expired on the subscription end date
+* Fixed WooPayments integration
 
 = 1.7.14 - 2026-05-19 =
 * Added support for WordPress 7.0

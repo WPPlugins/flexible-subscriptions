@@ -82,6 +82,12 @@ class AdminSubscriptionUpdate implements HookProvider {
 			$this->updater->update_parent_relation( $subscription, absint( wp_unslash( $_POST['parent-order-id'] ) ) );
 		}
 
+		$was_pending_cancel = $subscription->is_pending_cancel();
+		$original_dates     = [
+			'end_date'           => $subscription->get_end_date(),
+			'current_period_end' => $subscription->get_current_period_end(),
+		];
+
 		if ( isset( $_POST['order_status'] ) ) {
 			$new_status = str_replace( 'wc-', '', sanitize_text_field( wp_unslash( $_POST['order_status'] ) ) );
 			$this->updater->handle_status_change( $subscription, $new_status );
@@ -100,6 +106,17 @@ class AdminSubscriptionUpdate implements HookProvider {
 		foreach ( $fields as $field ) {
 			if ( ! empty( $_POST[ $field ] ) ) {
 				$date_str = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
+				$original_date = $original_dates[ $field ] ?? null;
+
+				// The form resubmits these dates at minute precision even when they were left alone.
+				if (
+					( $was_pending_cancel || $subscription->is_pending_cancel() ) &&
+					$original_date !== null &&
+					$date_str === ( new DateTimeImmutable( '@' . $original_date->getTimestamp() ) )->setTimezone( wp_timezone() )->format( 'Y-m-d\TH:i' )
+				) {
+					continue;
+				}
+
 				try {
 					$date_obj = DateTimeImmutable::createFromFormat( 'Y-m-d\TH:i', $date_str, wp_timezone() );
 					if ( $date_obj ) {

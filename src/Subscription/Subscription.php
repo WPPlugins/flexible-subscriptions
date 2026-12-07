@@ -30,6 +30,23 @@ use WPDesk\FlexibleSubscriptions\Vendor\WPDesk\Interval\WPInterval;
 class Subscription extends \WC_Order {
 
 	public const OBJECT_TYPE = 'fsb_subscription';
+
+	private const END_DATE_BEFORE_CANCELLATION_META = '_fsb_end_date_before_cancellation';
+
+	/**
+	 * Compatibility field assigned by WordPress core when hydrating post-like objects.
+	 *
+	 * @var int
+	 */
+	public $ID = 0;
+
+	/**
+	 * Compatibility field assigned by WordPress core for post filter context.
+	 *
+	 * @var string|null
+	 */
+	public $filter;
+
 	/** @var array<string, array<string, true>> */
 	private const ALLOWED_STATUS_TRANSITIONS = [
 		'pending'        => [
@@ -143,12 +160,12 @@ class Subscription extends \WC_Order {
 			return;
 		}
 
-		$context      ??= TransitionContext::manual( 'activate' );
-		$is_first_cycle = $this->is_during_first_cycle();
+		if ( $this->is_pending_cancel() ) {
+			$this->reactivate_pending_cancellation( new \DateTimeImmutable(), $context );
+			return;
+		}
 
-		$this->set_cancelled_date( null );
-
-		if ( $is_first_cycle ) {
+		if ( $this->is_during_first_cycle() ) {
 			$start = $this->to_immutable_date( $period->getStartDate() );
 
 			if ( $start instanceof \DateTimeImmutable ) {
@@ -167,6 +184,30 @@ class Subscription extends \WC_Order {
 			$this->set_current_period_end( $period->getEndDate() );
 		}
 
+		$this->complete_activation( $context ?? TransitionContext::manual( 'activate' ) );
+	}
+
+	public function reactivate_pending_cancellation( \DateTimeInterface $now, ?TransitionContext $context = null ): bool {
+		$period_end = $this->get_current_period_end();
+		$end_date   = $this->get_end_date();
+		if (
+			! $this->is_pending_cancel() ||
+			$this->get_current_period_start() === null ||
+			$period_end === null ||
+			$period_end <= $now ||
+			( $end_date !== null && $end_date <= $now )
+		) {
+			return false;
+		}
+
+		$this->restore_end_date_after_cancellation();
+		$this->complete_activation( $context ?? TransitionContext::manual( 'activate' ) );
+
+		return true;
+	}
+
+	private function complete_activation( TransitionContext $context ): void {
+		$this->set_cancelled_date( null );
 		$this->set_status( 'active', $context->note, $context->manual );
 		$this->record_event( new SubscriptionActivated( $this ) );
 	}
@@ -192,10 +233,12 @@ class Subscription extends \WC_Order {
 		$this->set_cancelled_date( $now );
 
 		if ( $this->has_status( 'pending-cancel' ) || ( $this->has_status( 'pending' ) && $this->is_during_first_cycle() ) || $period_end === null ) {
+			$this->delete_meta_data( self::END_DATE_BEFORE_CANCELLATION_META );
 			$this->set_end_date( $now );
 			$this->set_current_period_end( null );
 			$this->set_status( 'cancelled', $context->note, $context->manual );
 		} else {
+			$this->remember_end_date_for_reactivation( $this->get_end_date() );
 			$this->set_end_date( $period_end );
 			$this->set_status( 'pending-cancel', $context->note, $context->manual );
 		}
@@ -239,6 +282,9 @@ class Subscription extends \WC_Order {
 		}
 
 		$this->set_end_date( $date );
+		if ( $this->is_pending_cancel() ) {
+			$this->remember_end_date_for_reactivation( $date );
+		}
 
 		$this->record_event( new EndDateUpdated( $this, $date, $old_date ) );
 
@@ -297,12 +343,7 @@ class Subscription extends \WC_Order {
 			return;
 		}
 
-		$end_date = $start_date->add( $expiration );
-		if ( $trial_end_date instanceof \DateTimeInterface ) {
-			$end_date = $end_date->add( $trial_end_date->diff( $start_date, true ) );
-		}
-
-		$this->set_end_date( $end_date );
+		$this->set_end_date( $this->calculate_end_date( $start_date, $trial_end_date, $expiration ) );
 	}
 
 	#[\Deprecated( 'Use initialize_first_period() for first cycle setup and advance_billing_period() for renewals.' )]
@@ -317,10 +358,11 @@ class Subscription extends \WC_Order {
 			return;
 		}
 
-		$trial_end = $this->to_immutable_date( $this->get_trial_end_date() );
-		if ( ! $trial_end instanceof \DateTimeImmutable && $this->get_trial_interval() instanceof WPInterval ) {
+		$trial_end      = $this->to_immutable_date( $this->get_trial_end_date() );
+		$trial_interval = $this->get_legacy_trial_interval();
+		if ( ! $trial_end instanceof \DateTimeImmutable && $trial_interval instanceof WPInterval ) {
 			// Backward compatibility with trial interval.
-			$trial_end = $start->add( $this->get_trial_interval() );
+			$trial_end = $start->add( $trial_interval );
 		}
 
 		$this->initialize_first_period( $start, $this->get_billing_frequency(), $trial_end, $this->get_expiration() );
@@ -345,13 +387,18 @@ class Subscription extends \WC_Order {
 	/**
 	 * Advance the current billing period by one billing interval.
 	 *
-	 * This method intentionally does not modify {@see self::get_end_date()} or trial dates.
+	 * This method does not modify {@see self::get_end_date()} or trial dates unless it
+	 * reactivates a subscription pending cancellation.
 	 * It is meant to be used after a successful renewal payment, even if the subscription
 	 * status did not transition through an "unpaid" state.
 	 */
 	public function advance_billing_period( \DatePeriod $period ): bool {
 		if ( $this->get_current_period_end() == $period->getEndDate() ) {
 			return false;
+		}
+
+		if ( $this->is_pending_cancel() ) {
+			$this->restore_end_date_after_cancellation();
 		}
 
 		$this->set_current_period_start( $period->getStartDate() );
@@ -365,6 +412,57 @@ class Subscription extends \WC_Order {
 		$this->record_event( new SubscriptionActivated( $this ) );
 
 		return true;
+	}
+
+	private function remember_end_date_for_reactivation( ?\DateTimeInterface $date ): void {
+		$this->update_meta_data(
+			self::END_DATE_BEFORE_CANCELLATION_META,
+			$date === null ? 'none' : gmdate( 'Y-m-d H:i:s', $date->getTimestamp() )
+		);
+	}
+
+	private function restore_end_date_after_cancellation(): void {
+		$saved_end_date = $this->get_meta( self::END_DATE_BEFORE_CANCELLATION_META, true, 'edit' );
+		$this->delete_meta_data( self::END_DATE_BEFORE_CANCELLATION_META );
+
+		if ( $saved_end_date === 'none' ) {
+			$this->set_end_date( null );
+			return;
+		}
+
+		if ( is_string( $saved_end_date ) && ! str_contains( $saved_end_date, "\0" ) ) {
+			$date = \DateTimeImmutable::createFromFormat( '!Y-m-d H:i:s', $saved_end_date, new \DateTimeZone( 'UTC' ) );
+			if ( $date !== false && $date->format( 'Y-m-d H:i:s' ) === $saved_end_date ) {
+				$this->set_end_date( $date );
+				return;
+			}
+		}
+
+		// Older cancellations wrote the period end to End Date. A different saved date can be an explicit edit.
+		$end_date = $this->get_end_date();
+		if ( $end_date !== null && $end_date != $this->get_current_period_end() ) {
+			return;
+		}
+
+		$start      = $this->to_immutable_date( $this->get_start_date() );
+		$expiration = $this->get_expiration_interval();
+
+		if ( ! $start instanceof \DateTimeImmutable || ! $expiration instanceof WPInterval ) {
+			$this->set_end_date( null );
+			return;
+		}
+
+		$trial_end = $this->to_immutable_date( $this->get_trial_end_date() );
+		$this->set_end_date( $this->calculate_end_date( $start, $trial_end, $expiration ) );
+	}
+
+	private function calculate_end_date(
+		\DateTimeImmutable $start,
+		?\DateTimeImmutable $trial_end,
+		WPInterval $expiration
+	): \DateTimeImmutable {
+		$end_date = $start->add( $expiration );
+		return $trial_end instanceof \DateTimeImmutable ? $end_date->add( $trial_end->diff( $start, true ) ) : $end_date;
 	}
 
 	/**
@@ -622,6 +720,11 @@ class Subscription extends \WC_Order {
 
 	#[\Deprecated( 'Use get_trial_end_date() instead. Relying on interval is obsolete, when start date cannot be changed.' )]
 	public function get_trial_interval(): ?WPInterval {
+		return $this->get_legacy_trial_interval();
+	}
+
+	/** @internal */
+	public function get_legacy_trial_interval( $context = 'view' ): ?WPInterval {
 		$interval = $this->get_prop( 'trial_interval' );
 
 		if ( $interval instanceof WPInterval ) {
@@ -747,7 +850,7 @@ class Subscription extends \WC_Order {
 	}
 
 	public function has_trial(): bool {
-		return $this->get_trial_interval() !== null || $this->get_prop( 'trial_end_date_utc' );
+		return $this->get_legacy_trial_interval() !== null || $this->get_prop( 'trial_end_date_utc' );
 	}
 
 	/** @internal */
@@ -760,7 +863,7 @@ class Subscription extends \WC_Order {
 	}
 
 	public function get_requires_manual_renewal(): bool {
-		return filter_var( $this->get_prop( 'requires_manual_renewal' ), \FILTER_VALIDATE_BOOL );
+		return filter_var( $this->get_prop( 'requires_manual_renewal' ), \FILTER_VALIDATE_BOOLEAN );
 	}
 
 	public function get_start_date(): ?\DateTimeInterface {
@@ -778,8 +881,9 @@ class Subscription extends \WC_Order {
 			return $end_date;
 		}
 
-		if ( $this->get_start_date() instanceof \DateTimeInterface ) {
-			return $this->get_start_date()->add( $this->get_trial_interval() );
+		$trial_interval = $this->get_legacy_trial_interval();
+		if ( $this->get_start_date() instanceof \DateTimeInterface && $trial_interval instanceof WPInterval ) {
+			return $this->get_start_date()->add( $trial_interval );
 		}
 
 		return null;
@@ -898,7 +1002,7 @@ class Subscription extends \WC_Order {
 
 	/** @internal */
 	public function set_requires_manual_renewal( $requires_manaul_renewal ): void {
-		$this->set_prop( 'requires_manual_renewal', filter_var( $requires_manaul_renewal, \FILTER_VALIDATE_BOOL ) );
+		$this->set_prop( 'requires_manual_renewal', filter_var( $requires_manaul_renewal, \FILTER_VALIDATE_BOOLEAN ) );
 	}
 
 	/** @internal */
